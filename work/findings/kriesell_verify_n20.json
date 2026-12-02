@@ -1,0 +1,17 @@
+{
+ "n": 20,
+ "res": 0,
+ "mod": 1,
+ "pool": 114339,
+ "seen": 497818,
+ "lambda_le_2": 101668,
+ "outside": 0,
+ "lambda_hist": {
+  "2": 101668,
+  "3": 396150
+ },
+ "outside_examples": [],
+ "partial": false,
+ "full_class": false,
+ "seconds": 141.5
+}

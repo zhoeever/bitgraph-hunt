@@ -1,0 +1,16 @@
+{
+ "pool_file": "work/tmp/2sum/n20.txt",
+ "distinct": 114339,
+ "cubic": 114339,
+ "conn": 114339,
+ "biconn": 101668,
+ "with_cut": 12671,
+ "disconn": 0,
+ "lam_hist": {
+  "2": 101668
+ },
+ "noncubic": 0,
+ "seconds": 5.5,
+ "class_lambda2": 101668,
+ "match": true
+}

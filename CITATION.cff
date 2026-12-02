@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "bitgraph-hunt: C11 Bitmask Oracle, nauty/geng Census & Lean 4 Graph Conjecture Verifier"
+authors:
+  - given-names: Pavel
+    family-names: Glizin
+    orcid: "https://orcid.org/0009-0002-2146-8895"
+    affiliation: Independent Researcher
+repository-code: "https://github.com/zhoeever/bitgraph-hunt"
+license: MIT
+date-released: 2026-12-02
+type: software-code
+keywords:
+  - graph theory
+  - Kriesell hypothesis
+  - minimally 1-tough graphs
+  - exhaustive census
+  - nauty
+  - bitmask oracle
+  - Lean 4

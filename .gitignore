@@ -1,0 +1,39 @@
+# --- Lean / Lake build output -------------------------------------------------
+.lake/
+
+# --- Compiled artifacts (rebuild from source, see README "Quick start") -------
+*.so
+*.o
+*.a
+*.obj
+
+# --- Python caches -----------------------------------------------------------
+__pycache__/
+*.py[cod]
+
+# --- Generated scan state: large, reproducible, not for git ------------------
+work/tmp/
+work/logs/
+work/log/
+
+# --- Third-party nauty/geng (Apache-2.0): build it separately ----------------
+work/research/
+
+# --- Stale run output sitting next to the sources ----------------------------
+work/*.json
+work/*.jsonl
+work/*.log
+work/*.out
+work/log_*.txt
+work/*.state
+
+# --- Keep the research artifacts that ARE part of the record -----------------
+# source code (.c/.py/.lean/.sh) and notes (.md) are never ignored above;
+# the aggregated census and the cross-check JSONs must stay tracked:
+!work/findings/
+!work/findings/kriesell_census_summary.json
+!work/findings/*.json
+!work/findings/*.jsonl
+
+# --- OS noise ----------------------------------------------------------------
+.DS_Store

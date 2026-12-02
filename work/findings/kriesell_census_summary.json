@@ -1,0 +1,444 @@
+{
+ "generated": "2026-12-02T11:09:54+0500",
+ "hypothesis": "Kriesell (#208): всякий минимально 1-жёсткий граф имеет вершину степени 2",
+ "violation_predicate": "connected && minimallyTough 1 1 && countDegEq 2 == 0",
+ "oracle": "work/fast_invariants.so v15: fi_kriesell_fast (v7/v10 точный критерий за один проход 2^n) + поли-экран v15 (Stoer-Wagner lambda vs Delta)",
+ "headline": "минимально 1-жёстких графов без вершин степени 2 не найдено ни в одном классе; все проверки полны по числу графов (geng -u) или по конструкции, КРОМЕ частичного n=12 (536.6M графов, размер класса не снят)",
+ "totals": {
+  "classes_complete": 7,
+  "classes_total": 8,
+  "graphs_scanned_oracle_path": 1392783195,
+  "violations_found": 0,
+  "minimally_1_tough_no_deg2": 0
+ },
+ "classes": [
+  {
+   "n": 6,
+   "class": "двусвязные/мин.степень 2, все графы n<=6",
+   "method": "перебор по маскам + сверка с независимым Python-эталоном",
+   "deg_pass": 12322,
+   "minimally_1_tough": 75,
+   "violations": 0,
+   "complete": true,
+   "note": "12 322 графа, 75 минимально 1-жёстких, 0 расхождений с fi_kriesell и с Python-эталоном minimally_tough",
+   "source": "work/KRIESELL_v9.md, секция 2"
+  },
+  {
+   "n": 7,
+   "class": "все помеченные графы, delta>=2",
+   "method": "перебор по маскам рёбер (fi_kriesell_exh, v8)",
+   "labeled_masks": 2097152,
+   "enumerated": 2097152,
+   "deg_pass": 1052793,
+   "tau_eq_1": 700500,
+   "minimally_1_tough": 1200,
+   "violations": 0,
+   "complete": true,
+   "note": "все mt1 имеют вершину степени 2; мин. ndeg2 = 3; циклы/не-циклы 360/840",
+   "source": "work/findings/kriesell_exh.json"
+  },
+  {
+   "n": 8,
+   "class": "все помеченные графы, delta>=2",
+   "method": "перебор по маскам рёбер (fi_kriesell_exh, v8)",
+   "labeled_masks": 268435456,
+   "enumerated": 268435456,
+   "deg_pass": 169505868,
+   "tau_eq_1": 105478933,
+   "minimally_1_tough": 22680,
+   "violations": 0,
+   "complete": true,
+   "note": "все mt1 имеют вершину степени 2; мин. ndeg2 = 4; циклы/не-циклы 2520/20160",
+   "source": "work/findings/kriesell_exh.json"
+  },
+  {
+   "n": 9,
+   "class": "двусвязные, delta>=3 (без границы сверху)",
+   "method": "kriesell_geng.py + oвал v10 + поли-экран v15",
+   "graphs": 84151,
+   "seen": 84151,
+   "screened_out": 0,
+   "tau_eq_1": 10382,
+   "tau_gt_1": 73099,
+   "tau_lt_1": 670,
+   "minimally_1_tough": 0,
+   "violations": 0,
+   "expected_class_size": 84151,
+   "complete": true,
+   "best_cover_permille": 466,
+   "best_min_missing": null,
+   "ref_bad": 0,
+   "rc_bad": 0,
+   "shards": 1,
+   "source": [
+    "work/tmp/kri_geng_n9_md3.json",
+    "..."
+   ]
+  },
+  {
+   "n": 10,
+   "class": "двусвязные, delta>=3 (без границы сверху)",
+   "method": "kriesell_geng.py + oвал v10 + поли-экран v15",
+   "graphs": 5201856,
+   "seen": 5201856,
+   "screened_out": 0,
+   "tau_eq_1": 371705,
+   "tau_gt_1": 4812955,
+   "tau_lt_1": 17196,
+   "minimally_1_tough": 0,
+   "violations": 0,
+   "expected_class_size": 5201856,
+   "complete": true,
+   "best_cover_permille": 666,
+   "best_min_missing": 9,
+   "ref_bad": 0,
+   "rc_bad": 0,
+   "shards": 1,
+   "source": [
+    "work/tmp/geng10/AGG_n10.json",
+    "..."
+   ]
+  },
+  {
+   "n": 11,
+   "class": "двусвязные, delta>=3 (без границы сверху)",
+   "method": "kriesell_geng.py + oвал v10 + поли-экран v15",
+   "graphs": 577050233,
+   "seen": 577050233,
+   "screened_out": 0,
+   "tau_eq_1": 20198816,
+   "tau_gt_1": 555982692,
+   "tau_lt_1": 868725,
+   "minimally_1_tough": 0,
+   "violations": 0,
+   "expected_class_size": 577050233,
+   "complete": true,
+   "best_cover_permille": 714,
+   "best_min_missing": 10,
+   "ref_bad": 0,
+   "rc_bad": 0,
+   "shards": 7,
+   "source": [
+    "work/tmp/geng11/n11_17-25.json",
+    "..."
+   ]
+  },
+  {
+   "n": 12,
+   "class": "двусвязные, delta>=3 (без границы сверху)",
+   "method": "kriesell_geng.py + oвал v10 + поли-экран v15",
+   "graphs": 536600000,
+   "seen": 536600010,
+   "screened_out": 10,
+   "tau_eq_1": 481878609,
+   "tau_gt_1": 0,
+   "tau_lt_1": 54721391,
+   "minimally_1_tough": 0,
+   "violations": 0,
+   "expected_class_size": null,
+   "complete": null,
+   "best_cover_permille": 1000,
+   "best_min_missing": 10,
+   "ref_bad": 0,
+   "rc_bad": 0,
+   "shards": 3,
+   "source": [
+    "work/tmp/geng12d3/n12d3_r0of3.json",
+    "..."
+   ]
+  },
+  {
+   "n": 13,
+   "class": "двусвязные, 3<=delta<=Delta<=4",
+   "method": "kriesell_geng.py --screen 1 + oвал v10",
+   "graphs": 3303611,
+   "seen": 3314337,
+   "screened_out": 10726,
+   "tau_eq_1": 486002,
+   "tau_gt_1": 2815301,
+   "tau_lt_1": 2308,
+   "minimally_1_tough": 0,
+   "violations": 0,
+   "expected_class_size": 3314337,
+   "complete": true,
+   "best_cover_permille": 900,
+   "best_min_missing": 10,
+   "shards": 2,
+   "source": [
+    "work/tmp/k13/n13d34_r0of2.json",
+    "work/tmp/k13/n13d34_r1of2.json"
+   ]
+  }
+ ],
+ "cubic_by_construction": {
+  "description": "кубический случай сведён к склейке полюсов: любой кубический контрпример обязан иметь lambda=2 (теорема v10 + отсутствие мостов у 1-жёстких), а любой двусвязный кубический граф с lambda=2 раскладывается 2-рёберным разрезом на (2-полюс, 2-полюс) или (1-полюс, 2-полюс)",
+  "pole_counts_2": {
+   "10": 113,
+   "12": 835,
+   "14": 7589,
+   "16": 82944,
+   "4": 1,
+   "6": 4,
+   "8": 19
+  },
+  "pole_counts_1": {
+   "10": 19,
+   "12": 114,
+   "14": 839,
+   "16": 7618,
+   "6": 1,
+   "8": 4
+  },
+  "verify": {
+   "14": {
+    "verify": 14,
+    "class_size_lambda2": 139,
+    "outside": 0,
+    "verify_ok": true,
+    "glued_raw": 432,
+    "glue_kinds": {
+     "2+2": 378,
+     "1+2": 54
+    },
+    "distinct": 168,
+    "seconds": 0.1,
+    "poles2": {
+     "4": 1,
+     "6": 4,
+     "8": 19,
+     "10": 113,
+     "12": 835,
+     "14": 7589,
+     "16": 82944
+    },
+    "poles1": {
+     "6": 1,
+     "8": 4,
+     "10": 19,
+     "12": 114,
+     "14": 839,
+     "16": 7618
+    },
+    "outside_examples": []
+   },
+   "16": {
+    "verify": 16,
+    "class_size_lambda2": 1046,
+    "outside": 0,
+    "verify_ok": true,
+    "glued_raw": 3333,
+    "glue_kinds": {},
+    "distinct": 1232,
+    "seconds": 0.7,
+    "poles2": {
+     "4": 1,
+     "6": 4,
+     "8": 19,
+     "10": 113,
+     "12": 835,
+     "14": 7589,
+     "16": 82944
+    },
+    "poles1": {
+     "6": 1,
+     "8": 4,
+     "10": 19,
+     "12": 114,
+     "14": 839,
+     "16": 7618
+    },
+    "outside_examples": []
+   },
+   "18": {
+    "verify": 18,
+    "class_size_lambda2": 9398,
+    "outside": 0,
+    "verify_ok": true,
+    "glued_raw": 29095,
+    "glue_kinds": {},
+    "distinct": 10833,
+    "seconds": 9.9,
+    "poles2": {
+     "4": 1,
+     "6": 4,
+     "8": 19,
+     "10": 113,
+     "12": 835,
+     "14": 7589,
+     "16": 82944
+    },
+    "poles1": {
+     "6": 1,
+     "8": 4,
+     "10": 19,
+     "12": 114,
+     "14": 839,
+     "16": 7618
+    },
+    "outside_examples": []
+   }
+  },
+  "scan": {
+   "14": {
+    "glued_raw": 432,
+    "distinct": 168,
+    "graphs": 168,
+    "tau_eq_1": 138,
+    "tau_gt_1": 0,
+    "tau_lt_1": 30,
+    "minimally_1_tough": 0,
+    "violations": 0,
+    "best_cover_tau1_permille": 476,
+    "tau1_min_missing": 11,
+    "seconds": 0.0,
+    "partial": false,
+    "mt1_examples": [],
+    "viol_examples": [],
+    "source": "work/tmp/2sum/tot14.json"
+   },
+   "16": {
+    "glued_raw": 3333,
+    "distinct": 1232,
+    "graphs": 1232,
+    "tau_eq_1": 1041,
+    "tau_gt_1": 0,
+    "tau_lt_1": 191,
+    "minimally_1_tough": 0,
+    "violations": 0,
+    "best_cover_tau1_permille": 500,
+    "tau1_min_missing": 12,
+    "seconds": 1.0,
+    "partial": false,
+    "mt1_examples": [],
+    "viol_examples": [],
+    "source": "work/tmp/2sum/tot16.json"
+   },
+   "18": {
+    "glued_raw": 29095,
+    "distinct": 10833,
+    "graphs": 10833,
+    "tau_eq_1": 9363,
+    "tau_gt_1": 0,
+    "tau_lt_1": 1470,
+    "minimally_1_tough": 0,
+    "violations": 0,
+    "best_cover_tau1_permille": 555,
+    "tau1_min_missing": 12,
+    "seconds": 35.2,
+    "partial": false,
+    "mt1_examples": [],
+    "viol_examples": [],
+    "source": "work/tmp/2sum/tot18.json"
+   },
+   "20": {
+    "glued_raw": 297428,
+    "distinct": 114339,
+    "graphs": 114339,
+    "tau_eq_1": 101416,
+    "tau_gt_1": 0,
+    "tau_lt_1": 12923,
+    "minimally_1_tough": 0,
+    "violations": 0,
+    "best_cover_tau1_permille": 600,
+    "tau1_min_missing": 12,
+    "seconds": 1565.0,
+    "partial": false,
+    "mt1_examples": [],
+    "viol_examples": [],
+    "source": "work/tmp/2sum/tot20.json"
+   }
+  },
+  "verify_class": "geng -q -C -d3 -D3 N, фильтр lambda<=2",
+  "verify_geng_n20_full_class": {
+   "geng_flags": "-C -d3 -D3 20 (весь класс, не выборка)",
+   "class_size": 497818,
+   "lambda_3": 396150,
+   "lambda_le_2": 101668,
+   "outside_construction": 0,
+   "seconds": 141.5,
+   "source": "work/findings/kriesell_verify_n20.json"
+  },
+  "pool_vs_class_bijection": {
+   "14": {
+    "pool_distinct": 168,
+    "biconnected": 139,
+    "with_cut_vertex": 29,
+    "lambda_of_biconnected": {
+     "2": 139
+    },
+    "class_lambda_le_2": 139,
+    "exact_match": true
+   },
+   "16": {
+    "pool_distinct": 1232,
+    "biconnected": 1046,
+    "with_cut_vertex": 186,
+    "lambda_of_biconnected": {
+     "2": 1046
+    },
+    "class_lambda_le_2": 1046,
+    "exact_match": true
+   },
+   "18": {
+    "pool_distinct": 10833,
+    "biconnected": 9398,
+    "with_cut_vertex": 1435,
+    "lambda_of_biconnected": {
+     "2": 9398
+    },
+    "class_lambda_le_2": 9398,
+    "exact_match": true
+   },
+   "20": {
+    "pool_distinct": 114339,
+    "biconnected": 101668,
+    "with_cut_vertex": 12671,
+    "lambda_of_biconnected": {
+     "2": 101668
+    },
+    "class_lambda_le_2": 101668,
+    "exact_match": true
+   }
+  },
+  "bijection_note": "склейки с шарниром не попадают в класс -C; после отсечения их число совпадает с числом кубических двусвязных графов lambda=2 у geng -> конструкция полна и не содержит лишнего",
+  "geng_crosscheck_18": {
+   "seen": 39866,
+   "reached_oracle": 9398,
+   "screened_out": 30468,
+   "tau_eq_1": 9363,
+   "tau_gt_1": 0,
+   "minimally_1_tough": 0,
+   "violations": 0,
+   "source": [
+    "work/tmp/cub18/c18_r0of2.json",
+    "work/tmp/cub18/c18_r1of2.json"
+   ]
+  }
+ },
+ "structural": {
+  "theorem_v10": "tau(G)=1 и lambda(G)=Delta(G)>=3 => ни одного критического ребра; значит контрпример обязан иметь lambda<Delta (кубический => lambda=2)",
+  "theorem_v10_exceptions": 0,
+  "theorem_v10_checked_graphs": 5614337,
+  "lemma_L1": "ребро из минимального 2-рёберного разреза всегда критично (Smin=1, D(e)<=0, tau(G-e)<=1/2)",
+  "lemma_T": "для 1-жёсткого G ребро критично <=> оно мост в G-S для непустого точного S (c(G-S)=|S|) — проверено fi_tight, 0 расхождений",
+  "naive_strengthenings_refuted": [
+   "lambda<delta обязательно — неверно (цепляется за Delta)",
+   "все критичные рёбра лежат в 2-разрезах — неверно (crit_not_in_2ec=45..264)",
+   "ncrit<=n-4 для кубических — пало на n=18 (ncrit=15 при m=27)"
+  ],
+  "near_miss_min_missing": {
+   "7": 8,
+   "8": 8,
+   "9": 9,
+   "10": 9,
+   "11": ">=10",
+   "12": 10,
+   "13": 10,
+   "14": 11,
+   "16": 12,
+   "18": 12,
+   "20": null
+  }
+ },
+ "in_progress": []
+}

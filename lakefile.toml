@@ -1,0 +1,10 @@
+name = "lean_lab"
+version = "0.1.0"
+defaultTargets = ["lean_lab"]
+
+[[lean_lib]]
+name = "LeanLab"
+
+[[lean_exe]]
+name = "lean_lab"
+root = "Main"
