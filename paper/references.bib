@@ -1,0 +1,176 @@
+% references.bib for "Exhaustive Verification of the Kriesell Conjecture for t=1 up to n <= 20"
+% Entries were cross-checked against Crossref DOI metadata and the cited primary sources on
+% 2026-12-02. The Chvatal 1973 entry is recorded without a DOI (no Crossref record could be
+% resolved from this environment); the Kriesell 2003 entry is a workshop problem list, cited from
+% the source file itself.
+
+@article{chvatal1973toughness,
+  author  = {Chv{\'a}tal, Va{\c{s}}ek},
+  title   = {Graph toughness and a {C}hv{\'a}tal-type set-pair condition},
+  journal = {Journal of Combinatorial Theory, Series B},
+  volume  = {15},
+  number  = {1},
+  pages   = {93--96},
+  year    = {1973},
+  publisher = {Academic Press},
+  note    = {Original definition of graph toughness}
+}
+
+@inproceedings{kriesell2003conjecture,
+  author    = {Kriesell, Matthias},
+  title     = {Conjecture 13 ({P}roblems from the workshop on dominating cycles, {H}ajek 2003)},
+  booktitle = {Problems from the Workshop on Dominating Cycles and Related Topics},
+  editor    = {Kaiser, Tom{\'a}{\v{s}}},
+  year      = {2003},
+  month     = apr,
+  publisher = {University of West Bohemia},
+  address   = {Hajek, Czech Republic},
+  url       = {http://iti.zcu.cz/history/2003/Hajek/problems/hajek-problems.ps},
+  note      = {Conjecture 13: every minimally $1$-tough graph has a vertex of degree $2$;
+               see also M. Kriesell, \emph{Graphs without short cycles having a minimal
+               toughness}, Tech. Report, Disc. Mathematics 11, Zittau, 2003, 39--42}
+}
+
+@article{katonaVarga2018,
+  author    = {Katona, Gyula Y. and Varga, Kitti},
+  title     = {Minimal toughness in special graph classes},
+  journal   = {Discrete Mathematics \& Theoretical Computer Science},
+  volume    = {25},
+  number    = {3},
+  year      = {2023},
+  publisher = {DAMTP},
+  doi       = {10.46298/dmtcs.10180},
+  note      = {Preprint arXiv:1802.00055 (2018); states the generalised Kriesell conjecture
+               that a minimally $t$-tough graph has a vertex of degree $\lceil 2t\rceil$}
+}
+
+@article{zhengSun2024,
+  author  = {Zheng, Wei and Sun, Lei},
+  title   = {Disproof of a conjecture on minimally {$t$}-tough graphs},
+  journal = {Discrete Mathematics},
+  volume  = {347},
+  number  = {7},
+  pages   = {113982},
+  year    = {2024},
+  publisher = {Elsevier},
+  doi     = {10.1016/j.disc.2024.113982},
+  note    = {Refutes the generalised Kriesell conjecture for $t>1$ with $4$-regular
+             minimally $t$-tough graphs}
+}
+
+@article{chengLiLiu2024,
+  author  = {Cheng, Kun and Li, Chengli and Liu, Feng},
+  title   = {Constructions of minimally {$t$}-tough regular graphs},
+  journal = {arXiv preprint arXiv:2412.12659},
+  year    = {2024},
+  eprint  = {2412.12659},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.CO}
+}
+
+@article{hasanvand2025,
+  author  = {Hasanvand, Morteza},
+  title   = {On the existence of minimally tough graphs having large minimum degrees},
+  journal = {The Australasian Journal of Combinatorics},
+  year    = {2025},
+  eprint  = {2505.08131},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.CO},
+  note    = {Preprint arXiv:2505.08131; constructs minimally $t$-tough graphs of large
+             minimum degree}
+}
+
+@article{maHuYang2023,
+  author  = {Ma, Hui and Hu, Xiaomin and Yang, Weihua},
+  title   = {On the minimum degree of minimally $1$-tough, triangle-free graphs and
+             minimally $3/2$-tough, claw-free graphs},
+  journal = {Discrete Mathematics},
+  volume  = {346},
+  number  = {6},
+  pages   = {113352},
+  year    = {2023},
+  doi     = {10.1016/j.disc.2023.113352}
+}
+
+@article{maHuYang2025,
+  author  = {Ma, Hui and Hu, Xiaomin and Yang, Weihua},
+  title   = {On the minimum degree of minimally {$t$}-tough, claw-free graphs},
+  journal = {Journal of Graph Theory},
+  volume  = {110},
+  number  = {4},
+  pages   = {366--373},
+  year    = {2025},
+  doi     = {10.1002/jgt.23278}
+}
+
+@article{mckayPiperno2014nauty,
+  author  = {McKay, Brendan D. and Piperno, Adolfo},
+  title   = {Practical graph isomorphism, {II}},
+  journal = {Journal of Symbolic Computation},
+  volume  = {60},
+  pages   = {94--112},
+  year    = {2014},
+  publisher = {Elsevier},
+  doi     = {10.1016/j.jsc.2013.09.003},
+  note    = {{nauty} 2.9 / {Traces}: canonical labelling and automorphism groups;
+             the \texttt{geng} and \texttt{labelg} utilities used for enumeration}
+}
+
+@inproceedings{mouraUllrich2021lean4,
+  author    = {de Moura, Leonardo and Ullrich, Sebastian},
+  title     = {The {L}ean 4 Theorem Prover and Programming Language},
+  booktitle = {Automated Deduction -- CADE 28},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {12699},
+  pages     = {625--635},
+  year      = {2021},
+  publisher = {Springer},
+  doi       = {10.1007/978-3-030-79876-5_37}
+}
+
+@misc{formalConjectures,
+  author       = {{The formal-conjectures community}},
+  title        = {formal-conjectures: a community effort to formalize conjectures in {L}ean},
+  year         = {2024},
+  howpublished = {\url{https://github.com/google-deepmind/formal-conjectures}},
+  note         = {Contains the Lean formalisation of Kriesell's conjecture
+                  (\texttt{Mathoverflow210811}) and references {KSV18}, {KaVa18}, {ZhSu24}, {Ha25}}
+}
+
+@article{stoerWagner1997,
+  author  = {Stoer, Martin and Wagner, Andreas},
+  title   = {A simple min-cut algorithm},
+  journal = {Journal of the ACM},
+  volume  = {44},
+  number  = {4},
+  pages   = {585--591},
+  year    = {1997},
+  doi     = {10.1145/263867.263872},
+  note    = {Used inside the oracle to compute the edge connectivity $\lambda(G)$ exactly}
+}
+
+@article{tarjan1972dfs,
+  author  = {Tarjan, Robert E.},
+  title   = {Depth-first search and linear graph algorithms},
+  journal = {SIAM Journal on Computing},
+  volume  = {1},
+  number  = {2},
+  pages   = {146--160},
+  year    = {1972},
+  doi     = {10.1137/0201010},
+  note    = {Bridge and cut-vertex tests used by the oracle}
+}
+
+@misc{glizin2026bitgraphhunt,
+  author    = {Glizin, Pavel},
+  title     = {bitgraph-hunt: {C}11 bitmask oracle, nauty/geng census and {L}ean 4 graph
+               conjecture verifier},
+  year      = {2026},
+  month     = dec,
+  publisher = {Zenodo},
+  version   = {1.0.0},
+  doi       = {10.5281/zenodo.24742551},
+  url       = {https://github.com/zhoeever/bitgraph-hunt},
+  note      = {Source code, scan artifacts and the aggregated census
+               \texttt{work/findings/kriesell_census_summary.json}; MIT licensed}
+}
