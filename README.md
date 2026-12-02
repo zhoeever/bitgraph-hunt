@@ -1,7 +1,7 @@
 # bitgraph-hunt
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) [![DOI](https://shields.iobadge/DOI-10.5281%2Fzenodo.24742551-blue)](https://doi.org10.5281/zenodo.24742551)
-[![ORCID](https://img.shields.io/badge/ORCID-0009--0002--2146--8895-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0002-2146-8895)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) [![ORCID](https://img.shields.io/badge/ORCID-0009--0002--2146--8895-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0002-2146-8895) [![Lean](https://img.shields.io/badge/Lean-v4.36.0-blue)](lean-toolchain) [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24742551-blue)](https://doi.org/10.5281/zenodo.24742551)
 [![Lean](https://img.shields.io/badge/Lean-v4.36.0-blue?logo=lean&logoColor=white)](lean-toolchain)
 
 Exhaustive-verification harness for finite graph conjectures: a pure-C11 bitmask oracle, a
