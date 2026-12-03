@@ -1,5 +1,7 @@
 cff-version: 1.2.0
-message: "If you use this repository, please cite it as below."
+message: >-
+  If you use these results, cite the preprint (preferred-citation) for the claims and the
+  software archive for the code, oracle and artifacts.
 title: "bitgraph-hunt: C11 Bitmask Oracle, nauty/geng Census & Lean 4 Graph Conjecture Verifier"
 authors:
   - given-names: Pavel
@@ -9,7 +11,8 @@ authors:
 repository-code: "https://github.com/zhoeever/bitgraph-hunt"
 license: MIT
 date-released: 2026-12-02
-type: software-code
+type: software
+version: 1.0.0
 keywords:
   - graph theory
   - Kriesell hypothesis
@@ -18,4 +21,30 @@ keywords:
   - nauty
   - bitmask oracle
   - Lean 4
-doi: "10.5281/zenodo.24742551"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24742551"
+    description: "Zenodo software archive, version v1.0.0 (version of record)"
+  - type: doi
+    value: "10.5281/zenodo.24742550"
+    description: "Zenodo concept DOI for the software archive (always resolves to the latest version)"
+preferred-citation:
+  type: article
+  title: >-
+    Exhaustive Verification of the Kriesell Conjecture for t = 1 up to n ≤ 20:
+    a Zero-Dependency Bitmask Oracle, a Structural λ = ∆ Prune,
+    and a Constructive Cubic 2-Sum Census
+  authors:
+    - given-names: Pavel
+      family-names: Glizin
+      orcid: "https://orcid.org/0009-0002-2146-8895"
+      affiliation: Independent Researcher
+  date-released: 2026-12-02
+  year: 2026
+  month: 12
+  publisher:
+    name: Zenodo
+  doi: "10.5281/zenodo.24756482"
+  url: "https://zenodo.org/records/24756482"
+  license: CC-BY-4.0
+  version: v1

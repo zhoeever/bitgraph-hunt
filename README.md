@@ -1,6 +1,6 @@
 # bitgraph-hunt
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) [![ORCID](https://img.shields.io/badge/ORCID-0009--0002--2146--8895-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0002-2146-8895) [![Lean](https://img.shields.io/badge/Lean-v4.36.0-blue)](lean-toolchain) [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24742551-blue)](https://doi.org/10.5281/zenodo.24742551)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) [![ORCID](https://img.shields.io/badge/ORCID-0009--0002--2146--8895-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0002-2146-8895) [![Lean](https://img.shields.io/badge/Lean-v4.36.0-blue)](lean-toolchain) [![Preprint DOI](https://img.shields.io/badge/Preprint-10.5281%2Fzenodo.24756481-blue)](https://doi.org/10.5281/zenodo.24756481) [![Software DOI](https://img.shields.io/badge/Software-10.5281%2Fzenodo.24742551-blue)](https://doi.org/10.5281/zenodo.24742551)
 
 Exhaustive-verification harness for finite graph conjectures: a pure-C11 bitmask oracle, a
 [nauty](https://pallini.di.uniroma1.it/)/`geng` census layer, constructive reductions that replace
@@ -176,5 +176,29 @@ work/tmp/ work/logs/ work/research/   ignored: checkpoints, logs, third-party na
 ## License and citation
 
 Source code and notes are released under the **MIT License** ([LICENSE](LICENSE)). Third-party
-nauty/geng keeps its own Apache-2.0 terms and is not vendored here. If you use these results, please cite
-[CITATION.cff](CITATION.cff).
+nauty/geng keeps its own Apache-2.0 terms and is not vendored here. [CITATION.cff](CITATION.cff) carries both
+objects; there are two citable, independently archived DOIs:
+
+| object | DOI | what it is |
+|---|---|---|
+| **Preprint** (CC-BY-4.0) | [10.5281/zenodo.24756482](https://doi.org/10.5281/zenodo.24756482) (v1, citable) · concept DOI [10.5281/zenodo.24756481](https://doi.org/10.5281/zenodo.24756481) always resolves to the newest version | the paper: methods, structural theorems, census tables, limitations |
+| **Software** v1.0.0 (MIT) | [10.5281/zenodo.24742551](https://doi.org/10.5281/zenodo.24742551) · [record](https://zenodo.org/records/24742551) | frozen archive of this tree: C11 oracle, scanners, `work/findings/` artifacts, Lean 4 checks |
+
+```bibtex
+@preprint{glizin2026kriesell,
+  author = {Glizin, Pavel},
+  title  = {Exhaustive Verification of the Kriesell Conjecture for t = 1 up to n <= 20:
+            a Zero-Dependency Bitmask Oracle, a Structural lambda = Delta Prune,
+            and a Constructive Cubic 2-Sum Census},
+  year   = {2026},
+  month  = dec,
+  note   = {Preprint, Zenodo},
+  doi    = {10.5281/zenodo.24756482},
+  url    = {https://zenodo.org/records/24756482}
+}
+```
+
+Use the **preprint** DOI for the results, and the **software** DOI (or the `v1.0.0` git tag) when a claim
+depends on this exact revision of the code and artifacts. Any later revision of the paper is published under
+the same preprint concept DOI, so [10.5281/zenodo.24756481](https://doi.org/10.5281/zenodo.24756481) always
+resolves to the current version.
