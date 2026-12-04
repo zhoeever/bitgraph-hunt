@@ -1,0 +1,2839 @@
+{
+ "schema": "compiler_lab/finding/1",
+ "theorem": "T01",
+ "title": "Briggs' conservative coalescing test forbids merges the register file can still afford, on chordal interference graphs",
+ "oracle": "chordal_regalloc 1.4 (C11, libc-only, no heap)",
+ "created": "2026-12-04T00:44:33+0500",
+ "params": {
+  "max_n": 6,
+  "time_budget": 5400.0,
+  "mode": "exhaustive",
+  "kmin": 0,
+  "kmax": 0,
+  "strict_only": false,
+  "both_reject": false,
+  "cap": 4096,
+  "per_n": 250,
+  "breaks_chordal": false,
+  "slice": 3600.0,
+  "slice_cap": 3600.0,
+  "findings": "/tmp/v14/T01_exhaustive_n6_v14.json",
+  "scan_task": "T01"
+ },
+ "status": "partial",
+ "audit": {
+  "reverified": 40,
+  "mismatched": 0,
+  "searched": 148919
+ },
+ "sweep": [
+  {
+   "n": 1,
+   "graphs": 1,
+   "chordal": 1,
+   "pairs": 0,
+   "hits": 0,
+   "tier2_hits": 0,
+   "breaks_chordal_pairs": 0,
+   "retained": 0,
+   "truncated": false,
+   "unmarked": 0,
+   "spread_sampled": false,
+   "distinct_raw_marks": null,
+   "new_raw_marks": 0,
+   "prefix_only": false,
+   "cap_used": 4096,
+   "cap_escalated": false,
+   "chi_backtrack_nodes": 0,
+   "complete": true,
+   "secs": 0.0
+  },
+  {
+   "n": 2,
+   "graphs": 2,
+   "chordal": 2,
+   "pairs": 1,
+   "hits": 0,
+   "tier2_hits": 0,
+   "breaks_chordal_pairs": 0,
+   "retained": 0,
+   "truncated": false,
+   "unmarked": 0,
+   "spread_sampled": false,
+   "distinct_raw_marks": null,
+   "new_raw_marks": 0,
+   "prefix_only": false,
+   "cap_used": 4096,
+   "cap_escalated": false,
+   "chi_backtrack_nodes": 0,
+   "complete": true,
+   "secs": 0.0
+  },
+  {
+   "n": 3,
+   "graphs": 8,
+   "chordal": 8,
+   "pairs": 12,
+   "hits": 0,
+   "tier2_hits": 0,
+   "breaks_chordal_pairs": 0,
+   "retained": 0,
+   "truncated": false,
+   "unmarked": 0,
+   "spread_sampled": false,
+   "distinct_raw_marks": null,
+   "new_raw_marks": 0,
+   "prefix_only": false,
+   "cap_used": 4096,
+   "cap_escalated": false,
+   "chi_backtrack_nodes": 0,
+   "complete": true,
+   "secs": 0.0
+  },
+  {
+   "n": 4,
+   "graphs": 64,
+   "chordal": 61,
+   "pairs": 186,
+   "hits": 48,
+   "tier2_hits": 24,
+   "breaks_chordal_pairs": 0,
+   "retained": 3,
+   "truncated": false,
+   "unmarked": 0,
+   "spread_sampled": false,
+   "distinct_raw_marks": 3,
+   "new_raw_marks": 3,
+   "prefix_only": false,
+   "cap_used": 4096,
+   "cap_escalated": false,
+   "chi_backtrack_nodes": 0,
+   "complete": true,
+   "secs": 0.0
+  },
+  {
+   "n": 5,
+   "graphs": 1024,
+   "chordal": 822,
+   "pairs": 4270,
+   "hits": 2120,
+   "tier2_hits": 1140,
+   "breaks_chordal_pairs": 60,
+   "retained": 22,
+   "truncated": false,
+   "unmarked": 0,
+   "spread_sampled": false,
+   "distinct_raw_marks": 25,
+   "new_raw_marks": 22,
+   "prefix_only": false,
+   "cap_used": 4096,
+   "cap_escalated": false,
+   "chi_backtrack_nodes": 0,
+   "complete": true,
+   "secs": 0.006
+  },
+  {
+   "n": 6,
+   "graphs": 32768,
+   "chordal": 18154,
+   "pairs": 144450,
+   "hits": 91380,
+   "tier2_hits": 53820,
+   "breaks_chordal_pairs": 5580,
+   "retained": 15,
+   "truncated": true,
+   "unmarked": 0,
+   "spread_sampled": false,
+   "distinct_raw_marks": 30,
+   "new_raw_marks": 15,
+   "prefix_only": true,
+   "cap_used": 4096,
+   "cap_escalated": false,
+   "chi_backtrack_nodes": 0,
+   "complete": true,
+   "secs": 0.779
+  }
+ ],
+ "witnesses": [
+  {
+   "task": "T01",
+   "n": 4,
+   "u": 0,
+   "v": 3,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 2,
+   "om_g": 2,
+   "om_c": 2,
+   "deg_union": 2,
+   "deg_u": 2,
+   "deg_v": 0,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 0,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "canon": 3,
+   "mark": 12884901891,
+   "both_reject": 0
+  },
+  {
+   "task": "T01",
+   "n": 4,
+   "u": 0,
+   "v": 1,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 2,
+   "om_g": 2,
+   "om_c": 2,
+   "deg_union": 2,
+   "deg_u": 1,
+   "deg_v": 1,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 0,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "canon": 12,
+   "mark": 51539607553,
+   "both_reject": 0
+  },
+  {
+   "task": "T01",
+   "n": 4,
+   "u": 0,
+   "v": 2,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 2,
+   "om_g": 2,
+   "om_c": 2,
+   "deg_union": 2,
+   "deg_u": 2,
+   "deg_v": 1,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 0,
+   "slack": 0,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "canon": 13,
+   "mark": 55834574850,
+   "both_reject": 1
+  },
+  {
+   "task": "T01",
+   "n": 5,
+   "u": 0,
+   "v": 4,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 2,
+   "om_g": 2,
+   "om_c": 2,
+   "deg_union": 3,
+   "deg_u": 3,
+   "deg_v": 0,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 1,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "canon": 11,
+   "mark": 47244640260,
+   "both_reject": 0
+  },
+  {
+   "task": "T01",
+   "n": 5,
+   "u": 0,
+   "v": 4,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 2,
+   "om_g": 2,
+   "om_c": 2,
+   "deg_union": 2,
+   "deg_u": 2,
+   "deg_v": 0,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 0,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "canon": 13,
+   "mark": 55834574852,
+   "both_reject": 0
+  },
+  {
+   "task": "T01",
+   "n": 5,
+   "u": 0,
+   "v": 4,
+   "k": 3,
+   "chi_g": 3,
+   "chi_c": 3,
+   "om_g": 3,
+   "om_c": 3,
+   "deg_union": 3,
+   "deg_u": 3,
+   "deg_v": 0,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 0,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "canon": 15,
+   "mark": 64424509444,
+   "both_reject": 0
+  },
+  {
+   "task": "T01",
+   "n": 5,
+   "u": 0,
+   "v": 1,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 2,
+   "om_g": 2,
+   "om_c": 2,
+   "deg_union": 3,
+   "deg_u": 2,
+   "deg_v": 1,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 1,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "canon": 76,
+   "mark": 326417514497,
+   "both_reject": 0
+  },
+  {
+   "task": "T01",
+   "n": 5,
+   "u": 1,
+   "v": 3,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 2,
+   "om_g": 2,
+   "om_c": 2,
+   "deg_union": 2,
+   "deg_u": 1,
+   "deg_v": 1,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 0,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "canon": 76,
+   "mark": 326417580035,
+   "both_reject": 0
+  },
+  {
+   "task": "T01",
+   "n": 5,
+   "u": 0,
+   "v": 2,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 2,
+   "om_g": 2,
+   "om_c": 2,
+   "deg_union": 3,
+   "deg_u": 3,
+   "deg_v": 1,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 0,
+   "slack": 1,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "canon": 77,
+   "mark": 330712481794,
+   "both_reject": 1
+  },
+  {
+   "task": "T01",
+   "n": 5,
+   "u": 1,
+   "v": 3,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 2,
+   "om_g": 2,
+   "om_c": 2,
+   "deg_union": 2,
+   "deg_u": 2,
+   "deg_v": 1,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 0,
+   "slack": 0,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "canon": 77,
+   "mark": 330712547331,
+   "both_reject": 1
+  },
+  {
+   "task": "T01",
+   "n": 5,
+   "u": 0,
+   "v": 4,
+   "k": 3,
+   "chi_g": 3,
+   "chi_c": 3,
+   "om_g": 3,
+   "om_c": 3,
+   "deg_union": 3,
+   "deg_u": 3,
+   "deg_v": 0,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 0,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "canon": 31,
+   "mark": 133143986180,
+   "both_reject": 0
+  },
+  {
+   "task": "T01",
+   "n": 5,
+   "u": 0,
+   "v": 1,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 2,
+   "om_g": 2,
+   "om_c": 2,
+   "deg_union": 3,
+   "deg_u": 2,
+   "deg_v": 2,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 0,
+   "slack": 1,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "canon": 86,
+   "mark": 369367187457,
+   "both_reject": 1
+  },
+  {
+   "task": "T01",
+   "n": 5,
+   "u": 0,
+   "v": 3,
+   "k": 3,
+   "chi_g": 2,
+   "chi_c": 3,
+   "om_g": 2,
+   "om_c": 3,
+   "deg_union": 3,
+   "deg_u": 2,
+   "deg_v": 1,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 0,
+   "strict": 0,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "canon": 86,
+   "mark": 369367187459,
+   "both_reject": 0
+  },
+  {
+   "task": "T01",
+   "n": 5,
+   "u": 2,
+   "v": 3,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 2,
+   "om_g": 2,
+   "om_c": 2,
+   "deg_union": 2,
+   "deg_u": 2,
+   "deg_v": 1,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 0,
+   "slack": 0,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "canon": 86,
+   "mark": 369367318531,
+   "both_reject": 1
+  },
+  {
+   "task": "T01",
+   "n": 5,
+   "u": 3,
+   "v": 4,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 2,
+   "om_g": 2,
+   "om_c": 2,
+   "deg_union": 2,
+   "deg_u": 1,
+   "deg_v": 1,
+   "chordal_g": 1,
+   "chordal_c": 0,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 0,
+   "strict": 1,
+   "breaks_chordal": 1,
+   "edges": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "canon": 86,
+   "mark": 369367384068,
+   "both_reject": 0
+  },
+  {
+   "task": "T01",
+   "n": 5,
+   "u": 0,
+   "v": 3,
+   "k": 3,
+   "chi_g": 3,
+   "chi_c": 3,
+   "om_g": 3,
+   "om_c": 3,
+   "deg_union": 3,
+   "deg_u": 3,
+   "deg_v": 1,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 0,
+   "slack": 0,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "canon": 87,
+   "mark": 373662154755,
+   "both_reject": 1
+  },
+  {
+   "task": "T01",
+   "n": 5,
+   "u": 1,
+   "v": 4,
+   "k": 3,
+   "chi_g": 3,
+   "chi_c": 3,
+   "om_g": 3,
+   "om_c": 3,
+   "deg_union": 3,
+   "deg_u": 3,
+   "deg_v": 1,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 0,
+   "slack": 0,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "canon": 95,
+   "mark": 408021958660,
+   "both_reject": 1
+  },
+  {
+   "task": "T01",
+   "n": 5,
+   "u": 0,
+   "v": 1,
+   "k": 3,
+   "chi_g": 3,
+   "chi_c": 3,
+   "om_g": 3,
+   "om_c": 3,
+   "deg_union": 3,
+   "deg_u": 1,
+   "deg_v": 2,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 0,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "canon": 116,
+   "mark": 498216206337,
+   "both_reject": 0
+  },
+  {
+   "task": "T01",
+   "n": 5,
+   "u": 0,
+   "v": 2,
+   "k": 3,
+   "chi_g": 3,
+   "chi_c": 3,
+   "om_g": 3,
+   "om_c": 3,
+   "deg_union": 3,
+   "deg_u": 2,
+   "deg_v": 2,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 0,
+   "slack": 0,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "canon": 117,
+   "mark": 502511173634,
+   "both_reject": 1
+  },
+  {
+   "task": "T01",
+   "n": 5,
+   "u": 1,
+   "v": 4,
+   "k": 3,
+   "chi_g": 3,
+   "chi_c": 3,
+   "om_g": 3,
+   "om_c": 3,
+   "deg_union": 3,
+   "deg_u": 3,
+   "deg_v": 1,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 0,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "canon": 117,
+   "mark": 502511239172,
+   "both_reject": 0
+  },
+  {
+   "task": "T01",
+   "n": 5,
+   "u": 2,
+   "v": 4,
+   "k": 3,
+   "chi_g": 3,
+   "chi_c": 3,
+   "om_g": 3,
+   "om_c": 3,
+   "deg_union": 3,
+   "deg_u": 2,
+   "deg_v": 1,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 0,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "canon": 117,
+   "mark": 502511304708,
+   "both_reject": 0
+  },
+  {
+   "task": "T01",
+   "n": 5,
+   "u": 0,
+   "v": 3,
+   "k": 3,
+   "chi_g": 3,
+   "chi_c": 3,
+   "om_g": 3,
+   "om_c": 3,
+   "deg_union": 3,
+   "deg_u": 3,
+   "deg_v": 2,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 0,
+   "slack": 0,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "canon": 119,
+   "mark": 511101108227,
+   "both_reject": 1
+  },
+  {
+   "task": "T01",
+   "n": 5,
+   "u": 1,
+   "v": 4,
+   "k": 3,
+   "chi_g": 3,
+   "chi_c": 3,
+   "om_g": 3,
+   "om_c": 3,
+   "deg_union": 3,
+   "deg_u": 3,
+   "deg_v": 1,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 0,
+   "slack": 0,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "canon": 119,
+   "mark": 511101173764,
+   "both_reject": 1
+  },
+  {
+   "task": "T01",
+   "n": 5,
+   "u": 1,
+   "v": 2,
+   "k": 3,
+   "chi_g": 3,
+   "chi_c": 3,
+   "om_g": 3,
+   "om_c": 3,
+   "deg_union": 3,
+   "deg_u": 2,
+   "deg_v": 2,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 0,
+   "slack": 0,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "canon": 235,
+   "mark": 1009317380098,
+   "both_reject": 1
+  },
+  {
+   "task": "T01",
+   "n": 5,
+   "u": 1,
+   "v": 3,
+   "k": 3,
+   "chi_g": 3,
+   "chi_c": 3,
+   "om_g": 3,
+   "om_c": 3,
+   "deg_union": 3,
+   "deg_u": 3,
+   "deg_v": 2,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 0,
+   "slack": 0,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "canon": 239,
+   "mark": 1026497249283,
+   "both_reject": 1
+  },
+  {
+   "task": "T01",
+   "n": 6,
+   "u": 0,
+   "v": 5,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 2,
+   "om_g": 2,
+   "om_c": 2,
+   "deg_union": 2,
+   "deg_u": 2,
+   "deg_v": 0,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 0,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "canon": 76,
+   "mark": 326417514501,
+   "both_reject": 0
+  },
+  {
+   "task": "T01",
+   "n": 6,
+   "u": 0,
+   "v": 1,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 2,
+   "om_g": 2,
+   "om_c": 2,
+   "deg_union": 2,
+   "deg_u": 1,
+   "deg_v": 1,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 0,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "canon": 1184,
+   "mark": 5085241278465,
+   "both_reject": 0
+  },
+  {
+   "task": "T01",
+   "n": 6,
+   "u": 3,
+   "v": 4,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 2,
+   "om_g": 2,
+   "om_c": 2,
+   "deg_union": 2,
+   "deg_u": 2,
+   "deg_v": 1,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 0,
+   "slack": 0,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     5
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "canon": 1185,
+   "mark": 5089536245764,
+   "both_reject": 1
+  },
+  {
+   "task": "T01",
+   "n": 6,
+   "u": 3,
+   "v": 5,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 2,
+   "om_g": 2,
+   "om_c": 2,
+   "deg_union": 3,
+   "deg_u": 2,
+   "deg_v": 1,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 1,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     5
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "canon": 1185,
+   "mark": 5089536245762,
+   "both_reject": 0
+  },
+  {
+   "task": "T01",
+   "n": 6,
+   "u": 4,
+   "v": 5,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 2,
+   "om_g": 2,
+   "om_c": 2,
+   "deg_union": 2,
+   "deg_u": 1,
+   "deg_v": 1,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 0,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     5
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "canon": 1185,
+   "mark": 5089536376836,
+   "both_reject": 0
+  },
+  {
+   "task": "T01",
+   "n": 6,
+   "u": 0,
+   "v": 5,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 2,
+   "om_g": 2,
+   "om_c": 2,
+   "deg_union": 2,
+   "deg_u": 2,
+   "deg_v": 0,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 0,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "canon": 77,
+   "mark": 330712547333,
+   "both_reject": 0
+  },
+  {
+   "task": "T01",
+   "n": 6,
+   "u": 1,
+   "v": 5,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 2,
+   "om_g": 2,
+   "om_c": 2,
+   "deg_union": 3,
+   "deg_u": 3,
+   "deg_v": 0,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 1,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "canon": 77,
+   "mark": 330712481797,
+   "both_reject": 0
+  },
+  {
+   "task": "T01",
+   "n": 6,
+   "u": 1,
+   "v": 5,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 2,
+   "om_g": 2,
+   "om_c": 2,
+   "deg_union": 2,
+   "deg_u": 2,
+   "deg_v": 0,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 0,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "canon": 86,
+   "mark": 369367187461,
+   "both_reject": 0
+  },
+  {
+   "task": "T01",
+   "n": 6,
+   "u": 2,
+   "v": 5,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 2,
+   "om_g": 2,
+   "om_c": 2,
+   "deg_union": 2,
+   "deg_u": 2,
+   "deg_v": 0,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 0,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "canon": 86,
+   "mark": 369367318533,
+   "both_reject": 0
+  },
+  {
+   "task": "T01",
+   "n": 6,
+   "u": 0,
+   "v": 1,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 2,
+   "om_g": 2,
+   "om_c": 2,
+   "deg_union": 3,
+   "deg_u": 2,
+   "deg_v": 1,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 1,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "canon": 1108,
+   "mark": 4758823763970,
+   "both_reject": 0
+  },
+  {
+   "task": "T01",
+   "n": 6,
+   "u": 0,
+   "v": 4,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 2,
+   "om_g": 2,
+   "om_c": 2,
+   "deg_union": 4,
+   "deg_u": 2,
+   "deg_v": 2,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 2,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ]
+   ],
+   "canon": 1108,
+   "mark": 4758823763969,
+   "both_reject": 0
+  },
+  {
+   "task": "T01",
+   "n": 6,
+   "u": 1,
+   "v": 3,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 2,
+   "om_g": 2,
+   "om_c": 2,
+   "deg_union": 2,
+   "deg_u": 1,
+   "deg_v": 1,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 0,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "canon": 1108,
+   "mark": 4758823895044,
+   "both_reject": 0
+  },
+  {
+   "task": "T01",
+   "n": 6,
+   "u": 0,
+   "v": 2,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 2,
+   "om_g": 2,
+   "om_c": 2,
+   "deg_union": 2,
+   "deg_u": 1,
+   "deg_v": 1,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 0,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     5
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "canon": 1100,
+   "mark": 4724464091139,
+   "both_reject": 0
+  },
+  {
+   "task": "T01",
+   "n": 6,
+   "u": 1,
+   "v": 2,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 2,
+   "om_g": 2,
+   "om_c": 2,
+   "deg_union": 4,
+   "deg_u": 3,
+   "deg_v": 1,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 2,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     5
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ]
+   ],
+   "canon": 1100,
+   "mark": 4724464025601,
+   "both_reject": 0
+  },
+  {
+   "task": "T01",
+   "n": 6,
+   "u": 2,
+   "v": 4,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 2,
+   "om_g": 2,
+   "om_c": 2,
+   "deg_union": 4,
+   "deg_u": 4,
+   "deg_v": 0,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 2,
+   "strict": 1,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     5
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "canon": 75,
+   "mark": 322122547205,
+   "both_reject": 0
+  }
+ ],
+ "summary": {
+  "elapsed_secs": 1.625,
+  "oracle_version": "chordal_regalloc 1.4 (C11, libc-only, no heap)",
+  "witnesses_recorded": 40,
+  "tier2_recorded": 13,
+  "breaks_chordal_recorded": 1,
+  "strict_chi_preserving": 39,
+  "minimal_n": 4,
+  "minimal_witness": {
+   "n": 4,
+   "k": 2,
+   "pair": [
+    0,
+    1
+   ],
+   "edges": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "graph": "0-3 1-2"
+  },
+  "sweep_complete": false,
+  "predicate": "chordal(G) and |N(u) u N(v)| >= k and chi(G) <= k and chi(G/uv) <= k, with k = max(chi(G), chi(G/uv))",
+  "smallest": [
+   {
+    "n": 4,
+    "k": 2,
+    "pair": [
+     0,
+     3
+    ],
+    "edges": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ]
+    ],
+    "chi_g": 2,
+    "chi_c": 2,
+    "deg_union": 2,
+    "slack": 0,
+    "both_reject": 0,
+    "graph": "0-1 0-2"
+   },
+   {
+    "n": 4,
+    "k": 2,
+    "pair": [
+     0,
+     2
+    ],
+    "edges": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "chi_g": 2,
+    "chi_c": 2,
+    "deg_union": 2,
+    "slack": 0,
+    "both_reject": 1,
+    "graph": "0-1 0-3 1-2"
+   },
+   {
+    "n": 4,
+    "k": 2,
+    "pair": [
+     0,
+     1
+    ],
+    "edges": [
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "chi_g": 2,
+    "chi_c": 2,
+    "deg_union": 2,
+    "slack": 0,
+    "both_reject": 0,
+    "graph": "0-3 1-2"
+   },
+   {
+    "n": 5,
+    "k": 2,
+    "pair": [
+     0,
+     4
+    ],
+    "edges": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ]
+    ],
+    "chi_g": 2,
+    "chi_c": 2,
+    "deg_union": 3,
+    "slack": 1,
+    "both_reject": 0,
+    "graph": "0-1 0-2 0-3"
+   },
+   {
+    "n": 5,
+    "k": 3,
+    "pair": [
+     1,
+     4
+    ],
+    "edges": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "chi_g": 3,
+    "chi_c": 3,
+    "deg_union": 3,
+    "slack": 0,
+    "both_reject": 1,
+    "graph": "0-1 0-2 0-3 0-4 1-2 1-3"
+   },
+   {
+    "n": 5,
+    "k": 3,
+    "pair": [
+     1,
+     3
+    ],
+    "edges": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "chi_g": 3,
+    "chi_c": 3,
+    "deg_union": 3,
+    "slack": 0,
+    "both_reject": 1,
+    "graph": "0-1 0-2 0-3 0-4 1-2 1-4 2-3"
+   },
+   {
+    "n": 5,
+    "k": 3,
+    "pair": [
+     1,
+     2
+    ],
+    "edges": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "chi_g": 3,
+    "chi_c": 3,
+    "deg_union": 3,
+    "slack": 0,
+    "both_reject": 1,
+    "graph": "0-1 0-2 0-3 0-4 1-4 2-3"
+   },
+   {
+    "n": 5,
+    "k": 3,
+    "pair": [
+     0,
+     4
+    ],
+    "edges": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "chi_g": 3,
+    "chi_c": 3,
+    "deg_union": 3,
+    "slack": 0,
+    "both_reject": 0,
+    "graph": "0-1 0-2 0-3 1-2"
+   }
+  ],
+  "minimality": "no witness exists for n < 4",
+  "finished_all_sizes": true
+ }
+}

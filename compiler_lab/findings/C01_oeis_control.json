@@ -1,0 +1,728 @@
+{
+ "schema": 1,
+ "theorem": "C01",
+ "title": "external control against the live encyclopedia",
+ "created": "2026-12-04T01:03:06+0500",
+ "params": {
+  "sequences": {
+   "A058862": "labelled chordal graphs (connected or not)",
+   "A007134": "connected labelled chordal graphs",
+   "A048193": "unlabelled chordal graphs"
+  },
+  "offline": false,
+  "command": "python3 compiler_lab/oracles/oeis_control.py --json findings/C01_oeis_control.json",
+  "census_artifact": "findings/C00_independent_census.json",
+  "pinned_literals_read_with": "ast (the census script is not imported)"
+ },
+ "status": "complete",
+ "summary": {
+  "sizes_in_census": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "sequences_reachable": 3,
+  "sequences_unreachable": [],
+  "pinned_literals_match": true,
+  "measured_match": {
+   "A058862": true,
+   "A007134": true,
+   "A048193": true
+  },
+  "structural_check": "complete",
+  "inversion_match": true,
+  "one_term_ahead": {
+   "n": 9,
+   "kind": "prediction",
+   "assumes": "a(9) from OEIS only; a(1..8), c(1..8) as measured",
+   "predicted_connected": 1910753782,
+   "oeis_connected": 1910753782,
+   "match": true
+  },
+  "problems": [],
+  "secs": 6.0
+ },
+ "sequences": {
+  "A058862": {
+   "meaning": "labelled chordal graphs (connected or not)",
+   "offset": 1,
+   "fetch_error": null,
+   "status": "ok",
+   "meta": {
+    "name": "Number of chordal labeled graphs (connected or not) with n nodes.",
+    "offset": "1,2",
+    "keyword": "nonn,nice",
+    "reference": "N. C. Wormald, Counting labeled chordal graphs. Graphs Combin. 1 (1985), no. 2, 193-200.",
+    "revision": 44,
+    "modified": "2026-07-11T10:23:27-04:00",
+    "created": "2003-05-16T03:00:00-04:00",
+    "terms_available": 18,
+    "url": "https://oeis.org/search?q=id:A058862&fmt=json"
+   },
+   "name": "Number of chordal labeled graphs (connected or not) with n nodes.",
+   "terms_fetched": 18,
+   "terms": [
+    1,
+    2,
+    8,
+    61,
+    822,
+    18154,
+    617675,
+    30888596,
+    2192816760,
+    215488096587,
+    28791414081916,
+    5165908492061926,
+    1234777416771739141,
+    391374602835914994534,
+    164188178238479142509452,
+    91190275638927690566602549,
+    67180489578522784888263983066,
+    65855832577037150798787691752614
+   ],
+   "first_terms": [
+    1,
+    2,
+    8,
+    61,
+    822,
+    18154,
+    617675,
+    30888596,
+    2192816760,
+    215488096587,
+    28791414081916,
+    5165908492061926
+   ],
+   "pinned_literal": [
+    1,
+    2,
+    8,
+    61,
+    822,
+    18154,
+    617675,
+    30888596,
+    2192816760,
+    215488096587
+   ],
+   "pinned_comparisons": [
+    {
+     "n": 1,
+     "pinned": 1,
+     "oeis": 1,
+     "match": true
+    },
+    {
+     "n": 2,
+     "pinned": 2,
+     "oeis": 2,
+     "match": true
+    },
+    {
+     "n": 3,
+     "pinned": 8,
+     "oeis": 8,
+     "match": true
+    },
+    {
+     "n": 4,
+     "pinned": 61,
+     "oeis": 61,
+     "match": true
+    },
+    {
+     "n": 5,
+     "pinned": 822,
+     "oeis": 822,
+     "match": true
+    },
+    {
+     "n": 6,
+     "pinned": 18154,
+     "oeis": 18154,
+     "match": true
+    },
+    {
+     "n": 7,
+     "pinned": 617675,
+     "oeis": 617675,
+     "match": true
+    },
+    {
+     "n": 8,
+     "pinned": 30888596,
+     "oeis": 30888596,
+     "match": true
+    },
+    {
+     "n": 9,
+     "pinned": 2192816760,
+     "oeis": 2192816760,
+     "match": true
+    },
+    {
+     "n": 10,
+     "pinned": 215488096587,
+     "oeis": 215488096587,
+     "match": true
+    }
+   ],
+   "pinned_match": true,
+   "measured_comparisons": [
+    {
+     "n": 1,
+     "measured": 1,
+     "oeis": 1,
+     "match": true
+    },
+    {
+     "n": 2,
+     "measured": 2,
+     "oeis": 2,
+     "match": true
+    },
+    {
+     "n": 3,
+     "measured": 8,
+     "oeis": 8,
+     "match": true
+    },
+    {
+     "n": 4,
+     "measured": 61,
+     "oeis": 61,
+     "match": true
+    },
+    {
+     "n": 5,
+     "measured": 822,
+     "oeis": 822,
+     "match": true
+    },
+    {
+     "n": 6,
+     "measured": 18154,
+     "oeis": 18154,
+     "match": true
+    },
+    {
+     "n": 7,
+     "measured": 617675,
+     "oeis": 617675,
+     "match": true
+    },
+    {
+     "n": 8,
+     "measured": 30888596,
+     "oeis": 30888596,
+     "match": true
+    }
+   ],
+   "measured_match": true,
+   "forward": {
+    "9": 2192816760,
+    "10": 215488096587,
+    "11": 28791414081916,
+    "12": 5165908492061926
+   }
+  },
+  "A007134": {
+   "meaning": "connected labelled chordal graphs",
+   "offset": 1,
+   "fetch_error": null,
+   "status": "ok",
+   "meta": {
+    "name": "Number of connected labeled chordal graphs (or triangulated graphs) with n nodes.",
+    "offset": "1,3",
+    "keyword": "nonn,nice",
+    "reference": "N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence).",
+    "revision": 32,
+    "modified": "2026-07-11T10:19:59-04:00",
+    "created": "1994-04-28T03:00:00-04:00",
+    "terms_available": 18,
+    "url": "https://oeis.org/search?q=id:A007134&fmt=json"
+   },
+   "name": "Number of connected labeled chordal graphs (or triangulated graphs) with n nodes.",
+   "terms_fetched": 18,
+   "terms": [
+    1,
+    1,
+    4,
+    35,
+    541,
+    13302,
+    489287,
+    25864897,
+    1910753782,
+    193328835393,
+    26404671468121,
+    4818917841228328,
+    1167442027829857677,
+    374059462390709800421,
+    158311620026439080777076,
+    88561607724193506845709239,
+    65629642803250494352023169033,
+    64646285130595946195244365518454
+   ],
+   "first_terms": [
+    1,
+    1,
+    4,
+    35,
+    541,
+    13302,
+    489287,
+    25864897,
+    1910753782,
+    193328835393,
+    26404671468121,
+    4818917841228328
+   ],
+   "pinned_literal": [
+    1,
+    1,
+    4,
+    35,
+    541,
+    13302,
+    489287,
+    25864897,
+    1910753782
+   ],
+   "pinned_comparisons": [
+    {
+     "n": 1,
+     "pinned": 1,
+     "oeis": 1,
+     "match": true
+    },
+    {
+     "n": 2,
+     "pinned": 1,
+     "oeis": 1,
+     "match": true
+    },
+    {
+     "n": 3,
+     "pinned": 4,
+     "oeis": 4,
+     "match": true
+    },
+    {
+     "n": 4,
+     "pinned": 35,
+     "oeis": 35,
+     "match": true
+    },
+    {
+     "n": 5,
+     "pinned": 541,
+     "oeis": 541,
+     "match": true
+    },
+    {
+     "n": 6,
+     "pinned": 13302,
+     "oeis": 13302,
+     "match": true
+    },
+    {
+     "n": 7,
+     "pinned": 489287,
+     "oeis": 489287,
+     "match": true
+    },
+    {
+     "n": 8,
+     "pinned": 25864897,
+     "oeis": 25864897,
+     "match": true
+    },
+    {
+     "n": 9,
+     "pinned": 1910753782,
+     "oeis": 1910753782,
+     "match": true
+    }
+   ],
+   "pinned_match": true,
+   "measured_comparisons": [
+    {
+     "n": 1,
+     "measured": 1,
+     "oeis": 1,
+     "match": true
+    },
+    {
+     "n": 2,
+     "measured": 1,
+     "oeis": 1,
+     "match": true
+    },
+    {
+     "n": 3,
+     "measured": 4,
+     "oeis": 4,
+     "match": true
+    },
+    {
+     "n": 4,
+     "measured": 35,
+     "oeis": 35,
+     "match": true
+    },
+    {
+     "n": 5,
+     "measured": 541,
+     "oeis": 541,
+     "match": true
+    },
+    {
+     "n": 6,
+     "measured": 13302,
+     "oeis": 13302,
+     "match": true
+    },
+    {
+     "n": 7,
+     "measured": 489287,
+     "oeis": 489287,
+     "match": true
+    },
+    {
+     "n": 8,
+     "measured": 25864897,
+     "oeis": 25864897,
+     "match": true
+    }
+   ],
+   "measured_match": true,
+   "forward": {
+    "9": 1910753782,
+    "10": 193328835393,
+    "11": 26404671468121,
+    "12": 4818917841228328
+   }
+  },
+  "A048193": {
+   "meaning": "unlabelled chordal graphs",
+   "offset": 1,
+   "fetch_error": null,
+   "status": "ok",
+   "meta": {
+    "name": "Number of chordal graphs (or triangulated graphs) on n vertices.",
+    "offset": "1,2",
+    "keyword": "nonn,more",
+    "reference": "",
+    "revision": 50,
+    "modified": "2026-07-11T10:23:13-04:00",
+    "created": "1999-12-11T03:00:00-05:00",
+    "terms_available": 20,
+    "url": "https://oeis.org/search?q=id:A048193&fmt=json"
+   },
+   "name": "Number of chordal graphs (or triangulated graphs) on n vertices.",
+   "terms_fetched": 20,
+   "terms": [
+    1,
+    2,
+    4,
+    10,
+    27,
+    94,
+    393,
+    2119,
+    14524,
+    126758,
+    1392387,
+    19109099,
+    326005775,
+    6905776799,
+    181945055235,
+    5985406996403,
+    247178491630853,
+    12895963060540295,
+    855912598965399807,
+    72786012927793961715
+   ],
+   "first_terms": [
+    1,
+    2,
+    4,
+    10,
+    27,
+    94,
+    393,
+    2119,
+    14524,
+    126758,
+    1392387,
+    19109099
+   ],
+   "pinned_literal": [
+    1,
+    2,
+    4,
+    10,
+    27,
+    94,
+    393,
+    2119,
+    14524
+   ],
+   "pinned_comparisons": [
+    {
+     "n": 1,
+     "pinned": 1,
+     "oeis": 1,
+     "match": true
+    },
+    {
+     "n": 2,
+     "pinned": 2,
+     "oeis": 2,
+     "match": true
+    },
+    {
+     "n": 3,
+     "pinned": 4,
+     "oeis": 4,
+     "match": true
+    },
+    {
+     "n": 4,
+     "pinned": 10,
+     "oeis": 10,
+     "match": true
+    },
+    {
+     "n": 5,
+     "pinned": 27,
+     "oeis": 27,
+     "match": true
+    },
+    {
+     "n": 6,
+     "pinned": 94,
+     "oeis": 94,
+     "match": true
+    },
+    {
+     "n": 7,
+     "pinned": 393,
+     "oeis": 393,
+     "match": true
+    },
+    {
+     "n": 8,
+     "pinned": 2119,
+     "oeis": 2119,
+     "match": true
+    },
+    {
+     "n": 9,
+     "pinned": 14524,
+     "oeis": 14524,
+     "match": true
+    }
+   ],
+   "pinned_match": true,
+   "measured_comparisons": [
+    {
+     "n": 1,
+     "measured": 1,
+     "oeis": 1,
+     "match": true
+    },
+    {
+     "n": 2,
+     "measured": 2,
+     "oeis": 2,
+     "match": true
+    },
+    {
+     "n": 3,
+     "measured": 4,
+     "oeis": 4,
+     "match": true
+    },
+    {
+     "n": 4,
+     "measured": 10,
+     "oeis": 10,
+     "match": true
+    },
+    {
+     "n": 5,
+     "measured": 27,
+     "oeis": 27,
+     "match": true
+    },
+    {
+     "n": 6,
+     "measured": 94,
+     "oeis": 94,
+     "match": true
+    },
+    {
+     "n": 7,
+     "measured": 393,
+     "oeis": 393,
+     "match": true
+    },
+    {
+     "n": 8,
+     "measured": 2119,
+     "oeis": 2119,
+     "match": true
+    }
+   ],
+   "measured_match": true,
+   "forward": {
+    "9": 14524,
+    "10": 126758,
+    "11": 1392387,
+    "12": 19109099
+   }
+  }
+ },
+ "set_construction": {
+  "rows": [
+   {
+    "n": 1,
+    "connected_in": 1,
+    "labelled_derived": 1,
+    "labelled_measured": 1,
+    "match": true
+   },
+   {
+    "n": 2,
+    "connected_in": 1,
+    "labelled_derived": 2,
+    "labelled_measured": 2,
+    "match": true
+   },
+   {
+    "n": 3,
+    "connected_in": 4,
+    "labelled_derived": 8,
+    "labelled_measured": 8,
+    "match": true
+   },
+   {
+    "n": 4,
+    "connected_in": 35,
+    "labelled_derived": 61,
+    "labelled_measured": 61,
+    "match": true
+   },
+   {
+    "n": 5,
+    "connected_in": 541,
+    "labelled_derived": 822,
+    "labelled_measured": 822,
+    "match": true
+   },
+   {
+    "n": 6,
+    "connected_in": 13302,
+    "labelled_derived": 18154,
+    "labelled_measured": 18154,
+    "match": true
+   },
+   {
+    "n": 7,
+    "connected_in": 489287,
+    "labelled_derived": 617675,
+    "labelled_measured": 617675,
+    "match": true
+   },
+   {
+    "n": 8,
+    "connected_in": 25864897,
+    "labelled_derived": 30888596,
+    "labelled_measured": 30888596,
+    "match": true
+   }
+  ],
+  "error": null,
+  "match": true,
+  "verdict": "complete"
+ },
+ "one_term_ahead": {
+  "rows": [
+   {
+    "n": 1,
+    "kind": "measured",
+    "predicted_connected": 1,
+    "measured_connected": 1,
+    "match": true
+   },
+   {
+    "n": 2,
+    "kind": "measured",
+    "predicted_connected": 1,
+    "measured_connected": 1,
+    "match": true
+   },
+   {
+    "n": 3,
+    "kind": "measured",
+    "predicted_connected": 4,
+    "measured_connected": 4,
+    "match": true
+   },
+   {
+    "n": 4,
+    "kind": "measured",
+    "predicted_connected": 35,
+    "measured_connected": 35,
+    "match": true
+   },
+   {
+    "n": 5,
+    "kind": "measured",
+    "predicted_connected": 541,
+    "measured_connected": 541,
+    "match": true
+   },
+   {
+    "n": 6,
+    "kind": "measured",
+    "predicted_connected": 13302,
+    "measured_connected": 13302,
+    "match": true
+   },
+   {
+    "n": 7,
+    "kind": "measured",
+    "predicted_connected": 489287,
+    "measured_connected": 489287,
+    "match": true
+   },
+   {
+    "n": 8,
+    "kind": "measured",
+    "predicted_connected": 25864897,
+    "measured_connected": 25864897,
+    "match": true
+   },
+   {
+    "n": 9,
+    "kind": "prediction",
+    "assumes": "a(9) from OEIS only; a(1..8), c(1..8) as measured",
+    "predicted_connected": 1910753782,
+    "oeis_connected": 1910753782,
+    "match": true
+   }
+  ],
+  "error": null,
+  "match": true
+ }
+}

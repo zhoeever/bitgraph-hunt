@@ -1,0 +1,72 @@
+{
+ "schema": 1,
+ "theorem": "TIER2",
+ "oracle": "chordal_regalloc 1.4 (C11, libc-only, no heap)",
+ "max_n": 6,
+ "status": "complete",
+ "per_size": {
+  "2": {
+   "t01_hits_at_k": 0,
+   "tier2_size_and_george": 0,
+   "tier2_all_four_refuse": 0
+  },
+  "3": {
+   "t01_hits_at_k": 0,
+   "tier2_size_and_george": 0,
+   "tier2_all_four_refuse": 0
+  },
+  "4": {
+   "t01_hits_at_k": 48,
+   "tier2_size_and_george": 24,
+   "tier2_all_four_refuse": 0
+  },
+  "5": {
+   "t01_hits_at_k": 2120,
+   "tier2_size_and_george": 1140,
+   "tier2_all_four_refuse": 0
+  },
+  "6": {
+   "t01_hits_at_k": 91380,
+   "tier2_size_and_george": 53820,
+   "tier2_all_four_refuse": 1080
+  }
+ },
+ "smallest_tier2_shipped_pair": {
+  "n": 4,
+  "u": 0,
+  "v": 2,
+  "k": 2,
+  "edges": "0-1 0-3 1-2",
+  "deg_union": 2,
+  "common": [
+   1
+  ],
+  "max_common_deg": 2,
+  "chi_g": 2,
+  "chi_guv": 2,
+  "size_accepts": false,
+  "george_accepts": false,
+  "simplified_accepts": true,
+  "full_accepts": true
+ },
+ "smallest_tier2_all_four": {
+  "n": 6,
+  "u": 2,
+  "v": 4,
+  "k": 2,
+  "edges": "0-2 0-4 0-5 1-2 1-3",
+  "deg_union": 2,
+  "common": [
+   0
+  ],
+  "max_common_deg": 3,
+  "chi_g": 2,
+  "chi_guv": 2,
+  "size_accepts": false,
+  "george_accepts": false,
+  "simplified_accepts": false,
+  "full_accepts": false
+ },
+ "method": "ctypes over the shipped .so, enumerating every labelled graph in the same order as oracles/criteria_audit.c; the published Briggs forms are re-implemented here from George & Appel's statement rather than called, so agreement is a cross-check",
+ "claim_under_test": "tier2 == 'the entire conservative family loses the merge' is FALSE until the size where tier2_all_four_refuse first becomes nonzero"
+}

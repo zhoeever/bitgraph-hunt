@@ -1,0 +1,176 @@
+{
+ "schema": "compiler_lab/perfect_shortcut_v2",
+ "task": "P4",
+ "oracle": "chordal_regalloc 1.2",
+ "command": "python3 oracles/test_perfect_shortcut.py --max-n 16 --samples 200 --pairs 6 --json findings/perfect_shortcut.json",
+ "created": "2026-12-03T21:20:42+0500",
+ "params": {
+  "min_n": 9,
+  "max_n": 16,
+  "samples": 200,
+  "pairs": 6,
+  "py_max_n": 12,
+  "spill_tlimit": 5.0,
+  "seed": 20261203,
+  "time_budget": 900.0
+ },
+ "summary": {
+  "graphs": 3200,
+  "chordal_verified": 14463,
+  "contractions": 12154,
+  "contractions_nonchordal": 891,
+  "legB_verdicts": 15354,
+  "legC_verdicts": 8979,
+  "py_capped": 0,
+  "spill_aborted": 0,
+  "spill_nodes_max": 257,
+  "spill_nodes_mean": 52,
+  "failures": 0,
+  "sizes_done": [
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "status": "complete",
+  "stop_reason": null
+ },
+ "per_size": [
+  {
+   "n": 9,
+   "source": "interval",
+   "graphs": 200
+  },
+  {
+   "n": 9,
+   "source": "constructive",
+   "graphs": 200
+  },
+  {
+   "n": 10,
+   "source": "interval",
+   "graphs": 200
+  },
+  {
+   "n": 10,
+   "source": "constructive",
+   "graphs": 200
+  },
+  {
+   "n": 11,
+   "source": "interval",
+   "graphs": 200
+  },
+  {
+   "n": 11,
+   "source": "constructive",
+   "graphs": 200
+  },
+  {
+   "n": 12,
+   "source": "interval",
+   "graphs": 200
+  },
+  {
+   "n": 12,
+   "source": "constructive",
+   "graphs": 200
+  },
+  {
+   "n": 13,
+   "source": "interval",
+   "graphs": 200
+  },
+  {
+   "n": 13,
+   "source": "constructive",
+   "graphs": 200
+  },
+  {
+   "n": 14,
+   "source": "interval",
+   "graphs": 200
+  },
+  {
+   "n": 14,
+   "source": "constructive",
+   "graphs": 200
+  },
+  {
+   "n": 15,
+   "source": "interval",
+   "graphs": 200
+  },
+  {
+   "n": 15,
+   "source": "constructive",
+   "graphs": 200
+  },
+  {
+   "n": 16,
+   "source": "interval",
+   "graphs": 200
+  },
+  {
+   "n": 16,
+   "source": "constructive",
+   "graphs": 200
+  }
+ ],
+ "negative_controls": [
+  {
+   "n": 6,
+   "rim": 5,
+   "chordal": 0,
+   "omega": 3,
+   "chi_oracle": 4,
+   "min_spill_at_omega": 1,
+   "spill_nodes": 6,
+   "py_colorable_at_omega": false,
+   "py_nodes": 28,
+   "rejects": true
+  },
+  {
+   "n": 8,
+   "rim": 7,
+   "chordal": 0,
+   "omega": 3,
+   "chi_oracle": 4,
+   "min_spill_at_omega": 1,
+   "spill_nodes": 8,
+   "py_colorable_at_omega": false,
+   "py_nodes": 40,
+   "rejects": true
+  },
+  {
+   "n": 10,
+   "rim": 9,
+   "chordal": 0,
+   "omega": 3,
+   "chi_oracle": 4,
+   "min_spill_at_omega": 1,
+   "spill_nodes": 10,
+   "py_colorable_at_omega": false,
+   "py_nodes": 52,
+   "rejects": true
+  },
+  {
+   "n": 12,
+   "rim": 11,
+   "chordal": 0,
+   "omega": 3,
+   "chi_oracle": 4,
+   "min_spill_at_omega": 1,
+   "spill_nodes": 12,
+   "py_colorable_at_omega": false,
+   "py_nodes": 64,
+   "rejects": true
+  }
+ ],
+ "failure_examples": [],
+ "caveat": "cr_chi_leq shares cr_chi's chordal shortcut and was measured spending 0 search nodes on chordal graphs, so it is not used as evidence here; the independent legs are cr_min_spill (no chordal branch), an explicitly verified PEO colouring, and Python backtracking"
+}

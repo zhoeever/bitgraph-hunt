@@ -1,0 +1,163 @@
+{
+ "command": "python3 compiler_lab/lean/crosscheck.py",
+ "tactic": "native_decide",
+ "max_n": 6,
+ "limit": 40,
+ "created": "2026-12-04T00:43:52+0500",
+ "artifacts": [
+  {
+   "task": "T01_briggs_false_negatives.json",
+   "artifact": "T01_briggs_false_negatives.json",
+   "rows_available": 40,
+   "rows_checked": 40,
+   "rejected": 0,
+   "agreed": true,
+   "ns_checked": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "task": "T02_aggressive_spill.json",
+   "artifact": "T02_aggressive_spill.json",
+   "rows_available": 35,
+   "rows_checked": 35,
+   "rejected": 0,
+   "agreed": true,
+   "ns_checked": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "task": "T01b_chordality_breaking.json",
+   "artifact": "T01b_chordality_breaking.json",
+   "rows_available": 8,
+   "rows_checked": 8,
+   "rejected": 0,
+   "agreed": true,
+   "ns_checked": [
+    5,
+    6
+   ]
+  },
+  {
+   "task": "T01b_deep_n12.json",
+   "artifact": "T01b_deep_n12.json",
+   "rows_available": 11,
+   "rows_checked": 11,
+   "rejected": 0,
+   "agreed": true,
+   "ns_checked": [
+    5,
+    6
+   ]
+  },
+  {
+   "task": "T01_deep_n12.json",
+   "artifact": "T01_deep_n12.json",
+   "rows_available": 40,
+   "rows_checked": 40,
+   "rejected": 0,
+   "agreed": true,
+   "ns_checked": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "task": "T01_deep_n13.json",
+   "artifact": "T01_deep_n13.json",
+   "rows_available": 40,
+   "rows_checked": 40,
+   "rejected": 0,
+   "agreed": true,
+   "ns_checked": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "task": "T02_deep_n12.json",
+   "artifact": "T02_deep_n12.json",
+   "rows_available": 35,
+   "rows_checked": 35,
+   "rejected": 0,
+   "agreed": true,
+   "ns_checked": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "task": "T02_deep_n13.json",
+   "artifact": "T02_deep_n13.json",
+   "rows_available": 35,
+   "rows_checked": 35,
+   "rejected": 0,
+   "agreed": true,
+   "ns_checked": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "task": "T01_exhaustive_n7.json",
+   "artifact": "T01_exhaustive_n7.json",
+   "rows_available": 40,
+   "rows_checked": 40,
+   "rejected": 0,
+   "agreed": true,
+   "ns_checked": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "task": "T02_exhaustive_n7.json",
+   "artifact": "T02_exhaustive_n7.json",
+   "rows_available": 15,
+   "rows_checked": 15,
+   "rejected": 0,
+   "agreed": true,
+   "ns_checked": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "task": "T01b_exhaustive_n8.json",
+   "artifact": "T01b_exhaustive_n8.json",
+   "rows_available": 9,
+   "rows_checked": 9,
+   "rejected": 0,
+   "agreed": true,
+   "ns_checked": [
+    5,
+    6
+   ]
+  },
+  {
+   "task": "T02_exhaustive_n8.json",
+   "artifact": "T02_exhaustive_n8.json",
+   "rows_available": 15,
+   "rows_checked": 15,
+   "rejected": 0,
+   "agreed": true,
+   "ns_checked": [
+    4,
+    5,
+    6
+   ]
+  }
+ ],
+ "rejected_total": 0
+}

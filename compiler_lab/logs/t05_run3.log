@@ -1,0 +1,14 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /home/c2412/projects/lean-lab/.z3env, got /home/c2412/projects/lean-lab/compiler_lab/../.z3env
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/c2412/projects/lean-lab/.z3env, got /home/c2412/projects/lean-lab/compiler_lab/../.z3env
+evaluated 2148 instances (2148 exact-proved) -> 5 certified cases in 33.646s
+mbp lost on 1479 rows (worst 97.895%), exttsp on 964 rows (worst 64.444%)
+live llc: screened 1532 rows intact, 892 lost (worst 83.333%), folds skipped 0
+minimal counterexamples: {"mbp": {"n": 5, "name": "loop-n5-s261449907>>>", "mode": "loop", "reducible": false, "loss_pct": 96.774, "file": "case03_rpo.ll"}, "exttsp": {"n": 8, "name": "diamond-n8-s791298489>>>>", "mode": "diamond", "reducible": true, "loss_pct": 64.444, "file": "case04_rpo.ll"}, "rpo_frontend": {"n": 5, "name": "loop-n5-s261449907>>>>>", "mode": "loop", "reducible": false, "loss_pct": 98.413, "file": "case05_rpo.ll"}, "live_llc": {"n": 5, "name": "loop-n5-s261449907>>>>>>>", "mode": "loop", "reducible": false, "loss_pct": 75.556, "file": "case02_rpo.ll"}, "live_llc_screened": {"n": 5, "name": "loop-n5-s261449907>>>>>>>", "mode": "loop", "reducible": false, "proved": true, "loss_pct": 75.556, "smallest_n": 5, "n_shrinking": [5, 6, 7, 8, 9]}}
+case                   n        mode     opt     rpo     mbp     ext     ils     ann | loss% rpo/mbp/ext/live
+loop-n5-s261449907>>   5        loop   2.953   0.047   1.984   2.953   2.953   2.953 |  98.4/ 32.8/  0.0/  0.0
+loop-n5-s261449907>>   5        loop   2.906   0.094   0.094   2.906   2.906   2.906 |  96.8/ 96.8/  0.0/  0.0
+random-n6-s9770267>>   6      random   3.562   0.562   1.125   3.562   3.562   3.562 |  84.2/ 68.4/  0.0/ 83.3
+loop-n5-s261449907>>   5        loop   2.109   0.625   1.219   2.109   2.109   2.109 |  70.4/ 42.2/  0.0/ 75.6
+diamond-n8-s79129848   8     diamond   2.812   2.344   2.625   1.000   2.812   2.812 |  16.7/  6.7/ 64.4/  0.0
+invariants: {"anneal_calls": 5, "brute_checks": 4, "climb_exttsp_gens": 14, "climb_mbp_gens": 14, "climb_rpo_gens": 14, "energy_mismatch_max": 0.0, "evaluated": 2148, "float32_rounded_total": 0, "live_climb_gens": 14, "live_intact": 15, "live_intact_rows": 1532, "live_lost_rows": 631, "live_min_loss_pct": 75.556, "live_min_n": 5, "live_screen_confirmed": 5, "live_screen_secs": 13.694, "live_screened": 1200, "port_optimistic_rows": 314, "port_pessimistic_rows": 660, "port_vs_live_gap_mean": -0.191448, "port_vs_live_gap_median": -0.01875, "port_vs_live_gap_worst": 0.728682, "proved_rows": 2148, "rounding_warnings_total": 0, "rows": 2148, "search_secs": 32.238, "z3_checks": 5}
+wrote /home/c2412/projects/lean-lab/compiler_lab/findings/T05_adversarial_cfg.json + /home/c2412/projects/lean-lab/compiler_lab/findings/t05_cases

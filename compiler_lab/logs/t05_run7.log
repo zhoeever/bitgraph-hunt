@@ -1,0 +1,26 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /home/c2412/projects/lean-lab/.z3env, got /home/c2412/projects/lean-lab/compiler_lab/../.z3env
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/c2412/projects/lean-lab/.z3env, got /home/c2412/projects/lean-lab/compiler_lab/../.z3env
+evaluated 2538 instances (2538 exact-proved) -> 5 certified cases in 46.895s
+mbp lost on 1735 rows (worst 96.519%), exttsp on 1154 rows (worst 59.627%)
+live llc: 1606 llc runs -> 1606 rows with an intact machine CFG, 892 lost (worst 91.304%), 0 folded and dropped; counter mismatch 0
+minimal counterexamples: {"mbp": {"n": 5, "name": "loop-n5-s261449907>>>>", "mode": "loop", "reducible": false, "loss_pct": 33.158, "file": "case04_rpo.ll"}, "exttsp": {"n": 5, "name": "diamond-n5-s450831234>>>", "mode": "diamond", "reducible": false, "loss_pct": 59.627, "file": "case03_rpo.ll"}, "rpo_frontend": {"n": 5, "name": "loop-n5-s261449907>>>>", "mode": "loop", "reducible": false, "loss_pct": 98.421, "file": "case04_rpo.ll"}, "live_llc": {"n": 5, "name": "loop-n5-s261449907>>>>", "mode": "loop", "reducible": true, "loss_pct": 91.304, "file": "case01_rpo.ll"}, "live_llc_screened": {"n": 5, "name": "loop-n5-s261449907>>>>", "mode": "loop", "reducible": true, "proved": true, "loss_pct": 91.304, "smallest_n": 5, "n_shrinking": [5, 6, 7, 8]}}
+  n  rows proved mbp-lost  worst% ext-lost  worst%  live live-lost  worst%
+  5   438    438      217    94.5       75    59.6   438       180    91.3
+  6   867    867      611    96.5      208    26.0   867       513    91.3
+  7   176    176      125    68.8       97    27.9   176       115    49.5
+  8   236    236      182    91.4      114    50.0   125        84    47.8
+  9   127    127       75    75.0       90    44.2     0         0     0.0
+ 10   177    177      135    78.2      147    41.5     0         0     0.0
+ 11   157    157      136    96.4      128    24.7     0         0     0.0
+ 12   169    169      104    80.0      134    44.6     0         0     0.0
+ 13    78     78       61    56.4       66    18.7     0         0     0.0
+ 14   113    113       89    82.7       95    19.3     0         0     0.0
+live llc coverage spans n=[5, 8] (the screening budget walks sizes upward, so the largest sizes are unmeasured)
+case                   n        mode     opt     rpo     mbp     ext     ils     ann | loss% rpo/mbp/ext/live
+loop-n5-s261449907>>   5        loop   2.969   0.047   1.984   2.969   2.969   2.969 |  98.4/ 33.2/  0.0/  0.0
+random-n6-s9770267>>   6      random   3.922   0.172   0.172   3.922   3.922   3.922 |  95.6/ 95.6/  0.0/  0.0
+loop-n5-s261449907>>   5        loop   1.078   1.047   1.047   1.078   1.078   1.078 |   2.9/  2.9/  0.0/ 91.3
+loop-n5-s261449907>>   5        loop   1.078   1.031   1.078   1.078   1.078   1.078 |   4.3/  0.0/  0.0/ 91.3
+diamond-n5-s45083123   5     diamond   2.516   2.031   2.031   1.016   2.516   2.516 |  19.3/ 19.3/ 59.6/ 19.3
+invariants: {"anneal_calls": 5, "brute_checks": 5, "climb_exttsp_gens": 16, "climb_mbp_gens": 16, "climb_rpo_gens": 16, "energy_mismatch_max": 0.0, "evaluated": 2538, "float32_rounded_total": 0, "live_climb_gens": 16, "live_intact": 15, "live_llc_calls": 1606, "live_min_loss_pct": 91.304, "live_min_n": 5, "live_rows_intact": 1606, "live_rows_lost": 892, "live_screen_confirmed": 5, "live_screen_secs": 13.666, "port_exact_rows": 239, "port_overstates_rows": 691, "port_understates_rows": 270, "port_vs_live_gap_mean": -0.226855, "port_vs_live_gap_median": -0.068182, "port_vs_live_gap_rows": 1200, "port_vs_live_gap_worst": 0.728682, "proved_rows": 2538, "rounding_warnings_total": 0, "rows": 2538, "search_secs": 45.489, "z3_checks": 5}
+wrote /home/c2412/projects/lean-lab/compiler_lab/findings/T05_adversarial_cfg.json + /home/c2412/projects/lean-lab/compiler_lab/findings/t05_cases

@@ -1,0 +1,7 @@
+n=1 mode=U part=0/1 seen=1 chordal=1 unlabeled=1 types=1 secs=0
+n=2 mode=U part=0/1 seen=2 chordal=2 unlabeled=2 types=2 secs=0
+n=3 mode=U part=0/1 seen=8 chordal=8 unlabeled=4 types=3 secs=0
+n=4 mode=U part=0/1 seen=64 chordal=61 unlabeled=10 types=5 secs=0
+n=5 mode=U part=0/1 seen=1024 chordal=822 unlabeled=27 types=7 secs=0
+n=6 mode=U part=0/1 seen=32768 chordal=18154 unlabeled=94 types=11 secs=0
+n=7 mode=U part=0/1 seen=2097152 chordal=617675 unlabeled=393 types=15 secs=1

@@ -1,0 +1,12 @@
+# Standalone Lake project so the compiler_lab checks build on their own:
+#   cd compiler_lab/lean && lake build
+# Deliberately separate from the repository root package: the lab must not be
+# coupled to anything the preprint builds, and RegAlloc.lean imports nothing
+# beyond Lean core (no Mathlib).
+name = "compiler_lab"
+version = "0.1.0"
+defaultTargets = ["RegAlloc"]
+
+[[lean_lib]]
+name = "RegAlloc"
+globs = ["RegAlloc"]

@@ -1,0 +1,61 @@
+--- n=1 05:55:49 ---
+n=1 oracle="chordal_regalloc 1.4 (C11, libc-only, no heap)" part=0/1 graphs=1 chordal=1 pairs=0 hits_size=0 hits_simplified=0 hits_full=0 tier2_size_and_george=0 size_bless_george_refuse=0 george_bless_size_refuse=0 simpl_bless_george_refuse=0 full_bless_george_refuse=0 george_bless_full_refuse=0 size_bless_simpl_refuse=0 size_bless_full_refuse=0 simpl_bless_full_refuse=0 george_pre_vs_post_differs=0 t02_forced=0 t02_blessed_size=0 t02_blessed_simplified=0 t02_blessed_full=0 t02_blessed_george=0 tier2_blessed_simplified=0 tier2_blessed_full=0 tier2_blessed_neither=0 published_briggs_derivation_check=0 predicate_mismatch=0 chi_calls=0 secs=0 complete=1
+exit=0
+--- n=2 05:55:49 ---
+n=2 oracle="chordal_regalloc 1.4 (C11, libc-only, no heap)" part=0/1 graphs=2 chordal=2 pairs=1 hits_size=0 hits_simplified=0 hits_full=0 tier2_size_and_george=0 size_bless_george_refuse=0 george_bless_size_refuse=0 simpl_bless_george_refuse=0 full_bless_george_refuse=0 george_bless_full_refuse=0 size_bless_simpl_refuse=0 size_bless_full_refuse=0 simpl_bless_full_refuse=0 george_pre_vs_post_differs=0 t02_forced=0 t02_blessed_size=0 t02_blessed_simplified=0 t02_blessed_full=0 t02_blessed_george=0 tier2_blessed_simplified=0 tier2_blessed_full=0 tier2_blessed_neither=0 published_briggs_derivation_check=0 predicate_mismatch=0 chi_calls=0 secs=0 complete=1
+exit=0
+--- n=3 05:55:49 ---
+witness kind=size_blesses_george_refuses n=3 u=1 v=2 k=2 deg_union=1 max_common_deg=2 adj=006,001,001
+witness kind=simplified_briggs_blesses_george_refuses n=3 u=1 v=2 k=2 deg_union=1 max_common_deg=2 adj=006,001,001
+witness kind=full_briggs_blesses_george_refuses n=3 u=1 v=2 k=2 deg_union=1 max_common_deg=2 adj=006,001,001
+n=3 oracle="chordal_regalloc 1.4 (C11, libc-only, no heap)" part=0/1 graphs=8 chordal=8 pairs=12 hits_size=0 hits_simplified=0 hits_full=0 tier2_size_and_george=0 size_bless_george_refuse=3 george_bless_size_refuse=0 simpl_bless_george_refuse=3 full_bless_george_refuse=3 george_bless_full_refuse=0 size_bless_simpl_refuse=0 size_bless_full_refuse=0 simpl_bless_full_refuse=0 george_pre_vs_post_differs=3 t02_forced=0 t02_blessed_size=0 t02_blessed_simplified=0 t02_blessed_full=0 t02_blessed_george=0 tier2_blessed_simplified=0 tier2_blessed_full=0 tier2_blessed_neither=0 published_briggs_derivation_check=0 predicate_mismatch=0 chi_calls=0 secs=0 complete=1
+exit=0
+--- n=4 05:55:49 ---
+witness kind=george_blesses_size_refuses n=4 u=0 v=3 k=2 deg_union=2 max_common_deg=0 adj=006,001,001,000
+witness kind=size_blesses_george_refuses n=4 u=1 v=2 k=2 deg_union=1 max_common_deg=2 adj=006,001,001,000
+witness kind=simplified_briggs_blesses_george_refuses n=4 u=1 v=2 k=2 deg_union=1 max_common_deg=2 adj=006,001,001,000
+witness kind=full_briggs_blesses_george_refuses n=4 u=1 v=2 k=2 deg_union=1 max_common_deg=2 adj=006,001,001,000
+witness kind=tier2_blessed_by_published_briggs n=4 u=0 v=2 k=2 deg_union=2 max_common_deg=2 adj=00a,005,002,001
+n=4 oracle="chordal_regalloc 1.4 (C11, libc-only, no heap)" part=0/1 graphs=64 chordal=61 pairs=186 hits_size=48 hits_simplified=0 hits_full=0 tier2_size_and_george=24 size_bless_george_refuse=54 george_bless_size_refuse=24 simpl_bless_george_refuse=78 full_bless_george_refuse=78 george_bless_full_refuse=0 size_bless_simpl_refuse=0 size_bless_full_refuse=0 simpl_bless_full_refuse=0 george_pre_vs_post_differs=66 t02_forced=12 t02_blessed_size=0 t02_blessed_simplified=0 t02_blessed_full=0 t02_blessed_george=12 tier2_blessed_simplified=24 tier2_blessed_full=24 tier2_blessed_neither=0 published_briggs_derivation_check=0 predicate_mismatch=0 chi_calls=0 secs=0 complete=1
+exit=0
+--- n=5 05:55:49 ---
+witness kind=george_blesses_size_refuses n=5 u=0 v=3 k=2 deg_union=2 max_common_deg=0 adj=006,001,001,000,000
+witness kind=size_blesses_george_refuses n=5 u=1 v=2 k=2 deg_union=1 max_common_deg=2 adj=006,001,001,000,000
+witness kind=simplified_briggs_blesses_george_refuses n=5 u=1 v=2 k=2 deg_union=1 max_common_deg=2 adj=006,001,001,000,000
+witness kind=full_briggs_blesses_george_refuses n=5 u=1 v=2 k=2 deg_union=1 max_common_deg=2 adj=006,001,001,000,000
+witness kind=tier2_blessed_by_published_briggs n=5 u=0 v=2 k=2 deg_union=2 max_common_deg=2 adj=00a,005,002,001,000
+witness kind=free_merge_refused_by_full_briggs n=5 u=3 v=4 k=2 deg_union=2 max_common_deg=0 adj=014,00c,003,002,001
+witness kind=george_blesses_full_briggs_refuses n=5 u=3 v=4 k=2 deg_union=2 max_common_deg=0 adj=014,00c,003,002,001
+n=5 oracle="chordal_regalloc 1.4 (C11, libc-only, no heap)" part=0/1 graphs=1024 chordal=822 pairs=4270 hits_size=2120 hits_simplified=180 hits_full=60 tier2_size_and_george=1140 size_bless_george_refuse=1030 george_bless_size_refuse=980 simpl_bless_george_refuse=2050 full_bless_george_refuse=2170 george_bless_full_refuse=60 size_bless_simpl_refuse=0 size_bless_full_refuse=0 simpl_bless_full_refuse=0 george_pre_vs_post_differs=1300 t02_forced=420 t02_blessed_size=0 t02_blessed_simplified=0 t02_blessed_full=0 t02_blessed_george=360 tier2_blessed_simplified=1020 tier2_blessed_full=1140 tier2_blessed_neither=0 published_briggs_derivation_check=0 predicate_mismatch=0 chi_calls=0 secs=0 complete=1
+exit=0
+--- n=6 05:55:49 ---
+witness kind=george_blesses_size_refuses n=6 u=0 v=3 k=2 deg_union=2 max_common_deg=0 adj=006,001,001,000,000,000
+witness kind=size_blesses_george_refuses n=6 u=1 v=2 k=2 deg_union=1 max_common_deg=2 adj=006,001,001,000,000,000
+witness kind=simplified_briggs_blesses_george_refuses n=6 u=1 v=2 k=2 deg_union=1 max_common_deg=2 adj=006,001,001,000,000,000
+witness kind=full_briggs_blesses_george_refuses n=6 u=1 v=2 k=2 deg_union=1 max_common_deg=2 adj=006,001,001,000,000,000
+witness kind=tier2_blessed_by_published_briggs n=6 u=0 v=2 k=2 deg_union=2 max_common_deg=2 adj=00a,005,002,001,000,000
+witness kind=free_merge_refused_by_full_briggs n=6 u=2 v=5 k=2 deg_union=2 max_common_deg=0 adj=014,00c,003,002,001,000
+witness kind=george_blesses_full_briggs_refuses n=6 u=2 v=5 k=2 deg_union=2 max_common_deg=0 adj=014,00c,003,002,001,000
+n=6 oracle="chordal_regalloc 1.4 (C11, libc-only, no heap)" part=0/1 graphs=32768 chordal=18154 pairs=144450 hits_size=91380 hits_simplified=12240 hits_full=4680 tier2_size_and_george=53820 size_bless_george_refuse=27555 george_bless_size_refuse=37560 simpl_bless_george_refuse=72735 full_bless_george_refuse=80295 george_bless_full_refuse=3600 size_bless_simpl_refuse=0 size_bless_full_refuse=0 simpl_bless_full_refuse=0 george_pre_vs_post_differs=31395 t02_forced=16590 t02_blessed_size=0 t02_blessed_simplified=0 t02_blessed_full=0 t02_blessed_george=11370 tier2_blessed_simplified=45180 tier2_blessed_full=52740 tier2_blessed_neither=1080 published_briggs_derivation_check=0 predicate_mismatch=0 chi_calls=0 secs=0 complete=1
+exit=0
+--- n=7 05:55:49 ---
+witness kind=george_blesses_size_refuses n=7 u=0 v=3 k=2 deg_union=2 max_common_deg=0 adj=006,001,001,000,000,000,000
+witness kind=size_blesses_george_refuses n=7 u=1 v=2 k=2 deg_union=1 max_common_deg=2 adj=006,001,001,000,000,000,000
+witness kind=simplified_briggs_blesses_george_refuses n=7 u=1 v=2 k=2 deg_union=1 max_common_deg=2 adj=006,001,001,000,000,000,000
+witness kind=full_briggs_blesses_george_refuses n=7 u=1 v=2 k=2 deg_union=1 max_common_deg=2 adj=006,001,001,000,000,000,000
+witness kind=tier2_blessed_by_published_briggs n=7 u=0 v=2 k=2 deg_union=2 max_common_deg=2 adj=00a,005,002,001,000,000,000
+witness kind=free_merge_refused_by_full_briggs n=7 u=2 v=5 k=2 deg_union=2 max_common_deg=0 adj=014,00c,003,002,001,000,000
+witness kind=george_blesses_full_briggs_refuses n=7 u=2 v=5 k=2 deg_union=2 max_common_deg=0 adj=014,00c,003,002,001,000,000
+n=7 oracle="chordal_regalloc 1.4 (C11, libc-only, no heap)" part=0/1 graphs=2097152 chordal=617675 pairs=7003647 hits_size=4977462 hits_simplified=954030 hits_full=549990 tier2_size_and_george=3149790 size_bless_george_refuse=1101156 george_bless_size_refuse=1827672 simpl_bless_george_refuse=3568446 full_bless_george_refuse=3972486 george_bless_full_refuse=271530 size_bless_simpl_refuse=0 size_bless_full_refuse=0 simpl_bless_full_refuse=0 george_pre_vs_post_differs=1019466 t02_forced=877170 t02_blessed_size=0 t02_blessed_simplified=0 t02_blessed_full=0 t02_blessed_george=480900 tier2_blessed_simplified=2467290 tier2_blessed_full=2871330 tier2_blessed_neither=278460 published_briggs_derivation_check=0 predicate_mismatch=0 chi_calls=24654 secs=4 complete=1
+exit=0
+--- n=8 05:55:53 ---
+witness kind=george_blesses_size_refuses n=8 u=0 v=3 k=2 deg_union=2 max_common_deg=0 adj=006,001,001,000,000,000,000,000
+witness kind=size_blesses_george_refuses n=8 u=1 v=2 k=2 deg_union=1 max_common_deg=2 adj=006,001,001,000,000,000,000,000
+witness kind=simplified_briggs_blesses_george_refuses n=8 u=1 v=2 k=2 deg_union=1 max_common_deg=2 adj=006,001,001,000,000,000,000,000
+witness kind=full_briggs_blesses_george_refuses n=8 u=1 v=2 k=2 deg_union=1 max_common_deg=2 adj=006,001,001,000,000,000,000,000
+witness kind=tier2_blessed_by_published_briggs n=8 u=0 v=2 k=2 deg_union=2 max_common_deg=2 adj=00a,005,002,001,000,000,000,000
+witness kind=free_merge_refused_by_full_briggs n=8 u=2 v=5 k=2 deg_union=2 max_common_deg=0 adj=014,00c,003,002,001,000,000,000
+witness kind=george_blesses_full_briggs_refuses n=8 u=2 v=5 k=2 deg_union=2 max_common_deg=0 adj=014,00c,003,002,001,000,000,000
+n=8 oracle="chordal_regalloc 1.4 (C11, libc-only, no heap)" part=0/1 graphs=268435456 chordal=30888596 pairs=473641028 hits_size=358319920 hits_simplified=89904360 hits_full=63736680 tier2_size_and_george=240485448 size_bless_george_refuse=64823080 george_bless_size_refuse=117834472 simpl_bless_george_refuse=240351328 full_bless_george_refuse=266519008 george_bless_full_refuse=24947160 size_bless_simpl_refuse=0 size_bless_full_refuse=0 simpl_bless_full_refuse=0 george_pre_vs_post_differs=45607268 t02_forced=62428856 t02_blessed_size=0 t02_blessed_simplified=0 t02_blessed_full=0 t02_blessed_george=28375256 tier2_blessed_simplified=175528248 tier2_blessed_full=201695928 tier2_blessed_neither=38789520 published_briggs_derivation_check=0 predicate_mismatch=0 chi_calls=5970000 secs=389 complete=1
+exit=0
+criteria v2 done: Fri Dec  4 06:02:22 AM +05 2026

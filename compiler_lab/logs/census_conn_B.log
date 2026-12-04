@@ -1,0 +1,8 @@
+n=1 mode=B part=0/1 seen=1 B=1 chordal=1 frac=1.000000 conn=1 secs=0
+n=2 mode=B part=0/1 seen=2 B=2 chordal=2 frac=1.000000 conn=1 secs=0
+n=3 mode=B part=0/1 seen=8 B=8 chordal=8 frac=1.000000 conn=4 secs=0
+n=4 mode=B part=0/1 seen=64 B=61 chordal=61 frac=0.953125 conn=35 secs=0
+n=5 mode=B part=0/1 seen=1024 B=822 chordal=822 frac=0.802734 conn=541 secs=0
+n=6 mode=B part=0/1 seen=32768 B=18154 chordal=18154 frac=0.554016 conn=13302 secs=0
+n=7 mode=B part=0/1 seen=2097152 B=617675 chordal=617675 frac=0.294530 conn=489287 secs=1
+n=8 mode=B part=0/1 seen=268435456 B=30888596 chordal=30888596 frac=0.115069 conn=25864897 secs=158

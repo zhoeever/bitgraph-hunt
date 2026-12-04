@@ -1,0 +1,15 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /home/c2412/projects/lean-lab/.z3env, got /home/c2412/projects/lean-lab/compiler_lab/../.z3env
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/c2412/projects/lean-lab/.z3env, got /home/c2412/projects/lean-lab/compiler_lab/../.z3env
+Traceback (most recent call last):
+  File "/home/c2412/projects/lean-lab/compiler_lab/theorems/t05_adversarial_cfg.py", line 1019, in <module>
+    main()
+    ~~~~^^
+  File "/home/c2412/projects/lean-lab/compiler_lab/theorems/t05_adversarial_cfg.py", line 929, in main
+    cases, out_dir = collect(a, doc, inv, rows, insts, tops)
+                     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/c2412/projects/lean-lab/compiler_lab/theorems/t05_adversarial_cfg.py", line 776, in collect
+    strong = strong_arms(inst, a)
+  File "/home/c2412/projects/lean-lab/compiler_lab/theorems/t05_adversarial_cfg.py", line 598, in strong_arms
+    gil, _ = L.iterated_local_search(e, n, iters=a.ils_iters, entry=0, seed=11)
+    ^^^^^^
+ValueError: too many values to unpack (expected 2, got 3)

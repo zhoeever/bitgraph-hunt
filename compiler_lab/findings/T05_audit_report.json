@@ -1,0 +1,26 @@
+{
+  "schema": "compiler_lab/audit_report/1",
+  "theorem": "T05",
+  "artifact": "findings/T05_adversarial_cfg.json",
+  "cases_dir": "findings/t05_cases",
+  "created": "2026-12-04T23:41:22+0500",
+  "llc_version": "LLVM version 23.1.4+libcxx",
+  "python": "3.14.10",
+  "checks_run": 558,
+  "failed": 0,
+  "status": "pass",
+  "failures": [],
+  "headline": {
+    "evaluated_rows": 2538,
+    "exact_proved_rows": 2538,
+    "cases_certified": 5,
+    "worst_mbp_port_loss_pct": 96.519,
+    "worst_exttsp_port_loss_pct": 59.627,
+    "worst_live_llc_row_loss_pct": 91.304,
+    "live_llc_calls": 1606,
+    "live_rows_measured": 1606,
+    "live_rows_lost": 892,
+    "minimal_live_llc_n": 5,
+    "minimal_live_llc_loss_pct": 91.304
+  }
+}

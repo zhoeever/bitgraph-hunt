@@ -1,0 +1,56 @@
+oracle: chordal_regalloc 1.4 (C11, libc-only, no heap), max n = 20
+[1] exhaustive over all labeled graphs, n <= 6
+  n=1: 1 graphs
+  n=2: 2 graphs
+  n=3: 8 graphs
+  n=4: 64 graphs
+  n=5: 1024 graphs
+  n=6: 32768 graphs
+[2] random graphs n = 7,8 (200 each)
+  n=7: 200 graphs
+  n=8: 200 graphs
+[3] generator sweep with re-derivation of every reported witness
+  n=2 task=T01: leaves=2 chordal=2 pairs=1 witnesses=0 both-reject=0 rc=0 0.00s
+  n=2 task=T01B: leaves=2 chordal=2 pairs=1 witnesses=0 both-reject=0 rc=0 0.00s
+  n=2 task=T02: leaves=2 chordal=2 pairs=1 witnesses=0 both-reject=0 rc=0 0.00s
+  n=3 task=T01: leaves=7 chordal=7 pairs=11 witnesses=0 both-reject=0 rc=0 0.00s
+  n=3 task=T01B: leaves=7 chordal=7 pairs=11 witnesses=0 both-reject=0 rc=0 0.00s
+  n=3 task=T02: leaves=7 chordal=7 pairs=11 witnesses=0 both-reject=0 rc=0 0.00s
+  n=4 task=T01: leaves=39 chordal=39 pairs=127 witnesses=28 both-reject=8 rc=0 0.00s
+  n=4 task=T01B: leaves=39 chordal=39 pairs=127 witnesses=0 both-reject=0 rc=0 0.00s
+  n=4 task=T02: leaves=39 chordal=39 pairs=127 witnesses=4 both-reject=0 rc=0 0.00s
+  n=5 task=T01: leaves=324 chordal=324 pairs=1805 witnesses=747 both-reject=283 rc=0 0.00s
+  n=5 task=T01B: leaves=324 chordal=324 pairs=1805 witnesses=8 both-reject=0 rc=0 0.00s
+  n=5 task=T02: leaves=324 chordal=324 pairs=1805 witnesses=89 both-reject=12 rc=0 0.00s
+  n=6 task=T01: leaves=3839 chordal=3839 pairs=32677 witnesses=17439 both-reject=8116 rc=0 0.03s
+  n=6 task=T01B: leaves=3839 chordal=3839 pairs=32677 witnesses=451 both-reject=24 rc=0 0.03s
+  n=6 task=T02: leaves=3839 chordal=3839 pairs=32677 witnesses=1935 both-reject=552 rc=0 0.03s
+  n=7 task=T01: leaves=62973 chordal=62973 pairs=759603 witnesses=461397 both-reject=249250 rc=0 0.80s
+  n=7 task=T01B: leaves=62973 chordal=62973 pairs=759603 witnesses=20663 both-reject=1872 rc=0 0.87s
+  n=7 task=T02: leaves=62973 chordal=62973 pairs=759603 witnesses=50699 both-reject=20920 rc=0 1.09s
+  n=8 task=T01: leaves=63487 chordal=63487 pairs=1276071 witnesses=688779 both-reject=166344 rc=1 2.01s
+  n=8 task=T01B: leaves=71679 chordal=71679 pairs=1420889 witnesses=13704 both-reject=1424 rc=1 2.01s
+  n=8 task=T02: leaves=71679 chordal=71679 pairs=1420889 witnesses=43511 both-reject=17672 rc=1 2.01s
+[4] constructive generator: soundness + isomorphism coverage
+  n=1: graphs=1 chordal=1 classes=1 leaves=1 missed=0 extra=0 (0.00s)
+  n=2: graphs=2 chordal=2 classes=2 leaves=2 missed=0 extra=0 (0.00s)
+  n=3: graphs=8 chordal=8 classes=4 leaves=7 missed=0 extra=0 (0.00s)
+  n=4: graphs=64 chordal=61 classes=10 leaves=39 missed=0 extra=0 (0.00s)
+  n=5: graphs=1024 chordal=822 classes=27 leaves=324 missed=0 extra=0 (0.01s)
+  n=6: graphs=32768 chordal=18154 classes=94 leaves=3839 missed=0 extra=0 (1.22s)
+[5] canon64 / canon_pair64 isomorphism invariance
+  n=4: 400 graphs, 0 canon failures, 0 marked failures
+  n=5: 400 graphs, 0 canon failures, 0 marked failures
+  n=6: 400 graphs, 0 canon failures, 0 marked failures
+[7] contraction regressions (hand-computed)
+  P4 endpoints -> K3: ok, 3 edges in G/uv
+  P4 distance-2 pair -> P3: ok, 2 edges in G/uv
+  C6 opposite pair -> two triangles on the merge: ok, 6 edges in G/uv
+  P3 leaves -> K2: ok, 1 edges in G/uv
+  2K2 cross -> P3: ok, 2 edges in G/uv
+  C5 distance-2 pair -> triangle + pendant: ok, 4 edges in G/uv
+[8] error paths
+
+checks run: 6628964
+artifact: /home/c2412/projects/lean-lab/compiler_lab/findings/V00_differential.json
+RESULT: 0 mismatches between the C oracle and the naive Python reference

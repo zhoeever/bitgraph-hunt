@@ -1,0 +1,1198 @@
+{
+ "schema": "compiler_lab/finding/1",
+ "theorem": "C00",
+ "title": "independent verification of the labelled chordal census",
+ "oracle": "chordal_regalloc 1.4 (C11, libc-only, no heap)",
+ "created": "2026-12-04T00:47:16+0500",
+ "params": {
+  "sizes": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "mode": "auto",
+  "shards": 7,
+  "collect": "compiler_lab/logs",
+  "reference": "OEIS A058862 (labelled chordal), OEIS A007134 (connected labelled chordal), OEIS A048193 (unlabelled chordal)"
+ },
+ "status": "complete",
+ "audit": {
+  "reverified": 0,
+  "mismatched": 0
+ },
+ "sweep": [
+  {
+   "n": 1,
+   "graphs": 1,
+   "oracle_chordal": 1,
+   "oracle_version": "chordal_regalloc 1.4 (C11, libc-only, no heap)",
+   "oracle_complete": true,
+   "oracle_seen": 1,
+   "indep_mode": "X",
+   "indep_A": 1,
+   "indep_B": 1,
+   "indep_C": 1,
+   "indep_chordal": 1,
+   "indep_disagree": 0,
+   "indep_seen": 1,
+   "enumerated": true,
+   "oeis": 1,
+   "burnside_labelled": 1,
+   "measured": true,
+   "agree": true,
+   "indep_connected": 1,
+   "oeis_connected": 1,
+   "connected_enumerated": true,
+   "connected_agree": true,
+   "indep_unlabelled": 1,
+   "oeis_unlabelled": 1,
+   "unlabelled_agree": true
+  },
+  {
+   "n": 2,
+   "graphs": 2,
+   "oracle_chordal": 2,
+   "oracle_version": "chordal_regalloc 1.4 (C11, libc-only, no heap)",
+   "oracle_complete": true,
+   "oracle_seen": 2,
+   "indep_mode": "X",
+   "indep_A": 2,
+   "indep_B": 2,
+   "indep_C": 2,
+   "indep_chordal": 2,
+   "indep_disagree": 0,
+   "indep_seen": 2,
+   "enumerated": true,
+   "oeis": 2,
+   "burnside_labelled": 2,
+   "measured": true,
+   "agree": true,
+   "indep_connected": 1,
+   "oeis_connected": 1,
+   "connected_enumerated": true,
+   "connected_agree": true,
+   "indep_unlabelled": 2,
+   "oeis_unlabelled": 2,
+   "unlabelled_agree": true
+  },
+  {
+   "n": 3,
+   "graphs": 8,
+   "oracle_chordal": 8,
+   "oracle_version": "chordal_regalloc 1.4 (C11, libc-only, no heap)",
+   "oracle_complete": true,
+   "oracle_seen": 8,
+   "indep_mode": "X",
+   "indep_A": 8,
+   "indep_B": 8,
+   "indep_C": 8,
+   "indep_chordal": 8,
+   "indep_disagree": 0,
+   "indep_seen": 8,
+   "enumerated": true,
+   "oeis": 8,
+   "burnside_labelled": 8,
+   "measured": true,
+   "agree": true,
+   "indep_connected": 4,
+   "oeis_connected": 4,
+   "connected_enumerated": true,
+   "connected_agree": true,
+   "indep_unlabelled": 4,
+   "oeis_unlabelled": 4,
+   "unlabelled_agree": true
+  },
+  {
+   "n": 4,
+   "graphs": 64,
+   "oracle_chordal": 61,
+   "oracle_version": "chordal_regalloc 1.4 (C11, libc-only, no heap)",
+   "oracle_complete": true,
+   "oracle_seen": 64,
+   "indep_mode": "X",
+   "indep_A": 61,
+   "indep_B": 61,
+   "indep_C": 61,
+   "indep_chordal": 61,
+   "indep_disagree": 0,
+   "indep_seen": 64,
+   "enumerated": true,
+   "oeis": 61,
+   "burnside_labelled": 61,
+   "measured": true,
+   "agree": true,
+   "indep_connected": 35,
+   "oeis_connected": 35,
+   "connected_enumerated": true,
+   "connected_agree": true,
+   "indep_unlabelled": 10,
+   "oeis_unlabelled": 10,
+   "unlabelled_agree": true
+  },
+  {
+   "n": 5,
+   "graphs": 1024,
+   "oracle_chordal": 822,
+   "oracle_version": "chordal_regalloc 1.4 (C11, libc-only, no heap)",
+   "oracle_complete": true,
+   "oracle_seen": 1024,
+   "indep_mode": "X",
+   "indep_A": 822,
+   "indep_B": 822,
+   "indep_C": 822,
+   "indep_chordal": 822,
+   "indep_disagree": 0,
+   "indep_seen": 1024,
+   "enumerated": true,
+   "oeis": 822,
+   "burnside_labelled": 822,
+   "measured": true,
+   "agree": true,
+   "indep_connected": 541,
+   "oeis_connected": 541,
+   "connected_enumerated": true,
+   "connected_agree": true,
+   "indep_unlabelled": 27,
+   "oeis_unlabelled": 27,
+   "unlabelled_agree": true
+  },
+  {
+   "n": 6,
+   "graphs": 32768,
+   "oracle_chordal": 18154,
+   "oracle_version": "chordal_regalloc 1.4 (C11, libc-only, no heap)",
+   "oracle_complete": true,
+   "oracle_seen": 32768,
+   "indep_mode": "X",
+   "indep_A": 18154,
+   "indep_B": 18154,
+   "indep_C": 18154,
+   "indep_chordal": 18154,
+   "indep_disagree": 0,
+   "indep_seen": 32768,
+   "enumerated": true,
+   "oeis": 18154,
+   "burnside_labelled": 18154,
+   "measured": true,
+   "agree": true,
+   "indep_connected": 13302,
+   "oeis_connected": 13302,
+   "connected_enumerated": true,
+   "connected_agree": true,
+   "indep_unlabelled": 94,
+   "oeis_unlabelled": 94,
+   "unlabelled_agree": true
+  },
+  {
+   "n": 7,
+   "graphs": 2097152,
+   "oracle_chordal": 617675,
+   "oracle_version": "chordal_regalloc 1.4 (C11, libc-only, no heap)",
+   "oracle_complete": true,
+   "oracle_seen": 2097152,
+   "indep_mode": "X",
+   "indep_A": 617675,
+   "indep_B": 617675,
+   "indep_C": 617675,
+   "indep_chordal": 617675,
+   "indep_disagree": 0,
+   "indep_seen": 2097152,
+   "enumerated": true,
+   "oeis": 617675,
+   "burnside_labelled": 617675,
+   "measured": true,
+   "agree": true,
+   "indep_connected": 489287,
+   "oeis_connected": 489287,
+   "connected_enumerated": true,
+   "connected_agree": true,
+   "indep_unlabelled": 393,
+   "oeis_unlabelled": 393,
+   "unlabelled_agree": true
+  },
+  {
+   "n": 8,
+   "graphs": 268435456,
+   "oracle_chordal": 30888596,
+   "oracle_version": "chordal_regalloc 1.4 (C11, libc-only, no heap)",
+   "oracle_complete": true,
+   "oracle_seen": 268435456,
+   "indep_mode": "X",
+   "indep_A": 30888596,
+   "indep_B": 30888596,
+   "indep_C": 30888596,
+   "indep_chordal": 30888596,
+   "indep_disagree": 0,
+   "indep_seen": 268435456,
+   "enumerated": true,
+   "oeis": 30888596,
+   "burnside_labelled": 30888596,
+   "measured": true,
+   "agree": true,
+   "indep_connected": 25864897,
+   "oeis_connected": 25864897,
+   "connected_enumerated": true,
+   "connected_agree": true,
+   "indep_unlabelled": 2119,
+   "oeis_unlabelled": 2119,
+   "unlabelled_agree": true
+  }
+ ],
+ "witnesses": [],
+ "summary": {
+  "sizes_verified": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "sizes_disagreeing": [],
+  "sizes_unmeasured": [],
+  "independent_test_disagreements": 0,
+  "max_n_contiguous_agreement": 8,
+  "oeis_terms_matched": 8,
+  "oracle_rerun_sizes_differing": [],
+  "connected_sizes_verified": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "connected_sizes_disagreeing": [],
+  "unlabelled_sizes_verified": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "unlabelled_sizes_disagreeing": [],
+  "burnside_nonintegral_sizes": [],
+  "published_rows_reverified": 120,
+  "published_rows_mismatched": 0,
+  "oeis_sequences": [
+   "A058862 (labelled chordal)",
+   "A007134 (connected labelled chordal)",
+   "A048193 (unlabelled chordal)"
+  ],
+  "statement": "for every size listed, the production oracle, the subset-DP test, set-label LexBFS, the cardinality-label search and OEIS A058862 give the same number of labelled chordal graphs; on the same enumerations OEIS A007134 confirms the number of those that are connected; Burnside's lemma over the same graphs reproduces the unlabelled count, OEIS A048193"
+ },
+ "artifact_comparison": {
+  "artifacts": [
+   "T01_exhaustive_n8.json",
+   "T01b_exhaustive_n8.json",
+   "T02_exhaustive_n8.json",
+   "T01_exhaustive_n7.json",
+   "T02_exhaustive_n7.json"
+  ],
+  "oracle_of_artifacts": [
+   "chordal_regalloc 1.3 (C11, libc-only, no heap)"
+  ],
+  "sizes_compared": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "published_chordal": {
+   "1": [
+    1
+   ],
+   "2": [
+    2
+   ],
+   "3": [
+    8
+   ],
+   "4": [
+    61
+   ],
+   "5": [
+    822
+   ],
+   "6": [
+    18154
+   ],
+   "7": [
+    617675
+   ],
+   "8": [
+    30888596
+   ]
+  },
+  "mismatched_sizes": []
+ },
+ "published_rows_reverified": {
+  "per_artifact": [
+   {
+    "artifact": "T01_exhaustive_n8.json",
+    "task": 1,
+    "rows": 40,
+    "mismatched": 0
+   },
+   {
+    "artifact": "T01b_exhaustive_n8.json",
+    "task": 3,
+    "rows": 10,
+    "mismatched": 0
+   },
+   {
+    "artifact": "T02_exhaustive_n8.json",
+    "task": 2,
+    "rows": 15,
+    "mismatched": 0
+   },
+   {
+    "artifact": "T01_exhaustive_n7.json",
+    "task": 1,
+    "rows": 40,
+    "mismatched": 0
+   },
+   {
+    "artifact": "T02_exhaustive_n7.json",
+    "task": 2,
+    "rows": 15,
+    "mismatched": 0
+   }
+  ],
+  "rows_total": 120,
+  "mismatched_total": 0,
+  "artifacts_with_mismatches": [],
+  "oracle": "chordal_regalloc 1.4 (C11, libc-only, no heap)"
+ },
+ "oracle_rerun": {
+  "comparisons": [
+   {
+    "rerun": "T01b_exhaustive_n8_v14.json",
+    "against": "T01b_exhaustive_n8.json",
+    "task": 3,
+    "oracle_new": "chordal_regalloc 1.4 (C11, libc-only, no heap)",
+    "oracle_published": "chordal_regalloc 1.3 (C11, libc-only, no heap)",
+    "sizes": [
+     {
+      "n": 1,
+      "columns": {
+       "graphs": [
+        1,
+        1,
+        true
+       ],
+       "chordal": [
+        1,
+        1,
+        true
+       ],
+       "pairs": [
+        0,
+        0,
+        true
+       ],
+       "hits": [
+        0,
+        0,
+        true
+       ],
+       "tier2_hits": [
+        0,
+        0,
+        true
+       ],
+       "breaks_chordal_pairs": [
+        0,
+        0,
+        true
+       ]
+      }
+     },
+     {
+      "n": 2,
+      "columns": {
+       "graphs": [
+        2,
+        2,
+        true
+       ],
+       "chordal": [
+        2,
+        2,
+        true
+       ],
+       "pairs": [
+        1,
+        1,
+        true
+       ],
+       "hits": [
+        0,
+        0,
+        true
+       ],
+       "tier2_hits": [
+        0,
+        0,
+        true
+       ],
+       "breaks_chordal_pairs": [
+        0,
+        0,
+        true
+       ]
+      }
+     },
+     {
+      "n": 3,
+      "columns": {
+       "graphs": [
+        8,
+        8,
+        true
+       ],
+       "chordal": [
+        8,
+        8,
+        true
+       ],
+       "pairs": [
+        12,
+        12,
+        true
+       ],
+       "hits": [
+        0,
+        0,
+        true
+       ],
+       "tier2_hits": [
+        0,
+        0,
+        true
+       ],
+       "breaks_chordal_pairs": [
+        0,
+        0,
+        true
+       ]
+      }
+     },
+     {
+      "n": 4,
+      "columns": {
+       "graphs": [
+        64,
+        64,
+        true
+       ],
+       "chordal": [
+        61,
+        61,
+        true
+       ],
+       "pairs": [
+        186,
+        186,
+        true
+       ],
+       "hits": [
+        0,
+        0,
+        true
+       ],
+       "tier2_hits": [
+        0,
+        0,
+        true
+       ],
+       "breaks_chordal_pairs": [
+        0,
+        0,
+        true
+       ]
+      }
+     },
+     {
+      "n": 5,
+      "columns": {
+       "graphs": [
+        1024,
+        1024,
+        true
+       ],
+       "chordal": [
+        822,
+        822,
+        true
+       ],
+       "pairs": [
+        4270,
+        4270,
+        true
+       ],
+       "hits": [
+        60,
+        60,
+        true
+       ],
+       "tier2_hits": [
+        0,
+        0,
+        true
+       ],
+       "breaks_chordal_pairs": [
+        60,
+        60,
+        true
+       ]
+      }
+     },
+     {
+      "n": 6,
+      "columns": {
+       "graphs": [
+        32768,
+        32768,
+        true
+       ],
+       "chordal": [
+        18154,
+        18154,
+        true
+       ],
+       "pairs": [
+        144450,
+        144450,
+        true
+       ],
+       "hits": [
+        5580,
+        5580,
+        true
+       ],
+       "tier2_hits": [
+        360,
+        360,
+        true
+       ],
+       "breaks_chordal_pairs": [
+        5580,
+        5580,
+        true
+       ]
+      }
+     },
+     {
+      "n": 7,
+      "columns": {
+       "graphs": [
+        2097152,
+        2097152,
+        true
+       ],
+       "chordal": [
+        617675,
+        617675,
+        true
+       ],
+       "pairs": [
+        7003647,
+        7003647,
+        true
+       ],
+       "hits": [
+        474390,
+        474390,
+        true
+       ],
+       "tier2_hits": [
+        54180,
+        54180,
+        true
+       ],
+       "breaks_chordal_pairs": [
+        474390,
+        474390,
+        true
+       ]
+      }
+     },
+     {
+      "n": 8,
+      "columns": {
+       "graphs": [
+        268435456,
+        268435456,
+        true
+       ],
+       "chordal": [
+        30888596,
+        30888596,
+        true
+       ],
+       "pairs": [
+        473641028,
+        473641028,
+        true
+       ],
+       "hits": [
+        46121040,
+        46121040,
+        true
+       ],
+       "tier2_hits": [
+        7595280,
+        7595280,
+        true
+       ],
+       "breaks_chordal_pairs": [
+        46121040,
+        46121040,
+        true
+       ]
+      }
+     }
+    ],
+    "sizes_compared": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "columns_compared": 48,
+    "sizes_differing": [],
+    "note": "columns are [published, rerun, equal]; identical everywhere means the chordal predicate, and therefore every count derived from it, is unchanged between the two oracle builds",
+    "retention_params": {
+     "published": {
+      "cap": 4096,
+      "per_n": 250,
+      "slice": 3600.0,
+      "slice_cap": 3600.0,
+      "time_budget": 5400.0
+     },
+     "rerun": {
+      "cap": 20000,
+      "per_n": 250,
+      "slice": 3.0,
+      "slice_cap": 0.0,
+      "time_budget": 0.0
+     }
+    },
+    "published_rows": 10,
+    "rerun_rows": 28,
+    "published_rows_reverified": 10,
+    "published_rows_mismatched": 0
+   },
+   {
+    "rerun": "T01_exhaustive_n6_v14.json",
+    "against": "T01_exhaustive_n8.json",
+    "task": 1,
+    "oracle_new": "chordal_regalloc 1.4 (C11, libc-only, no heap)",
+    "oracle_published": "chordal_regalloc 1.3 (C11, libc-only, no heap)",
+    "sizes": [
+     {
+      "n": 1,
+      "columns": {
+       "graphs": [
+        1,
+        1,
+        true
+       ],
+       "chordal": [
+        1,
+        1,
+        true
+       ],
+       "pairs": [
+        0,
+        0,
+        true
+       ],
+       "hits": [
+        0,
+        0,
+        true
+       ],
+       "tier2_hits": [
+        0,
+        0,
+        true
+       ],
+       "breaks_chordal_pairs": [
+        0,
+        0,
+        true
+       ]
+      }
+     },
+     {
+      "n": 2,
+      "columns": {
+       "graphs": [
+        2,
+        2,
+        true
+       ],
+       "chordal": [
+        2,
+        2,
+        true
+       ],
+       "pairs": [
+        1,
+        1,
+        true
+       ],
+       "hits": [
+        0,
+        0,
+        true
+       ],
+       "tier2_hits": [
+        0,
+        0,
+        true
+       ],
+       "breaks_chordal_pairs": [
+        0,
+        0,
+        true
+       ]
+      }
+     },
+     {
+      "n": 3,
+      "columns": {
+       "graphs": [
+        8,
+        8,
+        true
+       ],
+       "chordal": [
+        8,
+        8,
+        true
+       ],
+       "pairs": [
+        12,
+        12,
+        true
+       ],
+       "hits": [
+        0,
+        0,
+        true
+       ],
+       "tier2_hits": [
+        0,
+        0,
+        true
+       ],
+       "breaks_chordal_pairs": [
+        0,
+        0,
+        true
+       ]
+      }
+     },
+     {
+      "n": 4,
+      "columns": {
+       "graphs": [
+        64,
+        64,
+        true
+       ],
+       "chordal": [
+        61,
+        61,
+        true
+       ],
+       "pairs": [
+        186,
+        186,
+        true
+       ],
+       "hits": [
+        48,
+        48,
+        true
+       ],
+       "tier2_hits": [
+        24,
+        24,
+        true
+       ],
+       "breaks_chordal_pairs": [
+        0,
+        0,
+        true
+       ]
+      }
+     },
+     {
+      "n": 5,
+      "columns": {
+       "graphs": [
+        1024,
+        1024,
+        true
+       ],
+       "chordal": [
+        822,
+        822,
+        true
+       ],
+       "pairs": [
+        4270,
+        4270,
+        true
+       ],
+       "hits": [
+        2120,
+        2120,
+        true
+       ],
+       "tier2_hits": [
+        1140,
+        1140,
+        true
+       ],
+       "breaks_chordal_pairs": [
+        60,
+        60,
+        true
+       ]
+      }
+     },
+     {
+      "n": 6,
+      "columns": {
+       "graphs": [
+        32768,
+        32768,
+        true
+       ],
+       "chordal": [
+        18154,
+        18154,
+        true
+       ],
+       "pairs": [
+        144450,
+        144450,
+        true
+       ],
+       "hits": [
+        91380,
+        91380,
+        true
+       ],
+       "tier2_hits": [
+        53820,
+        53820,
+        true
+       ],
+       "breaks_chordal_pairs": [
+        5580,
+        5580,
+        true
+       ]
+      }
+     }
+    ],
+    "sizes_compared": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "columns_compared": 36,
+    "sizes_differing": [],
+    "note": "columns are [published, rerun, equal]; identical everywhere means the chordal predicate, and therefore every count derived from it, is unchanged between the two oracle builds",
+    "retention_params": {
+     "published": {
+      "cap": 4096,
+      "per_n": 250,
+      "slice": 7200.0,
+      "slice_cap": 7200.0,
+      "time_budget": 14400.0
+     },
+     "rerun": {
+      "cap": 4096,
+      "per_n": 250,
+      "slice": 3600.0,
+      "slice_cap": 3600.0,
+      "time_budget": 5400.0
+     }
+    },
+    "published_rows": 40,
+    "rerun_rows": 40,
+    "published_rows_reverified": 40,
+    "published_rows_mismatched": 0
+   },
+   {
+    "rerun": "T02_exhaustive_n6_v14.json",
+    "against": "T02_exhaustive_n8.json",
+    "task": 2,
+    "oracle_new": "chordal_regalloc 1.4 (C11, libc-only, no heap)",
+    "oracle_published": "chordal_regalloc 1.3 (C11, libc-only, no heap)",
+    "sizes": [
+     {
+      "n": 1,
+      "columns": {
+       "graphs": [
+        1,
+        1,
+        true
+       ],
+       "chordal": [
+        1,
+        1,
+        true
+       ],
+       "pairs": [
+        0,
+        0,
+        true
+       ],
+       "hits": [
+        0,
+        0,
+        true
+       ],
+       "briggs_blessed_hits": [
+        0,
+        0,
+        true
+       ]
+      }
+     },
+     {
+      "n": 2,
+      "columns": {
+       "graphs": [
+        2,
+        2,
+        true
+       ],
+       "chordal": [
+        2,
+        2,
+        true
+       ],
+       "pairs": [
+        1,
+        1,
+        true
+       ],
+       "hits": [
+        0,
+        0,
+        true
+       ],
+       "briggs_blessed_hits": [
+        0,
+        0,
+        true
+       ]
+      }
+     },
+     {
+      "n": 3,
+      "columns": {
+       "graphs": [
+        8,
+        8,
+        true
+       ],
+       "chordal": [
+        8,
+        8,
+        true
+       ],
+       "pairs": [
+        12,
+        12,
+        true
+       ],
+       "hits": [
+        0,
+        0,
+        true
+       ],
+       "briggs_blessed_hits": [
+        0,
+        0,
+        true
+       ]
+      }
+     },
+     {
+      "n": 4,
+      "columns": {
+       "graphs": [
+        64,
+        64,
+        true
+       ],
+       "chordal": [
+        61,
+        61,
+        true
+       ],
+       "pairs": [
+        186,
+        186,
+        true
+       ],
+       "hits": [
+        12,
+        12,
+        true
+       ],
+       "briggs_blessed_hits": [
+        0,
+        0,
+        true
+       ]
+      }
+     },
+     {
+      "n": 5,
+      "columns": {
+       "graphs": [
+        1024,
+        1024,
+        true
+       ],
+       "chordal": [
+        822,
+        822,
+        true
+       ],
+       "pairs": [
+        4270,
+        4270,
+        true
+       ],
+       "hits": [
+        420,
+        420,
+        true
+       ],
+       "briggs_blessed_hits": [
+        0,
+        0,
+        true
+       ]
+      }
+     },
+     {
+      "n": 6,
+      "columns": {
+       "graphs": [
+        32768,
+        32768,
+        true
+       ],
+       "chordal": [
+        18154,
+        18154,
+        true
+       ],
+       "pairs": [
+        144450,
+        144450,
+        true
+       ],
+       "hits": [
+        16590,
+        16590,
+        true
+       ],
+       "briggs_blessed_hits": [
+        0,
+        0,
+        true
+       ]
+      }
+     }
+    ],
+    "sizes_compared": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "columns_compared": 30,
+    "sizes_differing": [],
+    "note": "columns are [published, rerun, equal]; identical everywhere means the chordal predicate, and therefore every count derived from it, is unchanged between the two oracle builds",
+    "retention_params": {
+     "published": {
+      "cap": 4096,
+      "per_n": 250,
+      "slice": 7200.0,
+      "slice_cap": 7200.0,
+      "time_budget": 14400.0
+     },
+     "rerun": {
+      "cap": 4096,
+      "per_n": 250,
+      "slice": 3600.0,
+      "slice_cap": 3600.0,
+      "time_budget": 5400.0
+     }
+    },
+    "published_rows": 15,
+    "rerun_rows": 15,
+    "published_rows_reverified": 15,
+    "published_rows_mismatched": 0
+   }
+  ],
+  "columns_compared": 114,
+  "sizes_compared": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "sizes_differing": [],
+  "widest": "T01b_exhaustive_n8_v14.json",
+  "rerun_paths": [
+   "compiler_lab/findings/T01b_exhaustive_n8_v14.json",
+   "compiler_lab/findings/T01_exhaustive_n6_v14.json",
+   "compiler_lab/findings/T02_exhaustive_n6_v14.json"
+  ],
+  "note": "per-census entries carry columns [published, rerun, equal]; no differing size anywhere means the chordal predicate, and so every count derived from it, is unchanged between the builds"
+ }
+}

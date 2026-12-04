@@ -1,0 +1,9 @@
+n=8  samples=200000  seed=20261203  exact census fraction = 0.115069
+  oracle       frac=0.114195 +/- 0.000711   z_vs_census=-1.2  OK
+  cardinality  frac=0.114195 +/- 0.000711   z_vs_census=-1.2  OK
+  lexbfs       frac=0.114195 +/- 0.000711   z_vs_census=-1.2  OK
+  upper_only   frac=0.238015 +/- 0.000952   z_vs_census=+129.1
+               ^ the broken drawing (edges not mirrored); reported to show the disagreement lives here, not in the predicate
+  disagreements on mirrored graphs: oracle-vs-LexBFS 0, oracle-vs-cardinality 0
+RESULT: complete
+artifact: /home/c2412/projects/lean-lab/compiler_lab/findings/V01_sampling_control.json

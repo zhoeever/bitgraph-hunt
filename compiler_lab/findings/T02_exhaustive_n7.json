@@ -1,0 +1,1621 @@
+{
+ "schema": "compiler_lab/finding/1",
+ "theorem": "T02",
+ "title": "coalescing a non-adjacent pair inside a chordal interference graph can raise chi above the register budget, forcing a spill",
+ "oracle": "chordal_regalloc 1.3 (C11, libc-only, no heap)",
+ "created": "2026-12-03T22:12:59+0500",
+ "params": {
+  "max_n": 7,
+  "time_budget": 1800.0,
+  "mode": "exhaustive",
+  "kmin": 0,
+  "kmax": 0,
+  "min_k": 0,
+  "min_spill": true,
+  "cap": 4096,
+  "per_n": 250,
+  "slice": 600.0,
+  "slice_cap": 600.0,
+  "spill_slice": 0.5,
+  "findings": "/home/c2412/projects/lean-lab/compiler_lab/findings/T02_exhaustive_n7.json"
+ },
+ "status": "partial",
+ "audit": {
+  "reverified": 15,
+  "mismatched": 0,
+  "searched": 7152566
+ },
+ "sweep": [
+  {
+   "n": 1,
+   "graphs": 1,
+   "chordal": 1,
+   "pairs": 0,
+   "hits": 0,
+   "briggs_blessed_hits": 0,
+   "retained": 0,
+   "truncated": false,
+   "unmarked": 0,
+   "spread_sampled": false,
+   "distinct_raw_marks": null,
+   "new_raw_marks": 0,
+   "prefix_only": false,
+   "chi_backtrack_nodes": 0,
+   "complete": true,
+   "secs": 0.0
+  },
+  {
+   "n": 2,
+   "graphs": 2,
+   "chordal": 2,
+   "pairs": 1,
+   "hits": 0,
+   "briggs_blessed_hits": 0,
+   "retained": 0,
+   "truncated": false,
+   "unmarked": 0,
+   "spread_sampled": false,
+   "distinct_raw_marks": null,
+   "new_raw_marks": 0,
+   "prefix_only": false,
+   "chi_backtrack_nodes": 0,
+   "complete": true,
+   "secs": 0.0
+  },
+  {
+   "n": 3,
+   "graphs": 8,
+   "chordal": 8,
+   "pairs": 12,
+   "hits": 0,
+   "briggs_blessed_hits": 0,
+   "retained": 0,
+   "truncated": false,
+   "unmarked": 0,
+   "spread_sampled": false,
+   "distinct_raw_marks": null,
+   "new_raw_marks": 0,
+   "prefix_only": false,
+   "chi_backtrack_nodes": 0,
+   "complete": true,
+   "secs": 0.0
+  },
+  {
+   "n": 4,
+   "graphs": 64,
+   "chordal": 61,
+   "pairs": 186,
+   "hits": 12,
+   "briggs_blessed_hits": 0,
+   "retained": 1,
+   "truncated": false,
+   "unmarked": 0,
+   "spread_sampled": false,
+   "distinct_raw_marks": 1,
+   "new_raw_marks": 1,
+   "prefix_only": false,
+   "chi_backtrack_nodes": 0,
+   "complete": true,
+   "secs": 0.0
+  },
+  {
+   "n": 5,
+   "graphs": 1024,
+   "chordal": 822,
+   "pairs": 4270,
+   "hits": 420,
+   "briggs_blessed_hits": 0,
+   "retained": 4,
+   "truncated": false,
+   "unmarked": 0,
+   "spread_sampled": false,
+   "distinct_raw_marks": 5,
+   "new_raw_marks": 4,
+   "prefix_only": false,
+   "chi_backtrack_nodes": 0,
+   "complete": true,
+   "secs": 0.002
+  },
+  {
+   "n": 6,
+   "graphs": 32768,
+   "chordal": 18154,
+   "pairs": 144450,
+   "hits": 16590,
+   "briggs_blessed_hits": 0,
+   "retained": 10,
+   "truncated": true,
+   "unmarked": 0,
+   "spread_sampled": false,
+   "distinct_raw_marks": 13,
+   "new_raw_marks": 10,
+   "prefix_only": true,
+   "chi_backtrack_nodes": 0,
+   "complete": true,
+   "secs": 0.101
+  },
+  {
+   "n": 7,
+   "graphs": 2097152,
+   "chordal": 617675,
+   "pairs": 7003647,
+   "hits": 877170,
+   "briggs_blessed_hits": 0,
+   "retained": 0,
+   "truncated": true,
+   "unmarked": 0,
+   "spread_sampled": false,
+   "distinct_raw_marks": 4,
+   "new_raw_marks": 0,
+   "prefix_only": true,
+   "chi_backtrack_nodes": 24654,
+   "complete": true,
+   "secs": 6.361
+  }
+ ],
+ "witnesses": [
+  {
+   "task": "T02",
+   "n": 4,
+   "u": 2,
+   "v": 3,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 3,
+   "om_g": 2,
+   "om_c": 3,
+   "deg_union": 2,
+   "deg_u": 1,
+   "deg_v": 1,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 0,
+   "strict": 0,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "canon": 13,
+   "mark": 55834705923,
+   "briggs_blessed": 0,
+   "george_blessed": 1,
+   "delta_chi": 1,
+   "min_spill_after": 1,
+   "spill_set": [
+    2
+   ],
+   "spill_exact": 1
+  },
+  {
+   "task": "T02",
+   "n": 5,
+   "u": 2,
+   "v": 3,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 3,
+   "om_g": 2,
+   "om_c": 3,
+   "deg_union": 2,
+   "deg_u": 1,
+   "deg_v": 1,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 0,
+   "strict": 0,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "canon": 77,
+   "mark": 330712612867,
+   "briggs_blessed": 0,
+   "george_blessed": 1,
+   "delta_chi": 1,
+   "min_spill_after": 1,
+   "spill_set": [
+    2
+   ],
+   "spill_exact": 1
+  },
+  {
+   "task": "T02",
+   "n": 5,
+   "u": 0,
+   "v": 3,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 3,
+   "om_g": 2,
+   "om_c": 3,
+   "deg_union": 3,
+   "deg_u": 2,
+   "deg_v": 1,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 1,
+   "strict": 0,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "canon": 86,
+   "mark": 369367187459,
+   "briggs_blessed": 0,
+   "george_blessed": 1,
+   "delta_chi": 1,
+   "min_spill_after": 1,
+   "spill_set": [
+    2
+   ],
+   "spill_exact": 1
+  },
+  {
+   "task": "T02",
+   "n": 5,
+   "u": 3,
+   "v": 4,
+   "k": 3,
+   "chi_g": 3,
+   "chi_c": 4,
+   "om_g": 3,
+   "om_c": 4,
+   "deg_union": 3,
+   "deg_u": 2,
+   "deg_v": 1,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 0,
+   "strict": 0,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "canon": 119,
+   "mark": 511101304836,
+   "briggs_blessed": 0,
+   "george_blessed": 1,
+   "delta_chi": 1,
+   "min_spill_after": 1,
+   "spill_set": [
+    3
+   ],
+   "spill_exact": 1
+  },
+  {
+   "task": "T02",
+   "n": 5,
+   "u": 3,
+   "v": 4,
+   "k": 3,
+   "chi_g": 3,
+   "chi_c": 4,
+   "om_g": 3,
+   "om_c": 4,
+   "deg_union": 3,
+   "deg_u": 2,
+   "deg_v": 2,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 0,
+   "slack": 0,
+   "strict": 0,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "canon": 239,
+   "mark": 1026497380356,
+   "briggs_blessed": 0,
+   "george_blessed": 0,
+   "delta_chi": 1,
+   "min_spill_after": 1,
+   "spill_set": [
+    3
+   ],
+   "spill_exact": 1
+  },
+  {
+   "task": "T02",
+   "n": 6,
+   "u": 1,
+   "v": 4,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 3,
+   "om_g": 2,
+   "om_c": 3,
+   "deg_union": 2,
+   "deg_u": 1,
+   "deg_v": 1,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 0,
+   "strict": 0,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "canon": 1185,
+   "mark": 5089536507909,
+   "briggs_blessed": 0,
+   "george_blessed": 1,
+   "delta_chi": 1,
+   "min_spill_after": 1,
+   "spill_set": [
+    4
+   ],
+   "spill_exact": 1
+  },
+  {
+   "task": "T02",
+   "n": 6,
+   "u": 0,
+   "v": 2,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 3,
+   "om_g": 2,
+   "om_c": 3,
+   "deg_union": 3,
+   "deg_u": 1,
+   "deg_v": 2,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 1,
+   "strict": 0,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "canon": 1196,
+   "mark": 5136781017093,
+   "briggs_blessed": 0,
+   "george_blessed": 1,
+   "delta_chi": 1,
+   "min_spill_after": 1,
+   "spill_set": [
+    4
+   ],
+   "spill_exact": 1
+  },
+  {
+   "task": "T02",
+   "n": 6,
+   "u": 0,
+   "v": 2,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 3,
+   "om_g": 2,
+   "om_c": 3,
+   "deg_union": 4,
+   "deg_u": 2,
+   "deg_v": 2,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 2,
+   "strict": 0,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     4
+    ]
+   ],
+   "canon": 1196,
+   "mark": 5136780886017,
+   "briggs_blessed": 0,
+   "george_blessed": 1,
+   "delta_chi": 1,
+   "min_spill_after": 1,
+   "spill_set": [
+    4
+   ],
+   "spill_exact": 1
+  },
+  {
+   "task": "T02",
+   "n": 6,
+   "u": 3,
+   "v": 4,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 3,
+   "om_g": 2,
+   "om_c": 2,
+   "deg_union": 2,
+   "deg_u": 1,
+   "deg_v": 1,
+   "chordal_g": 1,
+   "chordal_c": 0,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 0,
+   "strict": 0,
+   "breaks_chordal": 1,
+   "edges": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "canon": 1196,
+   "mark": 5136781148165,
+   "briggs_blessed": 0,
+   "george_blessed": 1,
+   "delta_chi": 1,
+   "min_spill_after": 1,
+   "spill_set": [
+    3
+   ],
+   "spill_exact": 1
+  },
+  {
+   "task": "T02",
+   "n": 6,
+   "u": 1,
+   "v": 2,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 3,
+   "om_g": 2,
+   "om_c": 3,
+   "deg_union": 4,
+   "deg_u": 3,
+   "deg_v": 1,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 2,
+   "strict": 0,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "canon": 1110,
+   "mark": 4767413698563,
+   "briggs_blessed": 0,
+   "george_blessed": 1,
+   "delta_chi": 1,
+   "min_spill_after": 1,
+   "spill_set": [
+    4
+   ],
+   "spill_exact": 1
+  },
+  {
+   "task": "T02",
+   "n": 6,
+   "u": 3,
+   "v": 4,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 3,
+   "om_g": 2,
+   "om_c": 3,
+   "deg_union": 3,
+   "deg_u": 2,
+   "deg_v": 1,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 1,
+   "strict": 0,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "canon": 1110,
+   "mark": 4767413764100,
+   "briggs_blessed": 0,
+   "george_blessed": 1,
+   "delta_chi": 1,
+   "min_spill_after": 1,
+   "spill_set": [
+    4
+   ],
+   "spill_exact": 1
+  },
+  {
+   "task": "T02",
+   "n": 6,
+   "u": 0,
+   "v": 4,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 3,
+   "om_g": 2,
+   "om_c": 3,
+   "deg_union": 2,
+   "deg_u": 1,
+   "deg_v": 1,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 0,
+   "strict": 0,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     4
+    ]
+   ],
+   "canon": 1101,
+   "mark": 4728759123971,
+   "briggs_blessed": 0,
+   "george_blessed": 1,
+   "delta_chi": 1,
+   "min_spill_after": 1,
+   "spill_set": [
+    2
+   ],
+   "spill_exact": 1
+  },
+  {
+   "task": "T02",
+   "n": 6,
+   "u": 0,
+   "v": 3,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 3,
+   "om_g": 2,
+   "om_c": 3,
+   "deg_union": 2,
+   "deg_u": 1,
+   "deg_v": 1,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 0,
+   "strict": 0,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "canon": 1109,
+   "mark": 4763118862340,
+   "briggs_blessed": 0,
+   "george_blessed": 1,
+   "delta_chi": 1,
+   "min_spill_after": 1,
+   "spill_set": [
+    0
+   ],
+   "spill_exact": 1
+  },
+  {
+   "task": "T02",
+   "n": 6,
+   "u": 0,
+   "v": 2,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 3,
+   "om_g": 2,
+   "om_c": 3,
+   "deg_union": 3,
+   "deg_u": 1,
+   "deg_v": 2,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 1,
+   "strict": 0,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     4
+    ]
+   ],
+   "canon": 1187,
+   "mark": 5098126245891,
+   "briggs_blessed": 0,
+   "george_blessed": 1,
+   "delta_chi": 1,
+   "min_spill_after": 1,
+   "spill_set": [
+    2
+   ],
+   "spill_exact": 1
+  },
+  {
+   "task": "T02",
+   "n": 6,
+   "u": 0,
+   "v": 5,
+   "k": 2,
+   "chi_g": 2,
+   "chi_c": 3,
+   "om_g": 2,
+   "om_c": 3,
+   "deg_union": 2,
+   "deg_u": 1,
+   "deg_v": 1,
+   "chordal_g": 1,
+   "chordal_c": 1,
+   "briggs_ok": 0,
+   "george_ok": 1,
+   "slack": 0,
+   "strict": 0,
+   "breaks_chordal": 0,
+   "edges": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "canon": 1187,
+   "mark": 5098126376965,
+   "briggs_blessed": 0,
+   "george_blessed": 1,
+   "delta_chi": 1,
+   "min_spill_after": 1,
+   "spill_set": [
+    3
+   ],
+   "spill_exact": 1
+  }
+ ],
+ "summary": {
+  "elapsed_secs": 8.193,
+  "oracle_version": "chordal_regalloc 1.3 (C11, libc-only, no heap)",
+  "witnesses_recorded": 15,
+  "breaks_chordal_recorded": 1,
+  "minimal_n": 4,
+  "minimal_witness": {
+   "n": 4,
+   "k": 2,
+   "pair": [
+    2,
+    3
+   ],
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "contracted_edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "graph": "0-1 0-3 1-2"
+  },
+  "briggs_blessed": 0,
+  "george_blessed": 14,
+  "max_delta_chi": 1,
+  "spill_after_exact": 15,
+  "max_spill_after": 1,
+  "sweep_complete": false,
+  "predicate": "chordal(G), u,v non-adjacent, k = chi(G), chi(G/uv) > k",
+  "soundness": "Briggs never blessed a spill-forcing merge in this sweep: consistent with omega(G/uv) <= max(omega(G), |N(u) u N(v)| + 1) on chordal G",
+  "minimality": "no spill-forcing merge exists for n < 4",
+  "smallest": [
+   {
+    "n": 4,
+    "k": 2,
+    "pair": [
+     2,
+     3
+    ],
+    "edges": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "chi_g": 2,
+    "chi_c": 3,
+    "delta_chi": 1,
+    "min_spill_after": 1,
+    "briggs_blessed": 0,
+    "george_blessed": 1,
+    "graph": "0-1 0-3 1-2"
+   },
+   {
+    "n": 5,
+    "k": 3,
+    "pair": [
+     3,
+     4
+    ],
+    "edges": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "chi_g": 3,
+    "chi_c": 4,
+    "delta_chi": 1,
+    "min_spill_after": 1,
+    "briggs_blessed": 0,
+    "george_blessed": 0,
+    "graph": "0-1 0-2 0-3 0-4 1-2 1-4 2-3"
+   },
+   {
+    "n": 5,
+    "k": 3,
+    "pair": [
+     3,
+     4
+    ],
+    "edges": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "chi_g": 3,
+    "chi_c": 4,
+    "delta_chi": 1,
+    "min_spill_after": 1,
+    "briggs_blessed": 0,
+    "george_blessed": 1,
+    "graph": "0-1 0-2 0-4 1-2 1-3 2-3"
+   },
+   {
+    "n": 5,
+    "k": 2,
+    "pair": [
+     2,
+     3
+    ],
+    "edges": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "chi_g": 2,
+    "chi_c": 3,
+    "delta_chi": 1,
+    "min_spill_after": 1,
+    "briggs_blessed": 0,
+    "george_blessed": 1,
+    "graph": "0-1 0-3 0-4 1-2"
+   },
+   {
+    "n": 5,
+    "k": 2,
+    "pair": [
+     0,
+     3
+    ],
+    "edges": [
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "chi_g": 2,
+    "chi_c": 3,
+    "delta_chi": 1,
+    "min_spill_after": 1,
+    "briggs_blessed": 0,
+    "george_blessed": 1,
+    "graph": "0-2 0-4 1-2 1-3"
+   },
+   {
+    "n": 6,
+    "k": 2,
+    "pair": [
+     0,
+     4
+    ],
+    "edges": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      4
+     ]
+    ],
+    "chi_g": 2,
+    "chi_c": 3,
+    "delta_chi": 1,
+    "min_spill_after": 1,
+    "briggs_blessed": 0,
+    "george_blessed": 1,
+    "graph": "0-1 1-2 1-3 1-5 2-4"
+   },
+   {
+    "n": 6,
+    "k": 2,
+    "pair": [
+     1,
+     2
+    ],
+    "edges": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      5
+     ]
+    ],
+    "chi_g": 2,
+    "chi_c": 3,
+    "delta_chi": 1,
+    "min_spill_after": 1,
+    "briggs_blessed": 0,
+    "george_blessed": 1,
+    "graph": "0-1 1-4 1-5 2-3 3-5"
+   },
+   {
+    "n": 6,
+    "k": 2,
+    "pair": [
+     3,
+     4
+    ],
+    "edges": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      5
+     ]
+    ],
+    "chi_g": 2,
+    "chi_c": 3,
+    "delta_chi": 1,
+    "min_spill_after": 1,
+    "briggs_blessed": 0,
+    "george_blessed": 1,
+    "graph": "0-1 1-4 1-5 2-3 3-5"
+   }
+  ],
+  "finished_all_sizes": true
+ },
+ "oracle_compat": {
+  "published_under": "chordal_regalloc 1.3 (C11, libc-only, no heap)",
+  "confirmed_under": "chordal_regalloc 1.4 (C11, libc-only, no heap)",
+  "checked": "2026-12-03T19:43:34",
+  "rows_reverified": 15,
+  "rows_mismatched": 0,
+  "chordal_counts_agree": true,
+  "evidence": "findings/C00_independent_census.json",
+  "note": "published by the 1.3 build; the counts and the stored witness rows were re-checked against the 1.4 build (genuine LexBFS set labels in cr_lexbsf) instead of being regenerated, because 1.4 changes no predicate outcome"
+ }
+}

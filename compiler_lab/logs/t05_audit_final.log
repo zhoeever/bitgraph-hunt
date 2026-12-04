@@ -1,0 +1,27 @@
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /home/c2412/projects/lean-lab/.z3env, got /home/c2412/projects/lean-lab/compiler_lab/../.z3env
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /home/c2412/projects/lean-lab/.z3env, got /home/c2412/projects/lean-lab/compiler_lab/../.z3env
+artifact T05_adversarial_cfg.json: 5 cases, 2538 evaluated rows, 2538 exact-proved
+llc: LLVM version 23.1.4+libcxx | grid: 64
+
+Z3 re-certification of exported optima (ordering polytope: is a better order satisfiable? unsat = proved optimal):
+  n=5 loop-n5-s261449907>>>>     opt=1.0781 -> proved | control refuted @ weight 69 | enumeration 69
+  n=5 diamond-n5-s450831234>>>   opt=2.5156 -> proved | control refuted @ weight 161 | enumeration 161
+  n=5 loop-n5-s261449907>>>>     opt=2.9688 -> proved | control refuted @ weight 190 | enumeration 190
+
+summary: worst mbp port 96.519% | worst exttsp port 59.627% | worst live llc (rows) 91.304% | live rows 1606 intact, 892 lost, 0 folded
+minimal counterexamples:
+  mbp                n= 5 loop-n5-s261449907>>>>       loss= 33.16% file=case04_rpo.ll
+  exttsp             n= 5 diamond-n5-s450831234>>>     loss= 59.63% file=case03_rpo.ll
+  rpo_frontend       n= 5 loop-n5-s261449907>>>>       loss= 98.42% file=case04_rpo.ll
+  live_llc           n= 5 loop-n5-s261449907>>>>       loss= 91.30% file=case01_rpo.ll
+  live_llc_screened  n= 5 loop-n5-s261449907>>>>       loss= 91.30% file=None
+
+case   n  mode         opt     live%   mbp%   ext%   ann-gap  cert
+diamon  5  diamond       2.516   19.25  19.25  59.63   0.0000  subset_dp+brute+z3_proved
+loop-n  5  loop          1.078   91.30   2.90   0.00   0.0000  subset_dp+brute+z3_proved
+loop-n  5  loop          2.969    0.00  33.16   0.00   0.0000  subset_dp+brute+z3_proved
+loop-n  5  loop          1.078   91.30   0.00   0.00   0.0000  subset_dp+brute+z3_proved
+random  6  random        3.922    0.00  95.62   0.00   0.0000  subset_dp+brute+z3_proved
+
+219 checks run
+ALL CHECKS PASS: every exported claim reproduces from the artifact alone

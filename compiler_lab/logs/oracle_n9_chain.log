@@ -1,0 +1,9 @@
+conn shards done: Fri Dec  4 03:07:21 AM +05 2026
+n=9 oracle="chordal_regalloc 1.4 (C11, libc-only, no heap)" part=3/7 seen=9817068105 chordal=313250330 frac=0.031909 rate=1136879/s secs=8635 complete=1
+n=9 oracle="chordal_regalloc 1.4 (C11, libc-only, no heap)" part=1/7 seen=9817068105 chordal=313262253 frac=0.031910 rate=1081268/s secs=9079 complete=1
+n=9 oracle="chordal_regalloc 1.4 (C11, libc-only, no heap)" part=2/7 seen=9817068105 chordal=313252750 frac=0.031909 rate=1072632/s secs=9152 complete=1
+n=9 oracle="chordal_regalloc 1.4 (C11, libc-only, no heap)" part=4/7 seen=9817068105 chordal=313260731 frac=0.031910 rate=1052288/s secs=9329 complete=1
+n=9 oracle="chordal_regalloc 1.4 (C11, libc-only, no heap)" part=0/7 seen=9817068106 chordal=313256895 frac=0.031909 rate=1037341/s secs=9464 complete=1
+n=9 oracle="chordal_regalloc 1.4 (C11, libc-only, no heap)" part=6/7 seen=9817068105 chordal=313269634 frac=0.031911 rate=1021356/s secs=9612 complete=1
+n=9 oracle="chordal_regalloc 1.4 (C11, libc-only, no heap)" part=5/7 seen=9817068105 chordal=313264167 frac=0.031910 rate=1018712/s secs=9637 complete=1
+oracle n=9 done: Fri Dec  4 05:47:58 AM +05 2026

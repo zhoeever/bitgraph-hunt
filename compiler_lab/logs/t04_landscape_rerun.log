@@ -1,0 +1,51 @@
+  n=9   t=0 m=14  exact=1.96875 soft: bribe=0.0 to_opt=0.5 illegal=0.0 | hard: bribe=0.625 to_opt=0.5 illegal=1.0
+  n=9   t=1 m=10  exact=2.8125 soft: bribe=0.0 to_opt=0.167 illegal=0.0 | hard: bribe=0.0 to_opt=0.167 illegal=0.333
+  n=9   t=2 m=12  exact=4.15625 soft: bribe=0.0 to_opt=0.167 illegal=0.0 | hard: bribe=0.515625 to_opt=0.0 illegal=1.0
+  n=9   t=3 m=13  exact=4.203125 soft: bribe=0.0 to_opt=0.167 illegal=0.0 | hard: bribe=0.140625 to_opt=0.333 illegal=1.0
+  n=11  t=0 m=19  exact=4.421875 soft: bribe=0.0 to_opt=0.333 illegal=0.0 | hard: bribe=0.734375 to_opt=0.0 illegal=1.0
+  n=11  t=1 m=18  exact=4.125 soft: bribe=0.03125 to_opt=0.0 illegal=0.0 | hard: bribe=2.0625 to_opt=0.0 illegal=1.0
+  n=11  t=2 m=13  exact=2.328125 soft: bribe=0.0 to_opt=0.167 illegal=0.0 | hard: bribe=0.21875 to_opt=0.5 illegal=1.0
+  n=11  t=3 m=17  exact=2.78125 soft: bribe=0.0 to_opt=0.167 illegal=0.0 | hard: bribe=0.28125 to_opt=0.0 illegal=1.0
+  n=13  t=0 m=21  exact=4.921875 soft: bribe=0.0 to_opt=0.0 illegal=0.0 | hard: bribe=0.890625 to_opt=0.0 illegal=1.0
+  n=13  t=1 m=27  exact=7.234375 soft: bribe=0.0 to_opt=0.0 illegal=0.0 | hard: bribe=0.484375 to_opt=0.0 illegal=1.0
+  n=13  t=2 m=21  exact=5.71875 soft: bribe=0.0 to_opt=0.0 illegal=0.0 | hard: bribe=0.671875 to_opt=0.0 illegal=1.0
+  n=13  t=3 m=23  exact=6.0625 soft: bribe=0.0 to_opt=0.0 illegal=0.0 | hard: bribe=0.609375 to_opt=0.0 illegal=1.0
+  n=15  t=0 m=21  exact=4.640625 soft: bribe=0.0 to_opt=0.0 illegal=0.0 | hard: bribe=0.140625 to_opt=0.0 illegal=1.0
+  n=15  t=1 m=22  exact=6.03125 soft: bribe=0.0 to_opt=0.0 illegal=0.0 | hard: bribe=0.40625 to_opt=0.0 illegal=1.0
+  n=15  t=2 m=28  exact=7.5 soft: bribe=0.0 to_opt=0.0 illegal=0.0 | hard: bribe=0.5 to_opt=0.0 illegal=1.0
+  n=15  t=3 m=23  exact=5.4375 soft: bribe=0.0 to_opt=0.167 illegal=0.0 | hard: bribe=0.0 to_opt=0.0 illegal=1.0
+
+SUMMARY
+  instances                  16
+  proved_legal_min_rows      16
+  bribe_soft_mean            0.002
+  bribe_hard_mean            0.5176
+  bribe_soft_max             0.03125
+  bribe_hard_max             2.0625
+  to_opt_soft                0.1147
+  to_opt_hard                0.0938
+  illegal_lo_soft            0.0
+  illegal_lo_hard            0.9583
+  unescaped_soft             5.3125
+  unescaped_hard             5.4375
+  escape_overshoot_soft      None
+  escape_overshoot_hard      None
+  raw_illegal_rate_soft      0.0
+  raw_illegal_rate_hard      0.0
+  anneal_cost_soft           4.6465
+  anneal_cost_hard           4.7344
+  anneal_cost_soft_1500      4.6465
+  anneal_cost_hard_1500      4.7344
+  repair_drop_soft           0.018555
+  repair_drop_hard           0.151367
+  penalty_dominates_conflict_all True
+  cost_identity_ok_all       True
+INVARIANT
+  energy_mismatch_max        0.0
+  shift_identity_max         0.0
+  float32_rounded_total      0
+  rounding_warnings_total    0
+  final_illegal_layouts      0
+  exact_oracle_rows          16
+  oracle_mismatches          0
+  legal_min_unsound_rows     0

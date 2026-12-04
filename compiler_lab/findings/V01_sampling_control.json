@@ -1,0 +1,58 @@
+{
+ "schema": 1,
+ "theorem": "V01",
+ "oracle": "chordal_regalloc 1.4 (C11, libc-only, no heap)",
+ "title": "sampling control against the exact chordal census",
+ "created": "2026-12-04T00:54:08+0500",
+ "params": {
+  "n": 8,
+  "samples": 200000,
+  "seed": 20261203,
+  "z_limit": 6.0
+ },
+ "status": "complete",
+ "summary": {
+  "exact_fraction": 0.11506898701190948,
+  "exact_graphs": 268435456,
+  "mirrored_predicates_agree_with_census": true,
+  "worst_abs_z": 1.2289306291743076,
+  "oracle_vs_lexbfs_disagreements": 0,
+  "oracle_vs_cardinality_disagreements": 0,
+  "secs": 15.9,
+  "reference": "the fraction of labelled graphs on n vertices that are chordal, taken from the exact census in findings/C00_independent_census.json (OEIS A058862)"
+ },
+ "results": [
+  {
+   "predicate": "oracle",
+   "chordal": 22839,
+   "frac": 0.114195,
+   "stderr": 0.0007111768485229254,
+   "z_vs_census": -1.2289306291743076,
+   "mirrored": true
+  },
+  {
+   "predicate": "cardinality",
+   "chordal": 22839,
+   "frac": 0.114195,
+   "stderr": 0.0007111768485229254,
+   "z_vs_census": -1.2289306291743076,
+   "mirrored": true
+  },
+  {
+   "predicate": "lexbfs",
+   "chordal": 22839,
+   "frac": 0.114195,
+   "stderr": 0.0007111768485229254,
+   "z_vs_census": -1.2289306291743076,
+   "mirrored": true
+  },
+  {
+   "predicate": "upper_only",
+   "chordal": 47603,
+   "frac": 0.238015,
+   "stderr": 0.0009522706017067838,
+   "z_vs_census": 129.1082731817307,
+   "mirrored": false
+  }
+ ]
+}

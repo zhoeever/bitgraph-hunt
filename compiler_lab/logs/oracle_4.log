@@ -1,0 +1,1 @@
+n=4 oracle="chordal_regalloc 1.4 (C11, libc-only, no heap)" part=0/1 seen=64 chordal=61 frac=0.953125 rate=1712833/s secs=0 complete=1

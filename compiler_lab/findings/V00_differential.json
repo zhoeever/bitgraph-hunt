@@ -1,0 +1,26 @@
+{
+ "schema": "compiler_lab/finding/1",
+ "theorem": "V00",
+ "title": "C oracle vs a naive Python reference written from the definitions",
+ "oracle": "chordal_regalloc 1.4 (C11, libc-only, no heap)",
+ "created": "2026-12-04T00:23:45+0500",
+ "params": {
+  "level": "full",
+  "seed": 20261203,
+  "command": "python3 compiler_lab/oracles/test_regalloc.py --level full --json findings/V00_differential.json"
+ },
+ "status": "complete",
+ "audit": {
+  "reverified": 0,
+  "mismatched": 0
+ },
+ "sweep": [],
+ "witnesses": [],
+ "summary": {
+  "checks": 6628964,
+  "mismatches": 0,
+  "reference": "oracles/test_regalloc.py recomputes chi, omega, chordality, Briggs and George in plain Python with no shared code with the C oracle, then compares every field of every witness",
+  "coverage": "all labelled graphs n <= 6, 200 random graphs at n = 7,8, constructive scans to n = 9, generator/canon/contraction/error-path suites"
+ },
+ "failures": []
+}

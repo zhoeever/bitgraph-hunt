@@ -1,0 +1,8 @@
+# $ python3 /tmp/chord_sanity.py  (T=200000 random graphs on n=8, oracle 1.4)
+Fri Dec  4 12:42:40 AM +05 2026
+exact census fraction = 0.115069  (30,888,596 / 268,435,456)
+  oracle      frac=0.114195 +/- 0.000711   z_vs_census=-1.2
+  mcs         frac=0.114195 +/- 0.000711   z_vs_census=-1.2
+  lex         frac=0.114195 +/- 0.000711   z_vs_census=-1.2
+  mcs_upper   frac=0.238015 +/- 0.000952   z_vs_census=+129.1   <-- upper-triangle-only drawing (broken)
+disagreements: oracle-vs-LexBFS 0  oracle-vs-MCS 0

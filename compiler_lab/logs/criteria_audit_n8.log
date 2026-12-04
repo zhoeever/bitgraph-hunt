@@ -1,0 +1,7 @@
+witness kind=george_blesses_size_refuses n=8 u=0 v=3 k=2 deg_union=2 max_common_deg=0 adj=006,001,001,000,000,000,000,000
+witness kind=size_blesses_george_refuses n=8 u=1 v=2 k=2 deg_union=1 max_common_deg=2 adj=006,001,001,000,000,000,000,000
+witness kind=simplified_briggs_blesses_george_refuses n=8 u=1 v=2 k=2 deg_union=1 max_common_deg=2 adj=006,001,001,000,000,000,000,000
+witness kind=full_briggs_blesses_george_refuses n=8 u=1 v=2 k=2 deg_union=1 max_common_deg=2 adj=006,001,001,000,000,000,000,000
+witness kind=free_merge_refused_by_full_briggs n=8 u=2 v=5 k=2 deg_union=2 max_common_deg=0 adj=014,00c,003,002,001,000,000,000
+witness kind=george_blesses_full_briggs_refuses n=8 u=2 v=5 k=2 deg_union=2 max_common_deg=0 adj=014,00c,003,002,001,000,000,000
+n=8 oracle="chordal_regalloc 1.4 (C11, libc-only, no heap)" part=0/1 graphs=268435456 chordal=30888596 pairs=473641028 hits_size=358319920 hits_simplified=89904360 hits_full=63736680 tier2_size_and_george=240485448 size_bless_george_refuse=64823080 george_bless_size_refuse=117834472 simpl_bless_george_refuse=240351328 full_bless_george_refuse=266519008 george_bless_full_refuse=24947160 size_bless_simpl_refuse=0 size_bless_full_refuse=0 george_pre_vs_post_differs=45607268 t02_forced=62428856 t02_blessed_size=0 t02_blessed_simplified=0 t02_blessed_full=0 t02_blessed_george=28375256 predicate_mismatch=0 chi_calls=5970000 secs=796 complete=1

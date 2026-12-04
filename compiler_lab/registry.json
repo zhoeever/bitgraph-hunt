@@ -1,0 +1,3827 @@
+{
+  "schema": "compiler_lab/registry/1",
+  "generated_utc": "2026-12-04T18:41:22Z",
+  "generator": "compiler_lab/registry_build.py",
+  "note": "Numbers are read from the findings artifacts; prose is authored. Rerun the sweep, then this script, to refresh.",
+  "toolchain": {
+    "compiler": "clang version 23.1.5",
+    "c_standard": "c11",
+    "python": "3.14.10 (stdlib only)",
+    "lean": "leanprover/lean4:v4.36.0",
+    "qbsolve": "sha256:726061843e95226f (no --version flag; /home/c2412/projects/qbsolve-mcp/qbsolve)"
+  },
+  "oracle": {
+    "name": "chordal_regalloc",
+    "version": "chordal_regalloc 1.4 (C11, libc-only, no heap)",
+    "source": "compiler_lab/oracles/chordal_regalloc.c",
+    "shared_object": "compiler_lab/oracles/chordal_regalloc.so",
+    "bridge": "compiler_lab/oracles/regalloc.py",
+    "representation": "uint32_t adjacency bitmask per vertex",
+    "max_vertices": 20,
+    "allocates": false,
+    "error_codes": {
+      "CR_OK": 0,
+      "CR_ERR_ARG": -1,
+      "CR_ERR_EDGE": -2,
+      "CR_ERR_RANGE": -3,
+      "CR_SPILL": -1000
+    },
+    "shortcut": "cr_chi and cr_chi_leq both answer chordal graphs from cr_maxclique without colouring, so neither is independent evidence that chordal graphs are perfect; cr_min_spill runs the branch and bound regardless and is what audits it",
+    "provenance": {
+      "c_source_sha256": "38dcfd6323030e3c",
+      "shared_object_sha256": "0e0f7776f446ed46",
+      "note": "findings artifacts record cr_version(); the two hashes are the build currently in oracles/, which is not the build every artifact came from. Which build made which: the canonical T01 / T01b / T02 / T03 records and the two n=13 deep probes say 1.2, the exhaustive labelled censuses say 1.3, the tree is 1.4.  None of that moves a count.  1.3 added task 3 to cr_verdict / cr_scan and put T01b on T01's k rule, leaving T01 and T02 arithmetic alone.  1.4 changed cr_lexbsf only: it had been labelled LexBFS while carrying cardinality labels, which makes it maximum CARDINALITY search, the rule that characterises strongly chordal graphs - so its verdicts on merely chordal graphs were an empirical accident, not a theorem.  The accident is measured, not assumed: the full differential under chordal_regalloc 1.4 (C11, libc-only, no heap) reports 6628964 comparisons and 0 mismatches; an independent census agrees on the chordal count for every size 1..8 (subset DP, set-label LexBFS and cardinality labels counted the same graphs, and the totals are OEIS A058862); the production oracle re-counted the published census sizes graph-for-graph with the same totals; the same enumerations reproduce OEIS A007134 for the connected ones up to n = 8, so a second predicate is externally controlled as well; and Burnside's lemma over the same graphs reproduces the unlabelled sequence OEIS A048193 up to n = 8, which controls the isomorphism reasoning the stored witness rows are deduplicated on; the OEIS numbers are not taken on trust from this file: A007134/A048193/A058862 are re-fetched from oeis.org and compared with the literals the census script pins (28 pinned and 24 measured comparisons, none differing), and the census' own connected column reproduces its own labelled column through A(x) = exp(C(x)) at n = 1..8 without enumerating anything, and run backwards that identity predicts A007134(9) = 1910753782, one term past the last size the lab counted; the sampling control that once seemed to contradict the census is a pinned artifact: on 200000 mirrored random graphs at n = 8 the oracle, the cardinality search and set-label LexBFS agree with one another exactly and sit 1.2 standard errors from the exact fraction, while the historical upper-triangle-only drawing - a sparser class of graph, not a different predicate - sits at z = +129.1; re-sweeping T01b + T01 + T02 under 1.4 leaves every predicate column at its 1.3 value (114 column comparisons, sizes 1..8); and all 120 witness rows stored in the 1.3 exhaustive artifacts re-certify against the 1.4 oracle with 0 mismatches, which is why those artifacts are annotated rather than regenerated; the row *counts* differing between a 1.3 run and a 1.4 run is the retention schedule (cap / slice / time_budget), not the predicate."
+    },
+    "modes": {
+      "exhaustive": "all labelled graphs, n <= 8",
+      "constructive": "clique-attachment; complete up to isomorphism over chordal graphs"
+    }
+  },
+  "model": {
+    "graph": "interference graph of live ranges; edge = cannot share a register",
+    "budget": "k registers = k-colouring; spill = uncoloured vertex",
+    "coalescing": "identify a non-adjacent pair; keep min(u,v), drop the other, union the neighbourhoods, discard the loop",
+    "criteria": {
+      "briggs_size_shipped": "coalesce iff |N(u) union N(v)| < k (this is what cr_briggs_ok does; it is NOT Briggs et al.'s published rule)",
+      "briggs_simplified_published": "coalesce iff fewer than k vertices of N(u) union N(v) have degree >= k in G",
+      "briggs_full_published": "the same count with those degrees taken in G/uv",
+      "george_appel": "coalesce iff no common neighbour has degree >= k",
+      "relation": "briggs_size <= briggs_simplified <= briggs_full, both containments proper; George is incomparable with all three, so neither 'Briggs accepts fewer merges than George' nor the converse holds",
+      "tier2_means": "cr_briggs_ok and cr_george_ok both refuse; at n<=5 every tier2 merge is still blessed by the published Briggs rule, so tier2 is not 'the conservative family loses it'",
+      "evidence": "findings/C02_criteria_audit.json (exhaustive n=1..8, 473,641,028 pairs at n=8) and findings/TIER2_smallest.json (independent ctypes walk, 10/10 columns agreeing)"
+    },
+    "lemmas": [
+      {
+        "id": "L1",
+        "statement": "chi(G/uv) <= max(chi(G), |N(u) union N(v)| + 1) for non-adjacent u,v",
+        "consequence": "a Briggs-approved merge never forces a spill",
+        "checked_in": [
+          "lean: briggsSafe 4 5",
+          "C: cr_verdict slack field",
+          "T02 artifact: briggs_blessed == 0"
+        ]
+      },
+      {
+        "id": "F2",
+        "statement": "coalescing a non-edge of a chordal graph need NOT stay chordal",
+        "counterexample": "P5 = 0-1-2-3-4, merge endpoints {0,4} -> C4",
+        "minimal_at": 5,
+        "checked_in": [
+          "lean: P5/C4 example",
+          "lean: chordalPreserved 4",
+          "findings/T01b_chordality_breaking.json"
+        ]
+      }
+    ],
+    "qubo_encodings": {
+      "one_hot_colouring (T03)": "k binary per vertex, +P per violated clause; an infeasible assignment is a real state of the energy landscape, so hill climbing can stop inside a penalty wall",
+      "fallthrough_layout (T04)": "one binary per control transfer, x_e = 1 iff v is emitted immediately after u; reward -f*x_e on the diagonal, +P only where two transfers cannot both be fall-through. x = 0 everywhere is legal and unpenalised, so there is no row to violate and no penalty pit",
+      "fallthrough_layout_exactly_one (T04b)": "the same variables with a hard row: every block with a successor must claim exactly one, which reintroduces the assignment-style wall (3P couplings) and is the control that shows the pit is the encoding's, not the problem's",
+      "adversarial_cfg (T05)": "T04's energy read backwards: the objective stays fall-through = sum f(u,v)*[pos(v) == pos(u)+1] on the q/64 grid, but the search variable becomes the GRAPH, not the permutation, and it is scored against production layout algorithms instead of against the annealer. The BOLT arm is the same objective softened by a distance reward, R(order) = sum f(u,v)*rho(delta) with delta = pos(v)-pos(u), rho(1) = 1, rho(delta>1) = beta*exp(-(delta-1)/L), rho(delta<0) = beta*exp(delta/L), L = 4 blocks; the reported loss is still measured with the hard fall-through metric, so a 'win' for ExtTSP cannot come from its own reward function",
+      "encoding_audit (T04c)": "soft and hard share one term support and one penalty margin and differ only in coefficients, so the mechanism is local: an in-degree-collision flip costs P - f (never taken) under soft and -f (always taken) under hard, exactly P apart. Dynamic range is ruled out as the cause (spread 130 soft vs 3 hard, soft is the easier landscape), and the infeasible states that undercut the legal minimum are disjoint between the two"
+    }
+  },
+  "verification": {
+    "differential": {
+      "command": "python3 compiler_lab/oracles/test_regalloc.py --level full --json findings/V00_differential.json",
+      "created": "2026-12-04T00:23:45+0500",
+      "oracle": "chordal_regalloc 1.4 (C11, libc-only, no heap)",
+      "status": "complete",
+      "comparisons": 6628964,
+      "mismatches": 0,
+      "coverage": "all labelled graphs n <= 6, 200 random graphs at n = 7,8, constructive scans to n = 9, generator/canon/contraction/error-path suites",
+      "reference": "oracles/test_regalloc.py recomputes chi, omega, chordality, Briggs and George in plain Python with no shared code with the C oracle, then compares every field of every witness",
+      "failures": []
+    },
+    "generator_certificate": {
+      "command": "cr_certify(n), n = 1..7",
+      "unlabelled_chordal_classes": {
+        "1": 1,
+        "2": 2,
+        "3": 4,
+        "4": 10,
+        "5": 27,
+        "6": 94,
+        "7": 393
+      },
+      "missed_classes": 0,
+      "spurious_classes": 0,
+      "non_chordal_leaves": 0
+    },
+    "independent_census": {
+      "command": "python3 compiler_lab/theorems/c00_independent_census.py --collect compiler_lab/logs --sizes 1,2,3,4,5,6,7,8 --rerun findings/T01b_exhaustive_n8_v14.json --rerun findings/T01_exhaustive_n6_v14.json --rerun findings/T02_exhaustive_n6_v14.json --out compiler_lab/findings/C00_independent_census.json",
+      "created": "2026-12-04T00:47:16+0500",
+      "status": "complete",
+      "oracle": "chordal_regalloc 1.4 (C11, libc-only, no heap)",
+      "published_rows": 120,
+      "published_rows_mismatched": 0,
+      "published_rows_per_artifact": [
+        {
+          "T01_exhaustive_n8.json": [
+            1,
+            40,
+            0
+          ]
+        },
+        {
+          "T01b_exhaustive_n8.json": [
+            3,
+            10,
+            0
+          ]
+        },
+        {
+          "T02_exhaustive_n8.json": [
+            2,
+            15,
+            0
+          ]
+        },
+        {
+          "T01_exhaustive_n7.json": [
+            1,
+            40,
+            0
+          ]
+        },
+        {
+          "T02_exhaustive_n7.json": [
+            2,
+            15,
+            0
+          ]
+        }
+      ],
+      "counts": {
+        "1": 1,
+        "2": 2,
+        "3": 8,
+        "4": 61,
+        "5": 822,
+        "6": 18154,
+        "7": 617675,
+        "8": 30888596
+      },
+      "independent_counts": {
+        "1": 1,
+        "2": 2,
+        "3": 8,
+        "4": 61,
+        "5": 822,
+        "6": 18154,
+        "7": 617675,
+        "8": 30888596
+      },
+      "dp_counts": {
+        "1": 1,
+        "2": 2,
+        "3": 8,
+        "4": 61,
+        "5": 822,
+        "6": 18154,
+        "7": 617675,
+        "8": 30888596
+      },
+      "modes": {
+        "1": "X",
+        "2": "X",
+        "3": "X",
+        "4": "X",
+        "5": "X",
+        "6": "X",
+        "7": "X",
+        "8": "X"
+      },
+      "sizes_verified": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "sizes_disagreeing": [],
+      "sizes_unmeasured": [],
+      "max_n_contiguous_agreement": 8,
+      "independent_test_disagreements": 0,
+      "artifact_comparison": {
+        "artifacts": [
+          "T01_exhaustive_n8.json",
+          "T01b_exhaustive_n8.json",
+          "T02_exhaustive_n8.json",
+          "T01_exhaustive_n7.json",
+          "T02_exhaustive_n7.json"
+        ],
+        "oracle_of_artifacts": [
+          "chordal_regalloc 1.3 (C11, libc-only, no heap)"
+        ],
+        "sizes_compared": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "published_chordal": {
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ],
+          "3": [
+            8
+          ],
+          "4": [
+            61
+          ],
+          "5": [
+            822
+          ],
+          "6": [
+            18154
+          ],
+          "7": [
+            617675
+          ],
+          "8": [
+            30888596
+          ]
+        },
+        "mismatched_sizes": []
+      },
+      "oracle_rerun": {
+        "comparisons": [
+          {
+            "rerun": "T01b_exhaustive_n8_v14.json",
+            "against": "T01b_exhaustive_n8.json",
+            "task": 3,
+            "oracle_new": "chordal_regalloc 1.4 (C11, libc-only, no heap)",
+            "oracle_published": "chordal_regalloc 1.3 (C11, libc-only, no heap)",
+            "sizes": [
+              {
+                "n": 1,
+                "columns": {
+                  "graphs": [
+                    1,
+                    1,
+                    true
+                  ],
+                  "chordal": [
+                    1,
+                    1,
+                    true
+                  ],
+                  "pairs": [
+                    0,
+                    0,
+                    true
+                  ],
+                  "hits": [
+                    0,
+                    0,
+                    true
+                  ],
+                  "tier2_hits": [
+                    0,
+                    0,
+                    true
+                  ],
+                  "breaks_chordal_pairs": [
+                    0,
+                    0,
+                    true
+                  ]
+                }
+              },
+              {
+                "n": 2,
+                "columns": {
+                  "graphs": [
+                    2,
+                    2,
+                    true
+                  ],
+                  "chordal": [
+                    2,
+                    2,
+                    true
+                  ],
+                  "pairs": [
+                    1,
+                    1,
+                    true
+                  ],
+                  "hits": [
+                    0,
+                    0,
+                    true
+                  ],
+                  "tier2_hits": [
+                    0,
+                    0,
+                    true
+                  ],
+                  "breaks_chordal_pairs": [
+                    0,
+                    0,
+                    true
+                  ]
+                }
+              },
+              {
+                "n": 3,
+                "columns": {
+                  "graphs": [
+                    8,
+                    8,
+                    true
+                  ],
+                  "chordal": [
+                    8,
+                    8,
+                    true
+                  ],
+                  "pairs": [
+                    12,
+                    12,
+                    true
+                  ],
+                  "hits": [
+                    0,
+                    0,
+                    true
+                  ],
+                  "tier2_hits": [
+                    0,
+                    0,
+                    true
+                  ],
+                  "breaks_chordal_pairs": [
+                    0,
+                    0,
+                    true
+                  ]
+                }
+              },
+              {
+                "n": 4,
+                "columns": {
+                  "graphs": [
+                    64,
+                    64,
+                    true
+                  ],
+                  "chordal": [
+                    61,
+                    61,
+                    true
+                  ],
+                  "pairs": [
+                    186,
+                    186,
+                    true
+                  ],
+                  "hits": [
+                    0,
+                    0,
+                    true
+                  ],
+                  "tier2_hits": [
+                    0,
+                    0,
+                    true
+                  ],
+                  "breaks_chordal_pairs": [
+                    0,
+                    0,
+                    true
+                  ]
+                }
+              },
+              {
+                "n": 5,
+                "columns": {
+                  "graphs": [
+                    1024,
+                    1024,
+                    true
+                  ],
+                  "chordal": [
+                    822,
+                    822,
+                    true
+                  ],
+                  "pairs": [
+                    4270,
+                    4270,
+                    true
+                  ],
+                  "hits": [
+                    60,
+                    60,
+                    true
+                  ],
+                  "tier2_hits": [
+                    0,
+                    0,
+                    true
+                  ],
+                  "breaks_chordal_pairs": [
+                    60,
+                    60,
+                    true
+                  ]
+                }
+              },
+              {
+                "n": 6,
+                "columns": {
+                  "graphs": [
+                    32768,
+                    32768,
+                    true
+                  ],
+                  "chordal": [
+                    18154,
+                    18154,
+                    true
+                  ],
+                  "pairs": [
+                    144450,
+                    144450,
+                    true
+                  ],
+                  "hits": [
+                    5580,
+                    5580,
+                    true
+                  ],
+                  "tier2_hits": [
+                    360,
+                    360,
+                    true
+                  ],
+                  "breaks_chordal_pairs": [
+                    5580,
+                    5580,
+                    true
+                  ]
+                }
+              },
+              {
+                "n": 7,
+                "columns": {
+                  "graphs": [
+                    2097152,
+                    2097152,
+                    true
+                  ],
+                  "chordal": [
+                    617675,
+                    617675,
+                    true
+                  ],
+                  "pairs": [
+                    7003647,
+                    7003647,
+                    true
+                  ],
+                  "hits": [
+                    474390,
+                    474390,
+                    true
+                  ],
+                  "tier2_hits": [
+                    54180,
+                    54180,
+                    true
+                  ],
+                  "breaks_chordal_pairs": [
+                    474390,
+                    474390,
+                    true
+                  ]
+                }
+              },
+              {
+                "n": 8,
+                "columns": {
+                  "graphs": [
+                    268435456,
+                    268435456,
+                    true
+                  ],
+                  "chordal": [
+                    30888596,
+                    30888596,
+                    true
+                  ],
+                  "pairs": [
+                    473641028,
+                    473641028,
+                    true
+                  ],
+                  "hits": [
+                    46121040,
+                    46121040,
+                    true
+                  ],
+                  "tier2_hits": [
+                    7595280,
+                    7595280,
+                    true
+                  ],
+                  "breaks_chordal_pairs": [
+                    46121040,
+                    46121040,
+                    true
+                  ]
+                }
+              }
+            ],
+            "sizes_compared": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "columns_compared": 48,
+            "sizes_differing": [],
+            "note": "columns are [published, rerun, equal]; identical everywhere means the chordal predicate, and therefore every count derived from it, is unchanged between the two oracle builds",
+            "retention_params": {
+              "published": {
+                "cap": 4096,
+                "per_n": 250,
+                "slice": 3600.0,
+                "slice_cap": 3600.0,
+                "time_budget": 5400.0
+              },
+              "rerun": {
+                "cap": 20000,
+                "per_n": 250,
+                "slice": 3.0,
+                "slice_cap": 0.0,
+                "time_budget": 0.0
+              }
+            },
+            "published_rows": 10,
+            "rerun_rows": 28,
+            "published_rows_reverified": 10,
+            "published_rows_mismatched": 0
+          },
+          {
+            "rerun": "T01_exhaustive_n6_v14.json",
+            "against": "T01_exhaustive_n8.json",
+            "task": 1,
+            "oracle_new": "chordal_regalloc 1.4 (C11, libc-only, no heap)",
+            "oracle_published": "chordal_regalloc 1.3 (C11, libc-only, no heap)",
+            "sizes": [
+              {
+                "n": 1,
+                "columns": {
+                  "graphs": [
+                    1,
+                    1,
+                    true
+                  ],
+                  "chordal": [
+                    1,
+                    1,
+                    true
+                  ],
+                  "pairs": [
+                    0,
+                    0,
+                    true
+                  ],
+                  "hits": [
+                    0,
+                    0,
+                    true
+                  ],
+                  "tier2_hits": [
+                    0,
+                    0,
+                    true
+                  ],
+                  "breaks_chordal_pairs": [
+                    0,
+                    0,
+                    true
+                  ]
+                }
+              },
+              {
+                "n": 2,
+                "columns": {
+                  "graphs": [
+                    2,
+                    2,
+                    true
+                  ],
+                  "chordal": [
+                    2,
+                    2,
+                    true
+                  ],
+                  "pairs": [
+                    1,
+                    1,
+                    true
+                  ],
+                  "hits": [
+                    0,
+                    0,
+                    true
+                  ],
+                  "tier2_hits": [
+                    0,
+                    0,
+                    true
+                  ],
+                  "breaks_chordal_pairs": [
+                    0,
+                    0,
+                    true
+                  ]
+                }
+              },
+              {
+                "n": 3,
+                "columns": {
+                  "graphs": [
+                    8,
+                    8,
+                    true
+                  ],
+                  "chordal": [
+                    8,
+                    8,
+                    true
+                  ],
+                  "pairs": [
+                    12,
+                    12,
+                    true
+                  ],
+                  "hits": [
+                    0,
+                    0,
+                    true
+                  ],
+                  "tier2_hits": [
+                    0,
+                    0,
+                    true
+                  ],
+                  "breaks_chordal_pairs": [
+                    0,
+                    0,
+                    true
+                  ]
+                }
+              },
+              {
+                "n": 4,
+                "columns": {
+                  "graphs": [
+                    64,
+                    64,
+                    true
+                  ],
+                  "chordal": [
+                    61,
+                    61,
+                    true
+                  ],
+                  "pairs": [
+                    186,
+                    186,
+                    true
+                  ],
+                  "hits": [
+                    48,
+                    48,
+                    true
+                  ],
+                  "tier2_hits": [
+                    24,
+                    24,
+                    true
+                  ],
+                  "breaks_chordal_pairs": [
+                    0,
+                    0,
+                    true
+                  ]
+                }
+              },
+              {
+                "n": 5,
+                "columns": {
+                  "graphs": [
+                    1024,
+                    1024,
+                    true
+                  ],
+                  "chordal": [
+                    822,
+                    822,
+                    true
+                  ],
+                  "pairs": [
+                    4270,
+                    4270,
+                    true
+                  ],
+                  "hits": [
+                    2120,
+                    2120,
+                    true
+                  ],
+                  "tier2_hits": [
+                    1140,
+                    1140,
+                    true
+                  ],
+                  "breaks_chordal_pairs": [
+                    60,
+                    60,
+                    true
+                  ]
+                }
+              },
+              {
+                "n": 6,
+                "columns": {
+                  "graphs": [
+                    32768,
+                    32768,
+                    true
+                  ],
+                  "chordal": [
+                    18154,
+                    18154,
+                    true
+                  ],
+                  "pairs": [
+                    144450,
+                    144450,
+                    true
+                  ],
+                  "hits": [
+                    91380,
+                    91380,
+                    true
+                  ],
+                  "tier2_hits": [
+                    53820,
+                    53820,
+                    true
+                  ],
+                  "breaks_chordal_pairs": [
+                    5580,
+                    5580,
+                    true
+                  ]
+                }
+              }
+            ],
+            "sizes_compared": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "columns_compared": 36,
+            "sizes_differing": [],
+            "note": "columns are [published, rerun, equal]; identical everywhere means the chordal predicate, and therefore every count derived from it, is unchanged between the two oracle builds",
+            "retention_params": {
+              "published": {
+                "cap": 4096,
+                "per_n": 250,
+                "slice": 7200.0,
+                "slice_cap": 7200.0,
+                "time_budget": 14400.0
+              },
+              "rerun": {
+                "cap": 4096,
+                "per_n": 250,
+                "slice": 3600.0,
+                "slice_cap": 3600.0,
+                "time_budget": 5400.0
+              }
+            },
+            "published_rows": 40,
+            "rerun_rows": 40,
+            "published_rows_reverified": 40,
+            "published_rows_mismatched": 0
+          },
+          {
+            "rerun": "T02_exhaustive_n6_v14.json",
+            "against": "T02_exhaustive_n8.json",
+            "task": 2,
+            "oracle_new": "chordal_regalloc 1.4 (C11, libc-only, no heap)",
+            "oracle_published": "chordal_regalloc 1.3 (C11, libc-only, no heap)",
+            "sizes": [
+              {
+                "n": 1,
+                "columns": {
+                  "graphs": [
+                    1,
+                    1,
+                    true
+                  ],
+                  "chordal": [
+                    1,
+                    1,
+                    true
+                  ],
+                  "pairs": [
+                    0,
+                    0,
+                    true
+                  ],
+                  "hits": [
+                    0,
+                    0,
+                    true
+                  ],
+                  "briggs_blessed_hits": [
+                    0,
+                    0,
+                    true
+                  ]
+                }
+              },
+              {
+                "n": 2,
+                "columns": {
+                  "graphs": [
+                    2,
+                    2,
+                    true
+                  ],
+                  "chordal": [
+                    2,
+                    2,
+                    true
+                  ],
+                  "pairs": [
+                    1,
+                    1,
+                    true
+                  ],
+                  "hits": [
+                    0,
+                    0,
+                    true
+                  ],
+                  "briggs_blessed_hits": [
+                    0,
+                    0,
+                    true
+                  ]
+                }
+              },
+              {
+                "n": 3,
+                "columns": {
+                  "graphs": [
+                    8,
+                    8,
+                    true
+                  ],
+                  "chordal": [
+                    8,
+                    8,
+                    true
+                  ],
+                  "pairs": [
+                    12,
+                    12,
+                    true
+                  ],
+                  "hits": [
+                    0,
+                    0,
+                    true
+                  ],
+                  "briggs_blessed_hits": [
+                    0,
+                    0,
+                    true
+                  ]
+                }
+              },
+              {
+                "n": 4,
+                "columns": {
+                  "graphs": [
+                    64,
+                    64,
+                    true
+                  ],
+                  "chordal": [
+                    61,
+                    61,
+                    true
+                  ],
+                  "pairs": [
+                    186,
+                    186,
+                    true
+                  ],
+                  "hits": [
+                    12,
+                    12,
+                    true
+                  ],
+                  "briggs_blessed_hits": [
+                    0,
+                    0,
+                    true
+                  ]
+                }
+              },
+              {
+                "n": 5,
+                "columns": {
+                  "graphs": [
+                    1024,
+                    1024,
+                    true
+                  ],
+                  "chordal": [
+                    822,
+                    822,
+                    true
+                  ],
+                  "pairs": [
+                    4270,
+                    4270,
+                    true
+                  ],
+                  "hits": [
+                    420,
+                    420,
+                    true
+                  ],
+                  "briggs_blessed_hits": [
+                    0,
+                    0,
+                    true
+                  ]
+                }
+              },
+              {
+                "n": 6,
+                "columns": {
+                  "graphs": [
+                    32768,
+                    32768,
+                    true
+                  ],
+                  "chordal": [
+                    18154,
+                    18154,
+                    true
+                  ],
+                  "pairs": [
+                    144450,
+                    144450,
+                    true
+                  ],
+                  "hits": [
+                    16590,
+                    16590,
+                    true
+                  ],
+                  "briggs_blessed_hits": [
+                    0,
+                    0,
+                    true
+                  ]
+                }
+              }
+            ],
+            "sizes_compared": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "columns_compared": 30,
+            "sizes_differing": [],
+            "note": "columns are [published, rerun, equal]; identical everywhere means the chordal predicate, and therefore every count derived from it, is unchanged between the two oracle builds",
+            "retention_params": {
+              "published": {
+                "cap": 4096,
+                "per_n": 250,
+                "slice": 7200.0,
+                "slice_cap": 7200.0,
+                "time_budget": 14400.0
+              },
+              "rerun": {
+                "cap": 4096,
+                "per_n": 250,
+                "slice": 3600.0,
+                "slice_cap": 3600.0,
+                "time_budget": 5400.0
+              }
+            },
+            "published_rows": 15,
+            "rerun_rows": 15,
+            "published_rows_reverified": 15,
+            "published_rows_mismatched": 0
+          }
+        ],
+        "columns_compared": 114,
+        "sizes_compared": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "sizes_differing": [],
+        "widest": "T01b_exhaustive_n8_v14.json",
+        "rerun_paths": [
+          "compiler_lab/findings/T01b_exhaustive_n8_v14.json",
+          "compiler_lab/findings/T01_exhaustive_n6_v14.json",
+          "compiler_lab/findings/T02_exhaustive_n6_v14.json"
+        ],
+        "note": "per-census entries carry columns [published, rerun, equal]; no differing size anywhere means the chordal predicate, and so every count derived from it, is unchanged between the builds"
+      },
+      "connected_counts": {
+        "1": 1,
+        "2": 1,
+        "3": 4,
+        "4": 35,
+        "5": 541,
+        "6": 13302,
+        "7": 489287,
+        "8": 25864897
+      },
+      "connected_verified": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "connected_disagreeing": [],
+      "unlabelled_counts": {
+        "1": 1,
+        "2": 2,
+        "3": 4,
+        "4": 10,
+        "5": 27,
+        "6": 94,
+        "7": 393,
+        "8": 2119
+      },
+      "unlabelled_verified": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "unlabelled_disagreeing": [],
+      "burnside_nonintegral_sizes": [],
+      "oeis_sequences": [
+        "A058862 (labelled chordal)",
+        "A007134 (connected labelled chordal)",
+        "A048193 (unlabelled chordal)"
+      ],
+      "reference": "OEIS A058862 (labelled chordal graphs), A007134 (the connected ones), A048193 (unlabelled); retrieved from oeis.org",
+      "implementations": {
+        "oracle": "oracles/chordal_regalloc.c cr_chordal (LexBFS, set labels since 1.4)",
+        "A": "oracles/chordal_census.c test_A - subset DP over 'has a simplicial vertex whose deletion is chordal', the definition, no heuristic",
+        "B": "oracles/chordal_census.c test_B - LexBFS with SET labels (Rose-Tarjan-Lueker 1976)",
+        "C": "oracles/chordal_census.c test_C - cardinality labels, i.e. the rule oracle <= 1.3 used; agreeing with A and B is what retro-validates it"
+      },
+      "shares_code_with_oracle": false
+    },
+    "external_control_live": {
+      "command": "python3 compiler_lab/oracles/oeis_control.py --json findings/C01_oeis_control.json",
+      "created": "2026-12-04T01:03:06+0500",
+      "status": "complete",
+      "sequences_reachable": 3,
+      "sequences_unreachable": [],
+      "pinned_literals_match": true,
+      "pinned_comparisons": 28,
+      "measured_comparisons": 24,
+      "measured_match": {
+        "A058862": true,
+        "A007134": true,
+        "A048193": true
+      },
+      "structural_check": "complete",
+      "inversion_match": true,
+      "one_term_ahead": {
+        "n": 9,
+        "kind": "prediction",
+        "assumes": "a(9) from OEIS only; a(1..8), c(1..8) as measured",
+        "predicted_connected": 1910753782,
+        "oeis_connected": 1910753782,
+        "match": true
+      },
+      "set_construction": {
+        "identity": "A(x) = exp(C(x)): labelled chordal graphs are sets of connected ones, so a(n) = (1/n) sum_k k*binom(n,k)*c(k)*a(n-k)",
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "all_match": true
+      },
+      "provenance": {
+        "A058862": {
+          "name": "Number of chordal labeled graphs (connected or not) with n nodes.",
+          "offset": "1,2",
+          "terms": 18,
+          "revised": "2026-07-11",
+          "url": "https://oeis.org/search?q=id:A058862&fmt=json",
+          "reference": "N. C. Wormald, Counting labeled chordal graphs. Graphs Combin. 1 (1985), no. 2, 193-200."
+        },
+        "A007134": {
+          "name": "Number of connected labeled chordal graphs (or triangulated graphs) with n nodes.",
+          "offset": "1,3",
+          "terms": 18,
+          "revised": "2026-07-11",
+          "url": "https://oeis.org/search?q=id:A007134&fmt=json",
+          "reference": "N. J. A. Sloane and Simon Plouffe, The Encyclopedia of Integer Sequences, Academic Press, 1995 (includes this sequence)."
+        },
+        "A048193": {
+          "name": "Number of chordal graphs (or triangulated graphs) on n vertices.",
+          "offset": "1,2",
+          "terms": 20,
+          "revised": "2026-07-11",
+          "url": "https://oeis.org/search?q=id:A048193&fmt=json",
+          "reference": ""
+        }
+      },
+      "problems": [],
+      "offline_behaviour": "status partial, structural leg only - no fabrication"
+    },
+    "sampling_control": {
+      "command": "python3 compiler_lab/oracles/sampling_control.py --samples 200000 --json findings/V01_sampling_control.json",
+      "created": "2026-12-04T00:54:08+0500",
+      "oracle": "chordal_regalloc 1.4 (C11, libc-only, no heap)",
+      "status": "complete",
+      "n": 8,
+      "samples": 200000,
+      "seed": 20261203,
+      "exact_fraction": 0.11506898701190948,
+      "mirrored_predicates_agree_with_census": true,
+      "worst_abs_z": 1.2289306291743076,
+      "predicates": {
+        "oracle": {
+          "chordal": 22839,
+          "frac": 0.114195,
+          "z_vs_census": -1.2289306291743076,
+          "mirrored": true
+        },
+        "cardinality": {
+          "chordal": 22839,
+          "frac": 0.114195,
+          "z_vs_census": -1.2289306291743076,
+          "mirrored": true
+        },
+        "lexbfs": {
+          "chordal": 22839,
+          "frac": 0.114195,
+          "z_vs_census": -1.2289306291743076,
+          "mirrored": true
+        },
+        "upper_only": {
+          "chordal": 47603,
+          "frac": 0.238015,
+          "z_vs_census": 129.1082731817307,
+          "mirrored": false
+        }
+      },
+      "disagreements": {
+        "oracle_vs_lexbfs": 0,
+        "oracle_vs_cardinality": 0
+      },
+      "reference": "exact fraction from findings/C00_independent_census.json, not from this script"
+    },
+    "criteria_audit": {
+      "command": "python3 compiler_lab/theorems/c02_criteria_audit.py --logs logs --json findings/C02_criteria_audit.json",
+      "created": "2026-12-04T06:16:13+0500",
+      "oracle": "chordal_regalloc 1.4 (C11, libc-only, no heap)",
+      "status": "complete",
+      "sizes_swept_complete": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "max_n_contiguous_agreement": 8,
+      "pairs_at_top_size": 473641028,
+      "crosscheck_comparisons": 56,
+      "crosscheck_mismatched": 0,
+      "containment_chain": "briggs_size <= briggs_simplified <= briggs_full",
+      "containment_chain_holds": true,
+      "containment_chain_strict": true,
+      "george_incomparable_with_size": true,
+      "george_incomparable_with_published_briggs": true,
+      "briggs_blessed_spill_forcing_total": 0,
+      "george_blessed_spill_forcing_total": 28867898,
+      "george_blessed_spill_forcing_unbounded": true,
+      "tier2_at_top_size": {
+        "n": 8,
+        "tier2_shipped_size_and_george": 240485448,
+        "blessed_by_published_simplified": 175528248,
+        "blessed_by_published_full": 201695928,
+        "refused_by_all_four": 38789520,
+        "share_blessed_by_full": 0.838703
+      },
+      "tier2_first_size_refused_by_all_four": 6,
+      "tier2_derivation_holds": true,
+      "tier2_ctypes_walk_columns_agreeing": 10,
+      "tier2_ctypes_walk_disagreements": 0,
+      "witnesses_re_derived": 7,
+      "witness_contradictions": [],
+      "invariants_zero": {
+        "size_bless_simpl_refuse": 0,
+        "size_bless_full_refuse": 0,
+        "simpl_bless_full_refuse": 0,
+        "published_briggs_derivation_check": 0,
+        "predicate_mismatch": 0,
+        "t02_blessed_size": 0,
+        "t02_blessed_simplified": 0,
+        "t02_blessed_full": 0
+      },
+      "refutes": [
+        "|N(u) u N(v)| < k does not imply every common neighbour has degree < k; and the shipped size rule is not the published Briggs rule, it is a stricter shortcut carrying the same name",
+        "tier 2 counts the merges the SHIPPED size rule and George both refuse; it is not true that the published conservative family loses them too. At n = 8 the published Briggs rule blesses 201,695,928 of the 240,485,448 tier 2 merges (83.9%), and the smallest tier 2 merge (P4, n = 4) is blessed by both published forms. All four criteria first refuse the same free merge at n = 6."
+      ],
+      "note": "the shipped cr_briggs_ok is the size rule, a stricter shortcut than Briggs et al. 1994; the naming was the bug, and tier 2 does not mean what its earlier description implied"
+    },
+    "nine_term_census": {
+      "command": "python3 compiler_lab/theorems/c03_nine_term.py",
+      "created": "2026-12-04T06:03:03+0500",
+      "status": "complete",
+      "n": 9,
+      "graphs_covered": {
+        "indep_labelled": 68719476736,
+        "indep_connected": 68719476736,
+        "oracle_labelled": 68719476736,
+        "expected": 68719476736
+      },
+      "partition_is_exact": true,
+      "labelled_chordal_independent": 2192816760,
+      "labelled_chordal_production_oracle": 2192816760,
+      "connected_chordal_independent": 1910753782,
+      "ref_alignment": {
+        "labelled": {
+          "id": "A058862",
+          "offset_used": 1,
+          "prefix_sizes_compared": 8,
+          "prefix_misaligned": []
+        },
+        "connected": {
+          "id": "A007134",
+          "offset_used": 1,
+          "prefix_sizes_compared": 8,
+          "prefix_misaligned": []
+        }
+      },
+      "per_shard_comparisons": 21,
+      "per_shard_disagreements": 0,
+      "comparisons": 6,
+      "comparisons_failed": 0,
+      "species_identity_at_n9_oeis_free": true,
+      "species_identity_sizes_verified": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "connected_fraction_trend": [
+        {
+          "n": 4,
+          "connected_over_labelled": 0.57377
+        },
+        {
+          "n": 5,
+          "connected_over_labelled": 0.658151
+        },
+        {
+          "n": 6,
+          "connected_over_labelled": 0.732731
+        },
+        {
+          "n": 7,
+          "connected_over_labelled": 0.792143
+        },
+        {
+          "n": 8,
+          "connected_over_labelled": 0.837361
+        },
+        {
+          "n": 9,
+          "connected_over_labelled": 0.87137
+        }
+      ],
+      "connected_fraction_monotone": true,
+      "oeis_source": "terms as fetched into findings/C01_oeis_control.json",
+      "cpu_seconds_by_source": {
+        "indep_labelled": 45861.0,
+        "indep_connected": 41259.0,
+        "oracle_labelled": 64908.0
+      },
+      "c00_canonical_left_untouched": true,
+      "problems": [],
+      "proves": "the independent census and the shipped predicate give the same answer at n = 9 on every shard, both labelled and connected, and the pair (a(9), c(9)) satisfies A(x) = exp(C(x)) against measured n <= 8 history without any OEIS input",
+      "does_not_prove": "this is agreement between two programs and an encyclopedia, not a formal proof that the enumeration counts chordal graphs - that leg is Lean and it stops at n <= 5 examples"
+    },
+    "memory_safety": {
+      "command": "python3 compiler_lab/oracles/guard_check.py -v",
+      "cases": 12,
+      "faults": 0,
+      "method": "mmap'd buffers ending at a PROT_NONE guard page, each case in a forked child; tight sizes on purpose",
+      "asan": "unavailable on this host: the promoted clang ships no libclang_rt.asan, so build_sanitized.sh cannot link"
+    },
+    "leaks": {
+      "command": "RSS probe over 24 scans + 200k primitive calls",
+      "growth_kib": 0,
+      "threads": 1
+    },
+    "lessons": {
+      "false_claim_corrected": "an earlier draft asserted that merging a non-edge of a chordal graph stays chordal; it does not. P5 with its endpoints merged is C4. 21,122 such pairs exist over the exact n<=7 census, and 891 of 12,154 sampled merges at n=9..16 do it (7.3%), so chordality is not closed under coalescing - and 59 of the 60 recorded rows keep chi unchanged, i.e. a chromatic-number test cannot see the damage",
+      "shortcut_caveat": "cr_chi and cr_chi_leq both answer chordal graphs through cr_maxclique without colouring, so neither is evidence of perfectness; the shortcut was audited separately with cr_min_spill bisection, a Python-verified PEO colouring, Python backtracking and a subset clique scan - see verification.perfect_shortcut",
+      "oracle_change_needs_no_regeneration": "1.4 rewrote cr_lexbsf's label rule, so every 1.3 census looked like it had to be re-run. It did not: the chordal count is the only thing the predicate feeds, and it is identical under both rules on all 31.5M chordal graphs to n=8 (independent census, production re-count, OEIS A058862), the T01b re-sweep matched every column, and all 120 stored witness rows re-certify. The artifacts carry an oracle_compat note instead of new numbers",
+      "harness_can_be_the_bug": "that re-certification first reported 30 mismatches - exactly the T02 rows. The artifacts were right; reverify_artifacts defaulted cr_verdict's task code to T01 because the T02 script wrote no scan_task into its params, so genuine T02 verdicts came back with a task id nobody asked for. A verifier that flags one theorem family and not the others is suspect before its inputs are: the shape of the failure is evidence about the harness. Fixed by deriving the task from the artifact (params.scan_task, else the theorem id in the filename) and by recording the task code in the T02 params block for future runs",
+      "row_count_is_not_a_result": "the 1.4 re-sweep stored 28 witness rows where the 1.3 artifact stores 10. Retention (cap, slice, time_budget) decides how many representatives survive; the sweep counters are the measurement. The artifact now records both param blocks next to the comparison so a reader cannot mistake sampling for regression",
+      "transcribed_literals_are_a_blind_spot": "A058862, A007134 and A048193 sat in the census script as literal lists. Every internal check - oracle vs. three independent C modes, vs. Python, vs. Lean - reads the same enumerations, so none of them can see a mistyped external number, and a typo that made a count wrong would have been corroborated by nothing but itself. oracles/oeis_control.py re-fetches the sequences and compares them both to the literals and to the measured columns; it also runs a check that needs no enumeration at all, the species identity A(x) = exp(C(x)), which ties the labelled and connected columns together through a theorem rather than through shared code",
+      "the_generator_can_be_the_bug": "a throwaway sampling control reported 23.8% of random 8-vertex graphs chordal against the census' 11.5% - z = +129, which looks like a refutation of an exhaustive count and is really a refutation of the draw. It set only the upper triangle of the adjacency matrix, so every predicate saw roughly half the edges and sampled a sparser, more chordal class of graph. oracles/sampling_control.py pins the mirrored construction, keeps the broken one beside it labelled as broken, and reports z for each; a control must be able to indict itself or it indicts the wrong defendant",
+      "a_name_is_not_a_specification": "cr_briggs_ok shipped |N(u) union N(v)| < k for five revisions before anyone compared it against Briggs et al. 1994, who count neighbours of significant degree, not neighbours. The shortcut is strictly narrower, so nothing in the shipped behaviour was wrong - the README's claim about which theorem licensed it was. Naming a predicate after a paper imports that paper's guarantees, and the one-line proof of spill-safety belongs to the size rule, not to Briggs; C02 now measures the gap instead of assuming it (size <= simplified <= full, both containments proper, 0 pairs refuting either direction over 473,641,028 at n=8)",
+      "two_criteria_are_not_a_family": "'tier 2' was described as the merge the whole conservative family loses. It is the merge the two criteria this lab ships lose. The published Briggs rule blesses 83.9% of tier-2 merges at n=8 and 100% of them at n=4 and n=5, and the smallest tier-2 witness P4 is one of them; all four criteria first refuse the same free merge at n=6. A summary label invented for one implementation quietly reads as a claim about the literature, so the audit prints the blessed-by-published breakdown as its own columns rather than leaving it to be inferred",
+      "cheap_is_not_conservative": "George-Appel looks only at common neighbours, so it is blind to the clique a merge welds together inside N(u) union N(v) with nothing in the intersection. It blesses 28,375,256 spill-forcing merges at n=8 and the P_(2m) endpoint merge shows that is unbounded, not a small-n artifact - while all three Briggs forms bless zero. An earlier draft found the same 288 rows reassuring; a criterion that refuses 10 of 288 bad merges is not being careful, it is being wrong 96% of the time"
+    },
+    "lean_build": {
+      "command": "cd compiler_lab/lean && lake build",
+      "ok": true
+    },
+    "perfect_shortcut": {
+      "command": "python3 oracles/test_perfect_shortcut.py --max-n 16 --samples 200 --pairs 6 --json findings/perfect_shortcut.json",
+      "created": "2026-12-03T21:20:42+0500",
+      "params": {
+        "min_n": 9,
+        "max_n": 16,
+        "samples": 200,
+        "pairs": 6,
+        "py_max_n": 12,
+        "spill_tlimit": 5.0,
+        "seed": 20261203,
+        "time_budget": 900.0
+      },
+      "status": "complete",
+      "graphs": 3200,
+      "chordal_verified": 14463,
+      "contractions": 12154,
+      "contractions_nonchordal": 891,
+      "legB_verdicts": 15354,
+      "legC_verdicts": 8979,
+      "spill_nodes_mean": 52,
+      "spill_nodes_max": 257,
+      "spill_aborted": 0,
+      "py_capped": 0,
+      "failures": 0,
+      "sizes_done": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "stop_reason": null,
+      "negative_controls": [
+        {
+          "n": 6,
+          "rim": 5,
+          "chordal": 0,
+          "omega": 3,
+          "chi_oracle": 4,
+          "min_spill_at_omega": 1,
+          "spill_nodes": 6,
+          "py_colorable_at_omega": false,
+          "py_nodes": 28,
+          "rejects": true
+        },
+        {
+          "n": 8,
+          "rim": 7,
+          "chordal": 0,
+          "omega": 3,
+          "chi_oracle": 4,
+          "min_spill_at_omega": 1,
+          "spill_nodes": 8,
+          "py_colorable_at_omega": false,
+          "py_nodes": 40,
+          "rejects": true
+        },
+        {
+          "n": 10,
+          "rim": 9,
+          "chordal": 0,
+          "omega": 3,
+          "chi_oracle": 4,
+          "min_spill_at_omega": 1,
+          "spill_nodes": 10,
+          "py_colorable_at_omega": false,
+          "py_nodes": 52,
+          "rejects": true
+        },
+        {
+          "n": 12,
+          "rim": 11,
+          "chordal": 0,
+          "omega": 3,
+          "chi_oracle": 4,
+          "min_spill_at_omega": 1,
+          "spill_nodes": 12,
+          "py_colorable_at_omega": false,
+          "py_nodes": 64,
+          "rejects": true
+        }
+      ],
+      "method": "chi=omega re-derived at n=9..16 by cr_min_spill bisection (no cr_chordal call), a Python-verified PEO colouring, Python backtracking, and a subset scan of cr_maxclique",
+      "not_used": "cr_chi_leq - it takes the same chordal shortcut as cr_chi and was measured at 0 search nodes on chordal graphs (odd-wheel control: 6..12), so it cannot audit the shortcut",
+      "lean": "BitGraph.perfectAgrees 4 by decide, 5 by native_decide, with omega enumerating all 2^n subsets independently of chi"
+    },
+    "lean_crosscheck": {
+      "command": "python3 compiler_lab/lean/crosscheck.py",
+      "tactic": "native_decide",
+      "max_n": 6,
+      "limit": 40,
+      "created": "2026-12-04T00:43:52+0500",
+      "rows_rederived": 323,
+      "rejections": 0,
+      "per_artifact": [
+        {
+          "task": "T01_briggs_false_negatives.json",
+          "rows_checked": 40,
+          "rows_available": 40,
+          "rejected": 0,
+          "ns": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "task": "T02_aggressive_spill.json",
+          "rows_checked": 35,
+          "rows_available": 35,
+          "rejected": 0,
+          "ns": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "task": "T01b_chordality_breaking.json",
+          "rows_checked": 8,
+          "rows_available": 8,
+          "rejected": 0,
+          "ns": [
+            5,
+            6
+          ]
+        },
+        {
+          "task": "T01b_deep_n12.json",
+          "rows_checked": 11,
+          "rows_available": 11,
+          "rejected": 0,
+          "ns": [
+            5,
+            6
+          ]
+        },
+        {
+          "task": "T01_deep_n12.json",
+          "rows_checked": 40,
+          "rows_available": 40,
+          "rejected": 0,
+          "ns": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "task": "T01_deep_n13.json",
+          "rows_checked": 40,
+          "rows_available": 40,
+          "rejected": 0,
+          "ns": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "task": "T02_deep_n12.json",
+          "rows_checked": 35,
+          "rows_available": 35,
+          "rejected": 0,
+          "ns": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "task": "T02_deep_n13.json",
+          "rows_checked": 35,
+          "rows_available": 35,
+          "rejected": 0,
+          "ns": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "task": "T01_exhaustive_n7.json",
+          "rows_checked": 40,
+          "rows_available": 40,
+          "rejected": 0,
+          "ns": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "task": "T02_exhaustive_n7.json",
+          "rows_checked": 15,
+          "rows_available": 15,
+          "rejected": 0,
+          "ns": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "task": "T01b_exhaustive_n8.json",
+          "rows_checked": 9,
+          "rows_available": 9,
+          "rejected": 0,
+          "ns": [
+            5,
+            6
+          ]
+        },
+        {
+          "task": "T02_exhaustive_n8.json",
+          "rows_checked": 15,
+          "rows_available": 15,
+          "rejected": 0,
+          "ns": [
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "coverage": "12 of 16 witness artifacts in findings/",
+      "coverage_note": "every T01*/T02* artifact counts, canonical and deep: the deep rows are drawn by spread-sampling from sizes the canonical runs never enumerated, so they are not repeats of the canonical rows",
+      "negative_control": "corrupted rows (flipped chi, chordality, each criterion bit, adjacent pair, u==v, out-of-range index, wrong edge list) are rejected by checkClaim",
+      "bug_it_caught": "BitGraph.deleteVertex relabelled the new index v to the deleted vertex instead of v+1, so chordality was over-claimed; an n=6 artifact row exposed it and the file now checks the PEO recursion against the induced-cycle definition"
+    }
+  },
+  "theorems": [
+    {
+      "task": "T01",
+      "title": "Briggs' conservative coalescing test is incomplete on chordal graphs",
+      "claim_kind": "counterexample search",
+      "predicate": "chordal(G) and |N(u) u N(v)| >= k and chi(G) <= k and chi(G/uv) <= k, with k = max(chi(G), chi(G/uv))",
+      "script": "compiler_lab/theorems/t01_briggs_false_negatives.py",
+      "artifact": "compiler_lab/findings/T01_briggs_false_negatives.json",
+      "oracle_dependency": [
+        "cr_verdict",
+        "cr_scan",
+        "cr_chordal",
+        "cr_chi",
+        "cr_contract",
+        "cr_briggs_ok",
+        "cr_george_ok"
+      ],
+      "status": "partial",
+      "oracle_version": "chordal_regalloc 1.2 (C11, libc-only, no heap)",
+      "results": {
+        "witnesses_recorded": 290,
+        "minimal_n": 4,
+        "minimality": "no witness exists for n < 4",
+        "tiers": {
+          "tier2_recorded": 13,
+          "breaks_chordal_recorded": 1,
+          "strict_chi_preserving": 289
+        },
+        "sizes_swept": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "sizes_exhaustive": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "pairs_examined": 190021226
+      },
+      "audit": {
+        "reverified": 290,
+        "mismatched": 0,
+        "searched": 190021226
+      },
+      "minimal_witness": {
+        "n": 4,
+        "k": 2,
+        "pair": [
+          0,
+          1
+        ],
+        "edges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "contracted_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "graph": "0-2 0-3"
+      },
+      "reading": "Every recorded row is a merge that Briggs refuses although both G and G/uv fit in k registers: the allocator keeps a copy it did not need. Tier 2 rows are refused by George-Appel too, so the whole conservative family loses them; the smallest is the path P4 with its endpoints merged at k=2.",
+      "caveats": [
+        "'no smaller example' means no smaller *generated* example: the constructive mode is complete up to isomorphism (certified through n=7), not over labelled graphs",
+        "k is taken as max(chi(G), chi(G/uv)), the most favourable reading for Briggs; larger k shrinks the witness set"
+      ],
+      "run": {
+        "smoke": "python3 t01_briggs_false_negatives.py --max-n 8 --time-budget 8 --cap 40 --top 4",
+        "deep": "python3 t01_briggs_false_negatives.py --max-n 9 --time-budget 200 --cap 3000 --top 6",
+        "resume": "python3 t01_briggs_false_negatives.py --max-n 12 --time-budget 3600 --resume"
+      },
+      "lean": "examples checkClaim on the two n=4 witnesses; briggsSafe 4 5",
+      "deep_probes": [
+        {
+          "artifact": "T01_deep_n12.json",
+          "task": "T01",
+          "status": "partial",
+          "created": "2026-12-03T20:47:36+0500",
+          "params": {
+            "max_n": 12,
+            "time_budget": 1500.0,
+            "mode": "constructive",
+            "kmin": 0,
+            "kmax": 0,
+            "strict_only": false,
+            "both_reject": false,
+            "cap": 4096,
+            "per_n": 200,
+            "breaks_chordal": false
+          },
+          "sweep_mode": "constructive",
+          "sizes_completed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "sizes_partial": [
+            9
+          ],
+          "stop_reason": "time budget exhausted before n=10",
+          "lower_bound_extra_hits": 572928481,
+          "hits_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 28,
+            "5": 747,
+            "6": 17439,
+            "7": 461397,
+            "8": 14872059,
+            "9": 572928481
+          },
+          "breaks_chordal_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 8,
+            "6": 451,
+            "7": 20663,
+            "8": 983831,
+            "9": 50066671
+          },
+          "tier2_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 8,
+            "5": 283,
+            "6": 8116,
+            "7": 249250,
+            "8": 8992680,
+            "9": 380065085
+          },
+          "briggs_blessed_by_size": {},
+          "new_patterns_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 3,
+            "5": 22,
+            "6": 15,
+            "7": 0,
+            "8": 0,
+            "9": 0
+          },
+          "sizes_exact": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "witnesses_recorded": 240,
+          "witnesses_marked": 40,
+          "witnesses_unmarked": 200,
+          "tier2_both_reject_recorded": 13,
+          "breaks_chordal_recorded": 1,
+          "audit": {
+            "reverified": 240,
+            "mismatched": 0,
+            "searched": 861298823
+          },
+          "oracle_version": "chordal_regalloc 1.2 (C11, libc-only, no heap)",
+          "oracle_version_at_finalise": "chordal_regalloc 1.2 (C11, libc-only, no heap)",
+          "pairs_searched": 861298823,
+          "caveat": "rows above n=8 carry canon=null and mark=null (the labelled canonical scan is exact only up to n<=8), so these probes show persistence of the phenomenon, not absence of new patterns; and inside the enumerated range the constructive mode walks chordal classes with their attachment multiplicities, so its per-size hits are not labelled-graph counts"
+        },
+        {
+          "artifact": "T01_deep_n13.json",
+          "task": "T01",
+          "status": "partial",
+          "created": "2026-12-03T21:36:30+0500",
+          "params": {
+            "max_n": 13,
+            "time_budget": 1800.0,
+            "mode": "constructive",
+            "kmin": 0,
+            "kmax": 0,
+            "strict_only": false,
+            "both_reject": false,
+            "cap": 4096,
+            "per_n": 200,
+            "breaks_chordal": false,
+            "slice": 3.0,
+            "slice_cap": 120.0,
+            "findings": "findings/T01_deep_n13.json"
+          },
+          "sweep_mode": "constructive",
+          "sizes_completed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "sizes_partial": [
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "stop_reason": null,
+          "lower_bound_extra_hits": 167320589,
+          "hits_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 28,
+            "5": 747,
+            "6": 17439,
+            "7": 461397,
+            "8": 14872059,
+            "9": 32413481,
+            "10": 38953106,
+            "11": 28748396,
+            "12": 32616112,
+            "13": 34589494
+          },
+          "breaks_chordal_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 8,
+            "6": 451,
+            "7": 20663,
+            "8": 983831,
+            "9": 1031619,
+            "10": 713805,
+            "11": 137070,
+            "12": 103712,
+            "13": 74023
+          },
+          "tier2_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 8,
+            "5": 283,
+            "6": 8116,
+            "7": 249250,
+            "8": 8992680,
+            "9": 10551024,
+            "10": 8232961,
+            "11": 2219601,
+            "12": 1845699,
+            "13": 1444591
+          },
+          "briggs_blessed_by_size": {},
+          "new_patterns_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 3,
+            "5": 22,
+            "6": 15,
+            "7": 0,
+            "8": 0,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0
+          },
+          "sizes_exact": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "witnesses_recorded": 1240,
+          "witnesses_marked": 40,
+          "witnesses_unmarked": 1200,
+          "tier2_both_reject_recorded": 15,
+          "breaks_chordal_recorded": 1,
+          "audit": {
+            "reverified": 1240,
+            "mismatched": 0,
+            "searched": 463710079
+          },
+          "oracle_version": "chordal_regalloc 1.2 (C11, libc-only, no heap)",
+          "oracle_version_at_finalise": "chordal_regalloc 1.3 (C11, libc-only, no heap)",
+          "pairs_searched": 463710079,
+          "caveat": "rows above n=8 carry canon=null and mark=null (the labelled canonical scan is exact only up to n<=8), so these probes show persistence of the phenomenon, not absence of new patterns; and inside the enumerated range the constructive mode walks chordal classes with their attachment multiplicities, so its per-size hits are not labelled-graph counts"
+        },
+        {
+          "artifact": "T01_exhaustive_n7.json",
+          "task": "T01",
+          "status": "partial",
+          "created": "2026-12-03T22:12:59+0500",
+          "params": {
+            "max_n": 7,
+            "time_budget": 1800.0,
+            "mode": "exhaustive",
+            "kmin": 0,
+            "kmax": 0,
+            "strict_only": false,
+            "both_reject": false,
+            "cap": 4096,
+            "per_n": 250,
+            "breaks_chordal": false,
+            "slice": 600.0,
+            "slice_cap": 600.0,
+            "findings": "/home/c2412/projects/lean-lab/compiler_lab/findings/T01_exhaustive_n7.json",
+            "scan_task": "T01"
+          },
+          "sweep_mode": "exhaustive",
+          "sizes_completed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "sizes_partial": [],
+          "stop_reason": null,
+          "lower_bound_extra_hits": 0,
+          "hits_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 48,
+            "5": 2120,
+            "6": 91380,
+            "7": 4977462
+          },
+          "breaks_chordal_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 60,
+            "6": 5580,
+            "7": 474390
+          },
+          "tier2_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 24,
+            "5": 1140,
+            "6": 53820,
+            "7": 3149790
+          },
+          "briggs_blessed_by_size": {},
+          "new_patterns_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 3,
+            "5": 22,
+            "6": 15,
+            "7": 0
+          },
+          "sizes_exact": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "witnesses_recorded": 40,
+          "witnesses_marked": 40,
+          "witnesses_unmarked": 0,
+          "tier2_both_reject_recorded": 13,
+          "breaks_chordal_recorded": 1,
+          "audit": {
+            "reverified": 40,
+            "mismatched": 0,
+            "searched": 7152566
+          },
+          "oracle_version": "chordal_regalloc 1.3 (C11, libc-only, no heap)",
+          "oracle_version_at_finalise": "chordal_regalloc 1.3 (C11, libc-only, no heap)",
+          "pairs_searched": 7152566,
+          "caveat": "every labelled graph up to a completed size is examined, so the counts are exact over ALL graphs of that size rather than over a generator image; pattern marks are still certified only while the witness buffer stayed open, so a size recorded with prefix_only=true certifies no novelty"
+        },
+        {
+          "artifact": "T01_exhaustive_n8.json",
+          "task": "T01",
+          "status": "partial",
+          "created": "2026-12-03T22:14:07+0500",
+          "params": {
+            "max_n": 8,
+            "time_budget": 14400.0,
+            "mode": "exhaustive",
+            "kmin": 0,
+            "kmax": 0,
+            "strict_only": false,
+            "both_reject": false,
+            "cap": 4096,
+            "per_n": 250,
+            "breaks_chordal": false,
+            "slice": 7200.0,
+            "slice_cap": 7200.0,
+            "findings": "/home/c2412/projects/lean-lab/compiler_lab/findings/T01_exhaustive_n8.json",
+            "scan_task": "T01"
+          },
+          "sweep_mode": "exhaustive",
+          "sizes_completed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "sizes_partial": [],
+          "stop_reason": null,
+          "lower_bound_extra_hits": 0,
+          "hits_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 48,
+            "5": 2120,
+            "6": 91380,
+            "7": 4977462,
+            "8": 358319920
+          },
+          "breaks_chordal_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 60,
+            "6": 5580,
+            "7": 474390,
+            "8": 46121040
+          },
+          "tier2_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 24,
+            "5": 1140,
+            "6": 53820,
+            "7": 3149790,
+            "8": 240485448
+          },
+          "briggs_blessed_by_size": {},
+          "new_patterns_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 3,
+            "5": 22,
+            "6": 15,
+            "7": 0,
+            "8": 0
+          },
+          "sizes_exact": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "witnesses_recorded": 40,
+          "witnesses_marked": 40,
+          "witnesses_unmarked": 0,
+          "tier2_both_reject_recorded": 13,
+          "breaks_chordal_recorded": 1,
+          "audit": {
+            "reverified": 40,
+            "mismatched": 0,
+            "searched": 480793594
+          },
+          "oracle_version": "chordal_regalloc 1.3 (C11, libc-only, no heap)",
+          "oracle_version_at_finalise": "chordal_regalloc 1.3 (C11, libc-only, no heap)",
+          "pairs_searched": 480793594,
+          "caveat": "every labelled graph up to a completed size is examined, so the counts are exact over ALL graphs of that size rather than over a generator image; pattern marks are still certified only while the witness buffer stayed open, so a size recorded with prefix_only=true certifies no novelty"
+        }
+      ]
+    },
+    {
+      "task": "T01b",
+      "title": "Coalescing a non-edge can destroy chordality (the textbook lemma is false)",
+      "claim_kind": "counterexample search",
+      "predicate": "chordal(G) and |N(u) u N(v)| >= k and chi(G) <= k and chi(G/uv) <= k, with k = max(chi(G), chi(G/uv))",
+      "script": "compiler_lab/theorems/t01_briggs_false_negatives.py --breaks-chordal",
+      "artifact": "compiler_lab/findings/T01b_chordality_breaking.json",
+      "oracle_dependency": [
+        "cr_verdict",
+        "cr_scan",
+        "cr_chordal",
+        "cr_contract"
+      ],
+      "status": "partial",
+      "oracle_version": "chordal_regalloc 1.2 (C11, libc-only, no heap)",
+      "results": {
+        "witnesses_recorded": 60,
+        "minimal_n": 5,
+        "minimality": "no witness exists for n < 5",
+        "tiers": {
+          "tier2_recorded": 1,
+          "breaks_chordal_recorded": 60,
+          "strict_chi_preserving": 59
+        },
+        "sizes_swept": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "sizes_exhaustive": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "pairs_examined": 8622603
+      },
+      "audit": {
+        "reverified": 60,
+        "mismatched": 0,
+        "searched": 8622603
+      },
+      "minimal_witness": {
+        "n": 5,
+        "k": 2,
+        "pair": [
+          3,
+          4
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "contracted_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "graph": "0-1 0-2 1-3 2-4"
+      },
+      "reading": "The chordality-preserving claim that usually justifies analysing register allocation on chordal graphs is false. Minimal case: P5 with its endpoints merged gives C4 - chi unchanged at 2, PEO gone. Practical consequence: after such a coalescing the allocator may no longer read chi off omega, and any optimality argument based on 'chordal stays chordal' needs the extra side condition.",
+      "caveats": [
+        "status complete here means exhaustive through n=6 in the constructive mode; n=7 needs a larger time budget and the client-side filter then escalates the result buffer",
+        "the predicate does not require the merge to be *approved* by any criterion; it only requires chi not to rise"
+      ],
+      "run": {
+        "smoke": "python3 t01_briggs_false_negatives.py --breaks-chordal --max-n 6 --time-budget 60 --cap 256",
+        "deep": "python3 t01_briggs_false_negatives.py --breaks-chordal --max-n 7 --time-budget 300 --cap 256"
+      },
+      "lean": "P5 -> C4 example; chordalPreserved 4 = true, so n=5 is the threshold; the n=6 regression for deleteVertex",
+      "deep_probes": [
+        {
+          "artifact": "T01b_deep_n12.json",
+          "task": "T01b",
+          "status": "partial",
+          "created": "2026-12-03T21:45:48+0500",
+          "params": {
+            "max_n": 12,
+            "time_budget": 900.0,
+            "mode": "constructive",
+            "kmin": 0,
+            "kmax": 0,
+            "strict_only": false,
+            "both_reject": false,
+            "cap": 4096,
+            "per_n": 200,
+            "breaks_chordal": true,
+            "slice": 3.0,
+            "slice_cap": 90.0,
+            "findings": "/home/c2412/projects/lean-lab/compiler_lab/findings/T01b_deep_n12.json",
+            "scan_task": "T01B"
+          },
+          "sweep_mode": "constructive",
+          "sizes_completed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "sizes_partial": [
+            9,
+            10,
+            11,
+            12
+          ],
+          "stop_reason": null,
+          "lower_bound_extra_hits": 3680874,
+          "hits_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 8,
+            "6": 451,
+            "7": 20663,
+            "8": 983831,
+            "9": 2221078,
+            "10": 1125666,
+            "11": 203931,
+            "12": 130199
+          },
+          "breaks_chordal_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 8,
+            "6": 451,
+            "7": 20663,
+            "8": 983831,
+            "9": 2221078,
+            "10": 1125666,
+            "11": 203931,
+            "12": 130199
+          },
+          "tier2_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 24,
+            "7": 1872,
+            "8": 124810,
+            "9": 275236,
+            "10": 152542,
+            "11": 14568,
+            "12": 8096
+          },
+          "briggs_blessed_by_size": {},
+          "new_patterns_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 1,
+            "6": 10,
+            "7": 17,
+            "8": 0,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0
+          },
+          "sizes_exact": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "witnesses_recorded": 828,
+          "witnesses_marked": 28,
+          "witnesses_unmarked": 800,
+          "tier2_both_reject_recorded": 1,
+          "breaks_chordal_recorded": 828,
+          "audit": {
+            "reverified": 828,
+            "mismatched": 0,
+            "searched": 427946669
+          },
+          "oracle_version": "chordal_regalloc 1.3 (C11, libc-only, no heap)",
+          "oracle_version_at_finalise": "chordal_regalloc 1.3 (C11, libc-only, no heap)",
+          "pairs_searched": 427946669,
+          "caveat": "rows above n=8 carry canon=null and mark=null (the labelled canonical scan is exact only up to n<=8), so these probes show persistence of the phenomenon, not absence of new patterns; and inside the enumerated range the constructive mode walks chordal classes with their attachment multiplicities, so its per-size hits are not labelled-graph counts"
+        },
+        {
+          "artifact": "T01b_exhaustive_n8.json",
+          "task": "T01b",
+          "status": "partial",
+          "created": "2026-12-03T22:12:59+0500",
+          "params": {
+            "max_n": 8,
+            "time_budget": 5400.0,
+            "mode": "exhaustive",
+            "kmin": 0,
+            "kmax": 0,
+            "strict_only": false,
+            "both_reject": false,
+            "cap": 4096,
+            "per_n": 250,
+            "breaks_chordal": true,
+            "slice": 3600.0,
+            "slice_cap": 3600.0,
+            "findings": "/home/c2412/projects/lean-lab/compiler_lab/findings/T01b_exhaustive_n8.json",
+            "scan_task": "T01B"
+          },
+          "sweep_mode": "exhaustive",
+          "sizes_completed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "sizes_partial": [],
+          "stop_reason": null,
+          "lower_bound_extra_hits": 0,
+          "hits_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 60,
+            "6": 5580,
+            "7": 474390,
+            "8": 46121040
+          },
+          "breaks_chordal_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 60,
+            "6": 5580,
+            "7": 474390,
+            "8": 46121040
+          },
+          "tier2_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 360,
+            "7": 54180,
+            "8": 7595280
+          },
+          "briggs_blessed_by_size": {},
+          "new_patterns_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 1,
+            "6": 8,
+            "7": 1,
+            "8": 0
+          },
+          "sizes_exact": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "witnesses_recorded": 10,
+          "witnesses_marked": 10,
+          "witnesses_unmarked": 0,
+          "tier2_both_reject_recorded": 0,
+          "breaks_chordal_recorded": 10,
+          "audit": {
+            "reverified": 10,
+            "mismatched": 0,
+            "searched": 480793594
+          },
+          "oracle_version": "chordal_regalloc 1.3 (C11, libc-only, no heap)",
+          "oracle_version_at_finalise": "chordal_regalloc 1.3 (C11, libc-only, no heap)",
+          "pairs_searched": 480793594,
+          "caveat": "every labelled graph up to a completed size is examined, so the counts are exact over ALL graphs of that size rather than over a generator image; pattern marks are still certified only while the witness buffer stayed open, so a size recorded with prefix_only=true certifies no novelty"
+        }
+      ]
+    },
+    {
+      "task": "T02",
+      "title": "Aggressive coalescing forces spills, even on chordal interference graphs",
+      "claim_kind": "counterexample search",
+      "predicate": "chordal(G), u,v non-adjacent, k = chi(G), chi(G/uv) > k",
+      "script": "compiler_lab/theorems/t02_aggressive_spill.py",
+      "artifact": "compiler_lab/findings/T02_aggressive_spill.json",
+      "oracle_dependency": [
+        "cr_verdict",
+        "cr_scan",
+        "cr_chordal",
+        "cr_chi",
+        "cr_contract",
+        "cr_briggs_ok",
+        "cr_george_ok"
+      ],
+      "status": "partial",
+      "oracle_version": "chordal_regalloc 1.2 (C11, libc-only, no heap)",
+      "results": {
+        "witnesses_recorded": 288,
+        "minimal_n": 4,
+        "minimality": "no spill-forcing merge exists for n < 4",
+        "tiers": {
+          "briggs_blessed": 0,
+          "george_blessed": 278,
+          "max_delta_chi": 1,
+          "spill_after_exact": 288,
+          "max_spill_after": 1
+        },
+        "sizes_swept": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "sizes_exhaustive": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "pairs_examined": 311924534
+      },
+      "audit": {
+        "reverified": 288,
+        "mismatched": 0,
+        "searched": 311924534
+      },
+      "minimal_witness": {
+        "n": 4,
+        "k": 2,
+        "pair": [
+          2,
+          3
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "contracted_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "graph": "0-1 0-2 1-3"
+      },
+      "reading": "With k = chi(G) registers, these merges raise chi above k, so a spill is unavoidable after them - on a graph the allocator was entitled to treat as perfectly colourable. The smallest is P4 again, merging the other non-edge. briggs_blessed = 0 across all recorded witnesses is Lemma 1 showing up in the data; george_blessed is nearly all of them, so George-Appel alone is not a safe criterion for chordal graphs under a fixed budget.",
+      "caveats": [
+        "spill counts are exact minima from cr_min_spill, not greedy approximations, and they are re-derived during the audit",
+        "max_delta_chi = 1 over the sampled range is an observation, not a proved bound",
+        "k = chi(G) is the pre-merge budget; a real allocator interleaves coalescing and colouring, so this is a lower bound on damage"
+      ],
+      "run": {
+        "smoke": "python3 t02_aggressive_spill.py --max-n 8 --time-budget 8 --cap 400 --top 4",
+        "deep": "python3 t02_aggressive_spill.py --max-n 9 --time-budget 200 --cap 3000 --top 6",
+        "resume": "python3 t02_aggressive_spill.py --max-n 12 --time-budget 3600 --resume"
+      },
+      "lean": "checkClaim re-derives T02 rows; the n=4 witness example; briggsSafe 4 5 explains the zero blessed count",
+      "deep_probes": [
+        {
+          "artifact": "T02_deep_n12.json",
+          "task": "T02",
+          "status": "partial",
+          "created": "2026-12-03T20:47:36+0500",
+          "params": {
+            "max_n": 12,
+            "time_budget": 1500.0,
+            "mode": "constructive",
+            "kmin": 0,
+            "kmax": 0,
+            "min_k": 0,
+            "min_spill": true,
+            "cap": 4096,
+            "per_n": 200
+          },
+          "sweep_mode": "constructive",
+          "sizes_completed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "sizes_partial": [
+            10
+          ],
+          "stop_reason": "time budget exhausted before n=11",
+          "lower_bound_extra_hits": 26648674,
+          "hits_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 4,
+            "5": 89,
+            "6": 1935,
+            "7": 50699,
+            "8": 1664251,
+            "9": 68858572,
+            "10": 26648674
+          },
+          "breaks_chordal_by_size": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null,
+            "6": null,
+            "7": null,
+            "8": null,
+            "9": null,
+            "10": null
+          },
+          "tier2_by_size": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null,
+            "6": null,
+            "7": null,
+            "8": null,
+            "9": null,
+            "10": null
+          },
+          "briggs_blessed_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0,
+            "9": 0,
+            "10": 0
+          },
+          "new_patterns_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 4,
+            "6": 30,
+            "7": 3,
+            "8": 0,
+            "9": 0,
+            "10": 0
+          },
+          "sizes_exact": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "witnesses_recorded": 438,
+          "witnesses_marked": 38,
+          "witnesses_unmarked": 400,
+          "tier2_both_reject_recorded": 0,
+          "breaks_chordal_recorded": 1,
+          "audit": {
+            "reverified": 438,
+            "mismatched": 0,
+            "searched": 1689684248
+          },
+          "oracle_version": "chordal_regalloc 1.2 (C11, libc-only, no heap)",
+          "oracle_version_at_finalise": "chordal_regalloc 1.2 (C11, libc-only, no heap)",
+          "pairs_searched": 1689684248,
+          "caveat": "rows above n=8 carry canon=null and mark=null (the labelled canonical scan is exact only up to n<=8), so these probes show persistence of the phenomenon, not absence of new patterns; and inside the enumerated range the constructive mode walks chordal classes with their attachment multiplicities, so its per-size hits are not labelled-graph counts"
+        },
+        {
+          "artifact": "T02_deep_n13.json",
+          "task": "T02",
+          "status": "partial",
+          "created": "2026-12-03T21:37:02+0500",
+          "params": {
+            "max_n": 13,
+            "time_budget": 1800.0,
+            "mode": "constructive",
+            "kmin": 0,
+            "kmax": 0,
+            "min_k": 0,
+            "min_spill": true,
+            "cap": 4096,
+            "per_n": 200,
+            "slice": 3.0,
+            "slice_cap": 120.0,
+            "spill_slice": 0.5,
+            "findings": "/home/c2412/projects/lean-lab/compiler_lab/findings/T02_deep_n13.json"
+          },
+          "sweep_mode": "constructive",
+          "sizes_completed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "sizes_partial": [
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "stop_reason": null,
+          "lower_bound_extra_hits": 10483074,
+          "hits_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 4,
+            "5": 89,
+            "6": 1935,
+            "7": 50699,
+            "8": 1664251,
+            "9": 4256035,
+            "10": 2525073,
+            "11": 2349111,
+            "12": 901318,
+            "13": 451537
+          },
+          "breaks_chordal_by_size": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null,
+            "6": null,
+            "7": null,
+            "8": null,
+            "9": null,
+            "10": null,
+            "11": null,
+            "12": null,
+            "13": null
+          },
+          "tier2_by_size": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null,
+            "6": null,
+            "7": null,
+            "8": null,
+            "9": null,
+            "10": null,
+            "11": null,
+            "12": null,
+            "13": null
+          },
+          "briggs_blessed_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0
+          },
+          "new_patterns_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 4,
+            "6": 30,
+            "7": 3,
+            "8": 0,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0
+          },
+          "sizes_exact": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "witnesses_recorded": 1038,
+          "witnesses_marked": 38,
+          "witnesses_unmarked": 1000,
+          "tier2_both_reject_recorded": 0,
+          "breaks_chordal_recorded": 1,
+          "audit": {
+            "reverified": 1038,
+            "mismatched": 0,
+            "searched": 668374263
+          },
+          "oracle_version": "chordal_regalloc 1.2 (C11, libc-only, no heap)",
+          "oracle_version_at_finalise": "chordal_regalloc 1.2 (C11, libc-only, no heap)",
+          "pairs_searched": 668374263,
+          "caveat": "rows above n=8 carry canon=null and mark=null (the labelled canonical scan is exact only up to n<=8), so these probes show persistence of the phenomenon, not absence of new patterns; and inside the enumerated range the constructive mode walks chordal classes with their attachment multiplicities, so its per-size hits are not labelled-graph counts"
+        },
+        {
+          "artifact": "T02_exhaustive_n7.json",
+          "task": "T02",
+          "status": "partial",
+          "created": "2026-12-03T22:12:59+0500",
+          "params": {
+            "max_n": 7,
+            "time_budget": 1800.0,
+            "mode": "exhaustive",
+            "kmin": 0,
+            "kmax": 0,
+            "min_k": 0,
+            "min_spill": true,
+            "cap": 4096,
+            "per_n": 250,
+            "slice": 600.0,
+            "slice_cap": 600.0,
+            "spill_slice": 0.5,
+            "findings": "/home/c2412/projects/lean-lab/compiler_lab/findings/T02_exhaustive_n7.json"
+          },
+          "sweep_mode": "exhaustive",
+          "sizes_completed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "sizes_partial": [],
+          "stop_reason": null,
+          "lower_bound_extra_hits": 0,
+          "hits_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 12,
+            "5": 420,
+            "6": 16590,
+            "7": 877170
+          },
+          "breaks_chordal_by_size": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null,
+            "6": null,
+            "7": null
+          },
+          "tier2_by_size": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null,
+            "6": null,
+            "7": null
+          },
+          "briggs_blessed_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0
+          },
+          "new_patterns_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 4,
+            "6": 10,
+            "7": 0
+          },
+          "sizes_exact": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "witnesses_recorded": 15,
+          "witnesses_marked": 15,
+          "witnesses_unmarked": 0,
+          "tier2_both_reject_recorded": 0,
+          "breaks_chordal_recorded": 1,
+          "audit": {
+            "reverified": 15,
+            "mismatched": 0,
+            "searched": 7152566
+          },
+          "oracle_version": "chordal_regalloc 1.3 (C11, libc-only, no heap)",
+          "oracle_version_at_finalise": "chordal_regalloc 1.3 (C11, libc-only, no heap)",
+          "pairs_searched": 7152566,
+          "caveat": "every labelled graph up to a completed size is examined, so the counts are exact over ALL graphs of that size rather than over a generator image; pattern marks are still certified only while the witness buffer stayed open, so a size recorded with prefix_only=true certifies no novelty"
+        },
+        {
+          "artifact": "T02_exhaustive_n8.json",
+          "task": "T02",
+          "status": "partial",
+          "created": "2026-12-03T22:14:07+0500",
+          "params": {
+            "max_n": 8,
+            "time_budget": 14400.0,
+            "mode": "exhaustive",
+            "kmin": 0,
+            "kmax": 0,
+            "min_k": 0,
+            "min_spill": true,
+            "cap": 4096,
+            "per_n": 250,
+            "slice": 7200.0,
+            "slice_cap": 7200.0,
+            "spill_slice": 0.5,
+            "findings": "/home/c2412/projects/lean-lab/compiler_lab/findings/T02_exhaustive_n8.json"
+          },
+          "sweep_mode": "exhaustive",
+          "sizes_completed": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "sizes_partial": [],
+          "stop_reason": null,
+          "lower_bound_extra_hits": 0,
+          "hits_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 12,
+            "5": 420,
+            "6": 16590,
+            "7": 877170,
+            "8": 62428856
+          },
+          "breaks_chordal_by_size": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null,
+            "6": null,
+            "7": null,
+            "8": null
+          },
+          "tier2_by_size": {
+            "1": null,
+            "2": null,
+            "3": null,
+            "4": null,
+            "5": null,
+            "6": null,
+            "7": null,
+            "8": null
+          },
+          "briggs_blessed_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0
+          },
+          "new_patterns_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 4,
+            "6": 10,
+            "7": 0,
+            "8": 0
+          },
+          "sizes_exact": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "witnesses_recorded": 15,
+          "witnesses_marked": 15,
+          "witnesses_unmarked": 0,
+          "tier2_both_reject_recorded": 0,
+          "breaks_chordal_recorded": 1,
+          "audit": {
+            "reverified": 15,
+            "mismatched": 0,
+            "searched": 480793594
+          },
+          "oracle_version": "chordal_regalloc 1.3 (C11, libc-only, no heap)",
+          "oracle_version_at_finalise": "chordal_regalloc 1.3 (C11, libc-only, no heap)",
+          "pairs_searched": 480793594,
+          "caveat": "every labelled graph up to a completed size is examined, so the counts are exact over ALL graphs of that size rather than over a generator image; pattern marks are still certified only while the witness buffer stayed open, so a size recorded with prefix_only=true certifies no novelty"
+        }
+      ]
+    },
+    {
+      "task": "T03",
+      "title": "A budgeted QUBO annealer versus exact search and first-fit on non-chordal graphs",
+      "claim_kind": "measurement",
+      "predicate": null,
+      "script": "compiler_lab/theorems/t03_qubo_vs_heuristic.py",
+      "artifact": "compiler_lab/findings/T03_qubo_vs_heuristic.json",
+      "oracle_dependency": [
+        "cr_min_spill",
+        "cr_spill_greedy",
+        "cr_chi",
+        "cr_maxclique",
+        "solvers/qubo_regalloc.py -> qbsolve --json"
+      ],
+      "status": "complete",
+      "oracle_version": "chordal_regalloc.so + qbsolve",
+      "results": {
+        "witnesses_recorded": null,
+        "minimal_n": null,
+        "minimality": null,
+        "tiers": {},
+        "sizes_swept": [
+          "2000x64",
+          "500x32",
+          "80x8"
+        ],
+        "sizes_exhaustive": [],
+        "pairs_examined": null
+      },
+      "audit": {
+        "reverified": 0,
+        "mismatched": 0
+      },
+      "minimal_witness": null,
+      "reading": "On wheels with odd rims, Mycielski graphs, Petersen and random graphs: first-fit needs more spills than the exact minimum on 8 of 55 rows, so there is room to beat it; the annealer beats first-fit on up to 4 rows at 2000ms x 64 replicas and loses on 8. Neither heuristic dominates, and the annealer's self-reported energy was seen to be one unit optimistic at low replica counts, which is why every row is re-verified against the raw adjacency here.",
+      "caveats": [
+        "results depend on budget_ms and replicas; the artifact stores all three settings rather than a single 'annealer' column",
+        "qbsolve may return a best_x shorter than the variable count; that is recorded as short_x and never padded into a 'solution'",
+        "instance set is bounded by --max-n and --nrand, not a proof about any graph family"
+      ],
+      "run": {
+        "smoke": "python3 t03_qubo_vs_heuristic.py --max-n 9 --configs 80x8,500x32 --nrand 2",
+        "deep": "python3 t03_qubo_vs_heuristic.py --max-n 12 --configs 80x8,500x32,2000x64 --nrand 3"
+      }
+    },
+    {
+      "task": "T04",
+      "title": "Fall-through block layout: a QUBO with no penalty pits, where annealing reaches the optimum but a local search painted on greedy also does",
+      "claim_kind": "measurement",
+      "predicate": "minimise dynamic taken branches over permutations of the blocks with the entry block first: cost = total profile weight - weight of the edges that end up adjacent in layout order (fall-through)",
+      "script": "compiler_lab/theorems/t04_qubo_vs_layout_greedy.py",
+      "artifact": "compiler_lab/findings/T04_qubo_vs_layout_greedy.json",
+      "oracle_dependency": [
+        "solvers/qubo_layout.py -> qbsolve --json",
+        "solvers/qubo_layout.py held_karp (subset DP, exact, entry pinned)",
+        "solvers/verify_layout.py -> Z3 ordering polytope (Integers, weights x64)",
+        "solvers/verify_layout.py brute_force (all permutations, n <= 8)"
+      ],
+      "status": "complete",
+      "oracle_version": "qbsolve (fall-through QUBO) vs subset DP + enumeration + Z3",
+      "results": {
+        "witnesses_recorded": null,
+        "minimal_n": null,
+        "minimality": null,
+        "tiers": {},
+        "sizes_swept": [
+          "1000x8",
+          "200x8",
+          "3000x8"
+        ],
+        "sizes_exhaustive": [],
+        "pairs_examined": null,
+        "instances": 133,
+        "annealer_answers": 798,
+        "exact_proved_rows": 97,
+        "greedy_suboptimal_rows": 68,
+        "greedy_ls_suboptimal_rows": 28,
+        "greedy_ils_suboptimal_rows": 0,
+        "proved_row_optimality_of_97": {
+          "raw_greedy": 29,
+          "greedy_plus_ls": 69,
+          "anneal_primary": 94,
+          "anneal_topk": 97,
+          "greedy_plus_ils": 97
+        },
+        "median_greedy_ls_ms": 2.27,
+        "median_greedy_ils_ms": 1074.9,
+        "median_anneal_wall_ms": {
+          "200x8": 327.5,
+          "1000x8": 1013.0,
+          "3000x8": 3015.0
+        },
+        "solver_invariants": {
+          "answers_measured": 798,
+          "energy_mismatch_max": 0.0,
+          "shift_identity_max": 0.0,
+          "candidate_mismatch_max": 0.0,
+          "float32_rounded_rows": 0,
+          "rounding_warnings_total": 0,
+          "cost_recheck_failures": 0,
+          "illegal_layouts": 0,
+          "answers_needing_repair": 233,
+          "budget_met_all": false,
+          "deterministic_reported": [
+            false
+          ],
+          "short_x_total": 0,
+          "ls_corrupt_guard": 0,
+          "oracle_rows": 97,
+          "oracle_mismatches": 0,
+          "brute_force_rows": 15,
+          "brute_force_disagree": 0,
+          "z3_proved_rows": 97,
+          "z3_bound_rows": 28,
+          "z3_refuted_rows": 0,
+          "z3_unknown_rows": 0,
+          "exact_source_tally": {
+            "subset_dp+z3": 69,
+            "z3_bound": 28,
+            "none": 36
+          }
+        },
+        "conflict_events_total": 0,
+        "cycle_events_total": 413
+      },
+      "audit": {
+        "reverified": 0,
+        "mismatched": 0
+      },
+      "minimal_witness": null,
+      "reading": "133 instances, 798 annealer answers, 97 rows with a proved optimum. Per proved row, the fraction reaching the optimum: LLVM-shaped greedy 29/97, greedy+local search 69/97, anneal+repair+LS 94/97, anneal+repair+LS+top-k 97/97, greedy+multi-start ILS 97/97. So the annealer does beat every placement heuristic that does not itself iterate (paired per instance against greedy+LS: top-k W/T/L 48/84/1, mean gain 0.0242, sign p < 1e-4; against raw greedy it never loses), and it matches ILS at a third of the median wall time (328 ms vs 1075 ms). The raw answer was never infeasible: 0 conflict events in 798 answers, 0 illegal decoded layouts, 0 float32 rounding warnings. What is left is a relaxation gap, not a penalty wall: 233 answers contained a fall-through cycle (413 cycle events, 4.2% of captured weight), which the exact chain-splice DP repairs. No claim of superiority over a tuned classical pipeline: once the same ILS is applied to the annealer arm the two are indistinguishable (top-k paired 1/131/1, mean -0.0004, p = 1.0).",
+      "caveats": [
+        "the three budgets are not three samples: on 132/133 instances the answers at 200 ms, 1 s and 3 s, for both seeds, were identical, so the annealer's 798 answers carry only ~133 distinct decisions. PT solves this relaxation to its ground state well inside 200 ms here; extra time buys nothing (best config 200x8)",
+        "qbsolve self-reports deterministic=false (budget-driven, not rounds-driven), so reproducibility across machines is not claimed",
+        "the time-matched picture favours neither arm: greedy+ILS costs ~1075 ms median, the annealer 328 ms wall at 200 ms budget (201 ms of it solver runtime; 2/798 answers ran over their own runtime budget)",
+        "36 of 133 rows have no proved optimum; against those the comparison is with the best value found by any arm, and exact_source says so",
+        "the Z3 leg is optional and lives in a separate venv (compiler_lab/.z3env, z3-solver 5.4.2); without it the script falls back to subset DP + brute force and the z3_* counters stay 0",
+        "block counts up to n=26 with synthetic hot/cold profiles: this is a layout-shaped benchmark, not a SPEC profile"
+      ],
+      "run": {
+        "smoke": "python3 t04_qubo_vs_layout_greedy.py --max-n 12 --configs 200x8,1000x8 --nrand 2",
+        "deep": "../.z3env/bin/python t04_qubo_vs_layout_greedy.py --families diamond,loops,switch,shortcircuit,hotcold,random --max-n 26 --exact-cap 15 --nrand 5 --seeds 2 --configs 200x8,1000x8,3000x8 --top-k 4 --z3-cap 20 --z3-ms 5000 --ils-iters 120 --time-budget 7200"
+      }
+    },
+    {
+      "task": "T04b",
+      "title": "The same layout decisions encoded twice: at-most-one fall-through vs exactly-one, measured with no solver in the loop",
+      "claim_kind": "measurement",
+      "predicate": "bribe = (minimum energy over legal layouts) - (best energy the annealer finds): positive means the QUBO rewards an infeasible state. illegal_frac = fraction of single-flip hill-climb runs that terminate on an infeasible assignment",
+      "script": "compiler_lab/theorems/t04_landscape.py",
+      "artifact": "compiler_lab/findings/T04_landscape.json",
+      "oracle_dependency": [
+        "solvers/landscape.py (solver-free hill climb + 2-flip escape, exact double-precision energies)",
+        "solvers/qubo_layout.py layout_qubo / layout_qubo_onehot -> qbsolve --json",
+        "held_karp DP scored in each encoding's own energy convention"
+      ],
+      "status": "complete",
+      "oracle_version": "exact DP over layouts + solver-free hill climb + qbsolve --json",
+      "results": {
+        "witnesses_recorded": null,
+        "minimal_n": null,
+        "minimality": null,
+        "tiers": {},
+        "sizes_swept": [
+          9,
+          11,
+          13,
+          15
+        ],
+        "sizes_exhaustive": [],
+        "pairs_examined": null,
+        "instances": 16,
+        "bribe_soft_mean": 0.002,
+        "bribe_hard_mean": 0.5176,
+        "illegal_local_optima_soft": 0.0,
+        "illegal_local_optima_hard": 0.9583,
+        "repair_drop_soft": 0.018555,
+        "repair_drop_hard": 0.151367,
+        "solver_invariants": {
+          "energy_mismatch_max": 0.0,
+          "shift_identity_max": 0.0,
+          "float32_rounded_total": 0,
+          "rounding_warnings_total": 0,
+          "final_illegal_layouts": 0,
+          "exact_oracle_rows": 16,
+          "oracle_mismatches": 0,
+          "legal_min_unsound_rows": 0
+        }
+      },
+      "audit": {},
+      "minimal_witness": null,
+      "reading": "16 random instances, n = 9..15, both encodings on identical variables. Soft at-most-one: bribe 0.002 mean (positive on 1 of 16), hill climbing stopped on an infeasible assignment in 0 of 96 runs, gap-when-stuck 0.84, decoder drop 0.019. Hard exactly-one: bribe 0.518 mean (positive on 14 of 16, worst 2.0625 - a row penalty's worth), hill climbing stopped infeasible on 92 of 96 runs, gap-when-stuck 2.72, decoder drop 0.151, and the annealed cost is worse (4.734 vs 4.647). This is T03's failure reproduced on purpose inside one problem: the pit comes from the row constraint, not from the layout problem. Note both encodings are hard for a bare hill climb (11% / 9% reach the optimum) - what separates them is whether the states you get stuck in are legal.",
+      "caveats": [
+        "n <= 15 because legal_min_energy is an exact DP over layouts; the cost identity energy = cost - total_weight is checked per row, not assumed",
+        "the hill-climb leg is solver-free by construction, so it measures the landscape and not parallel tempering's ability to escape it; the annealer's own raw answer was legal in both encodings (0/32 raw illegal), i.e. PT found the global minimum of the hard QUBO, which is a cyclic path cover rather than a layout",
+        "budget 200 ms and 1500 ms gave identical costs, so no budget trend is claimed here",
+        "the hard-side bribe was 0.543 in an earlier build of this artifact: legal_min_energy charged the unsatisfiable tail row twice (once via the encoder's dropped constant, once by hand). Full permutation enumeration disagreed on 6 of 14 n<=8 rows; with the tail correction removed it disagrees on 0, and legal_min_unsound_rows == 0 is the standing guard. Pre-fix artifact kept at logs/T04_landscape_pre-fix.json"
+      ],
+      "run": {
+        "smoke": "python3 t04_landscape.py --sizes 9,11 --trials 2 --starts 4 --budgets 200",
+        "deep": "python3 t04_landscape.py --sizes 9,11,13,15 --trials 4 --starts 6 --budgets 200,1500 --exact-cap 15"
+      }
+    },
+    {
+      "task": "T04c",
+      "title": "Structural audit of the two fall-through encodings: one term support, one flip's sign apart, and two disjoint reasons to lose",
+      "claim_kind": "measurement",
+      "predicate": "both encodings emit one and the same term support; every coefficient is a multiple of 1/64 and survives /4 in float32; P > 2*max_freq everywhere; an in-degree-collision flip is never profitable under soft and always profitable under hard; the DP layout minimum equals full permutation enumeration on every small row in both encodings",
+      "script": "compiler_lab/theorems/t04_encoding_audit.py",
+      "artifact": "compiler_lab/findings/T04_encoding_audit.json",
+      "oracle_dependency": [
+        "solvers/qubo_layout.py layout_qubo / layout_qubo_onehot / grid_ok / energy",
+        "theorems/t04_landscape.py legal_min_energy (the DP whose soundness is re-checked here against full permutation enumeration)",
+        "theorems/t04_qubo_vs_layout_greedy.py families() for the instance set"
+      ],
+      "status": "complete",
+      "oracle_version": "exact coefficient scan + single-flip algebra + subset-DP layout minimum cross-checked against full permutation enumeration (no solver in the loop)",
+      "results": {
+        "witnesses_recorded": null,
+        "minimal_n": null,
+        "minimality": null,
+        "tiers": {},
+        "sizes_swept": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26
+        ],
+        "sizes_exhaustive": [],
+        "pairs_examined": null,
+        "instances": 133,
+        "identical_term_support": 133,
+        "coefficients_checked": 12428,
+        "grid_ok_failures": {
+          "soft": 0,
+          "hard": 0
+        },
+        "penalty_dominance_failures": {
+          "soft": 0,
+          "hard": 0
+        },
+        "penalty_clauses_total": {
+          "soft": 3188,
+          "hard": 3188
+        },
+        "largest_single_flip_barrier": {
+          "soft": 2.03125,
+          "hard": 6.09375
+        },
+        "largest_abs_coeff_spread": {
+          "soft": 130.0,
+          "hard": 3.0
+        },
+        "illegal_flip_never_taken_soft": 133,
+        "illegal_flip_always_taken_hard": 133,
+        "illegal_flip_delta": {
+          "soft_min": 1.03125,
+          "hard_max": -1.0,
+          "gap": 2.03125
+        },
+        "dp_vs_enumeration_mismatches": {
+          "soft": 0,
+          "hard": 0
+        },
+        "witness_below_legal_min": {
+          "soft": {
+            "func": 0,
+            "cycle": 9
+          },
+          "hard": {
+            "func": 23,
+            "cycle": 0
+          }
+        },
+        "witness_mean_gap_where_below": {
+          "soft": {
+            "func": 0.0,
+            "cycle": 0.657986
+          },
+          "hard": {
+            "func": 0.980299,
+            "cycle": 0.0
+          }
+        },
+        "witness_max_gap_where_below": {
+          "soft": {
+            "func": 0.0,
+            "cycle": 0.765625
+          },
+          "hard": {
+            "func": 2.71875,
+            "cycle": 0.0
+          }
+        },
+        "long_cycle_present_rows": 99,
+        "instance_set_mismatches_vs_t04_sweep": 0,
+        "solver_invariants": {
+          "float32_exact_rows": {
+            "soft": 133,
+            "hard": 133
+          },
+          "identical_term_support": 133,
+          "instances": 133,
+          "energies_from_emitted_terms_only": true,
+          "dp_vs_enumeration_mismatches": 0
+        }
+      },
+      "audit": {
+        "reverified": 0,
+        "mismatched": 0
+      },
+      "minimal_witness": null,
+      "reading": "133 instances, the same set the T04 sweep solved (identity-matched on name/n/m/total_freq, 0 mismatches), 12,428 coefficients scanned, no solver in the loop. The two encodings emit an identical nonzero term support on 133/133 rows and both survive float32 exactly (0 grid failures) and are penalty-dominated everywhere (0 failures, tightest margin 1/64) - so T04b's table is one problem under two constraint shapes, not two problems. A plausible mechanism is then disproved: soft has a 130x coefficient dynamic range against hard's 3x, yet soft was the easier landscape, so scale is not what made hard pile up infeasible local optima. The real one is one line of algebra: an in-degree-collision flip costs +1.03125 under soft (never taken, 133/133) and gains -1.0 under hard (always taken, 133/133) - the encodings differ by exactly P on the flip that decides feasibility. Witnesses, scored against the proved legal minimum on the 74 rows small enough to DP: the functional assignment (every block claims its heaviest out-edge, zero unsatisfied rows - what a naive layout pass writes down) is cheaper than every legal layout on 23/74 hard rows (mean 0.9803, worst 2.7188 = 1.34 penalties) and 0/74 soft rows, while a length>=3 directed cycle, which trips no soft clause on any of the 99 instances that contain one, is cheaper on 9/52 soft rows (mean 0.6580) and 0/52 hard rows. Hard loses to a penalty wall at states greedy naturally reaches; soft loses only to the path-cover relaxation, which is a decoding cost, not a trap. The split is not a selection effect of which rows got proved: at caps 12/14/16/18 the hard-side counts are 16/48, 22/64, 23/74, 26/87 with soft at 0 every time.",
+      "caveats": [
+        "structural only: nothing here is a statement about parallel tempering's dynamics. It bounds what the solver could have been fighting, and it is the control for T04b, not a replacement for it",
+        "--dp-cap 16 leaves 59 of 133 instances without a proved legal minimum, so witness comparisons cover 74 rows; the cycle witness exists on 99 instances but is only judged on the 52 that are proved",
+        "the enumeration leg certifies the DP at n <= 8 only (15 rows, 0 mismatches); above that the DP is trusted, which is why the same DP also carries the held_karp reference in T04",
+        "the functional witness is a heuristic state, not an optimum of the relaxed QUBO: it shows infeasible states below the legal minimum exist where a descent can land, not that PT lands there (T04b: PT's raw answer was legal in both encodings)",
+        "instance-set identity is checked against the T04 artifact rather than assumed - an earlier revision used the wrong generator seed (T04 hardcodes 17) and audited a different graph while still reporting 133 instances"
+      ],
+      "run": {
+        "smoke": "python3 t04_encoding_audit.py --max-n 14 --nrand 2",
+        "deep": "python3 t04_encoding_audit.py --max-n 26 --nrand 5 --seed 17 --dp-cap 16"
+      }
+    },
+    {
+      "task": "T05",
+      "title": "Adversarial CFGs: valid LLVM IR on which the installed llc throws away 91.3% of the provably attainable fall-through weight, at n=5 blocks",
+      "claim_kind": "witness search, certified and re-measured against the real compiler",
+      "predicate": "over one-entry binary CFGs with a q/64 stationary profile: loss = (opt - arm)/opt, opt = max over entry-first permutations of captured fall-through weight, arm in {llvm_mbp port, bolt_ext_tsp port, qbsolve, the machine-block order the installed llc actually emits}",
+      "script": "compiler_lab/theorems/t05_adversarial_cfg.py",
+      "artifact": "compiler_lab/findings/T05_adversarial_cfg.json",
+      "oracle_dependency": [
+        "solvers/llvm_bolt_heuristics.py (MBP port, ExtTSP port, emit_ll, llc_layout, verify_ll)",
+        "solvers/qubo_layout.py -> qbsolve --json, held_karp, greedy/LS/ILS",
+        "solvers/verify_layout.py -> Z3 ordering polytope (integer grid)",
+        "installed toolchain: llc / opt / llvm-as (params.llc_version)",
+        "theorems/t05_audit.py -> findings/T05_audit_report.json (independent)"
+      ],
+      "status": "complete",
+      "oracle_version": "Held-Karp subset DP on every evaluated instance (n <= 14), brute force below n <= 8, Z3 ordering polytope confirmation, and the real MachineBlockPlacement order read out of the installed llc",
+      "results": {
+        "witnesses_recorded": 5,
+        "minimal_n": 5,
+        "minimality": null,
+        "tiers": {},
+        "sizes_swept": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "sizes_exhaustive": [],
+        "pairs_examined": null,
+        "rows_evaluated": 2538,
+        "rows_exact_proved": 2538,
+        "rows_serialized": 300,
+        "size_census": {
+          "5": {
+            "rows": 438,
+            "proved": 438,
+            "mbp_lost": 217,
+            "ext_lost": 75,
+            "worst_mbp": 0.945055,
+            "worst_ext": 0.596273,
+            "live_measured": 438,
+            "live_lost": 180,
+            "worst_live": 0.913043
+          },
+          "6": {
+            "rows": 867,
+            "proved": 867,
+            "mbp_lost": 611,
+            "ext_lost": 208,
+            "worst_mbp": 0.96519,
+            "worst_ext": 0.260465,
+            "live_measured": 867,
+            "live_lost": 513,
+            "worst_live": 0.913043
+          },
+          "7": {
+            "rows": 176,
+            "proved": 176,
+            "mbp_lost": 125,
+            "ext_lost": 97,
+            "worst_mbp": 0.688259,
+            "worst_ext": 0.278761,
+            "live_measured": 176,
+            "live_lost": 115,
+            "worst_live": 0.494898
+          },
+          "8": {
+            "rows": 236,
+            "proved": 236,
+            "mbp_lost": 182,
+            "ext_lost": 114,
+            "worst_mbp": 0.913978,
+            "worst_ext": 0.5,
+            "live_measured": 125,
+            "live_lost": 84,
+            "worst_live": 0.477912
+          },
+          "9": {
+            "rows": 127,
+            "proved": 127,
+            "mbp_lost": 75,
+            "ext_lost": 90,
+            "worst_mbp": 0.75,
+            "worst_ext": 0.44186,
+            "live_measured": 0,
+            "live_lost": 0,
+            "worst_live": 0.0
+          },
+          "10": {
+            "rows": 177,
+            "proved": 177,
+            "mbp_lost": 135,
+            "ext_lost": 147,
+            "worst_mbp": 0.782051,
+            "worst_ext": 0.415,
+            "live_measured": 0,
+            "live_lost": 0,
+            "worst_live": 0.0
+          },
+          "11": {
+            "rows": 157,
+            "proved": 157,
+            "mbp_lost": 136,
+            "ext_lost": 128,
+            "worst_mbp": 0.964103,
+            "worst_ext": 0.247423,
+            "live_measured": 0,
+            "live_lost": 0,
+            "worst_live": 0.0
+          },
+          "12": {
+            "rows": 169,
+            "proved": 169,
+            "mbp_lost": 104,
+            "ext_lost": 134,
+            "worst_mbp": 0.8,
+            "worst_ext": 0.445946,
+            "live_measured": 0,
+            "live_lost": 0,
+            "worst_live": 0.0
+          },
+          "13": {
+            "rows": 78,
+            "proved": 78,
+            "mbp_lost": 61,
+            "ext_lost": 66,
+            "worst_mbp": 0.564189,
+            "worst_ext": 0.186957,
+            "live_measured": 0,
+            "live_lost": 0,
+            "worst_live": 0.0
+          },
+          "14": {
+            "rows": 113,
+            "proved": 113,
+            "mbp_lost": 89,
+            "ext_lost": 95,
+            "worst_mbp": 0.826667,
+            "worst_ext": 0.19281,
+            "live_measured": 0,
+            "live_lost": 0,
+            "worst_live": 0.0
+          }
+        },
+        "live_n_range": [
+          5,
+          8
+        ],
+        "cases_certified": 5,
+        "mbp_port_lost_rows": 1735,
+        "mbp_port_worst_loss_pct": 96.519,
+        "exttsp_port_lost_rows": 1154,
+        "exttsp_port_worst_loss_pct": 59.627,
+        "live_llc_calls": 1606,
+        "live_llc_rows_measured": 1606,
+        "live_llc_rows_lost": 892,
+        "live_llc_rows_folded": 0,
+        "live_llc_worst_row_loss_pct": 91.304,
+        "live_llc_worst_exported_loss_pct": 91.304,
+        "live_counter_mismatch": 0,
+        "qbsolve_matches_optimum_exported": 5,
+        "ils_matches_optimum_exported": 5,
+        "minimal_counterexamples": {
+          "mbp": {
+            "n": 5,
+            "loss_pct": 33.158,
+            "file": "case04_rpo.ll"
+          },
+          "exttsp": {
+            "n": 5,
+            "loss_pct": 59.627,
+            "file": "case03_rpo.ll"
+          },
+          "rpo_frontend": {
+            "n": 5,
+            "loss_pct": 98.421,
+            "file": "case04_rpo.ll"
+          },
+          "live_llc": {
+            "n": 5,
+            "loss_pct": 91.304,
+            "file": "case01_rpo.ll"
+          },
+          "live_llc_screened": {
+            "n": 5,
+            "loss_pct": 91.304,
+            "file": null
+          }
+        },
+        "port_vs_live_gap": {
+          "mean": -0.226855,
+          "median": -0.068182,
+          "worst": 0.728682,
+          "rows": 1200,
+          "port_overstates_loss_rows": 691,
+          "port_understates_loss_rows": 270,
+          "port_exact_rows": 239
+        },
+        "llc_version": "LLVM version 23.1.4+libcxx",
+        "exported_ir": [
+          "case01_mbp.ll",
+          "case01_opt.ll",
+          "case01_rpo.ll",
+          "case02_mbp.ll",
+          "case02_opt.ll",
+          "case02_rpo.ll",
+          "case03_mbp.ll",
+          "case03_opt.ll",
+          "case03_rpo.ll",
+          "case04_mbp.ll",
+          "case04_opt.ll",
+          "case04_rpo.ll",
+          "case05_mbp.ll",
+          "case05_opt.ll",
+          "case05_rpo.ll"
+        ],
+        "independent_audit": {
+          "status": "pass",
+          "checks": 558,
+          "failed": 0,
+          "report": "findings/T05_audit_report.json"
+        },
+        "solver_invariants": {
+          "evaluated": 2538,
+          "climb_mbp_gens": 16,
+          "climb_exttsp_gens": 16,
+          "climb_rpo_gens": 16,
+          "live_llc_calls": 1606,
+          "live_rows_intact": 1606,
+          "live_rows_lost": 892,
+          "port_vs_live_gap_mean": -0.226855,
+          "port_vs_live_gap_median": -0.068182,
+          "port_vs_live_gap_worst": 0.728682,
+          "port_vs_live_gap_rows": 1200,
+          "port_understates_rows": 270,
+          "port_overstates_rows": 691,
+          "port_exact_rows": 239,
+          "live_screen_secs": 13.664,
+          "live_climb_gens": 16,
+          "live_min_n": 5,
+          "live_min_loss_pct": 91.304,
+          "search_secs": 45.582,
+          "rows": 2538,
+          "proved_rows": 2538,
+          "brute_checks": 5,
+          "z3_checks": 5,
+          "float32_rounded_total": 0,
+          "rounding_warnings_total": 0,
+          "energy_mismatch_max": 0.0,
+          "anneal_calls": 5,
+          "live_intact": 15,
+          "live_screen_confirmed": 5
+        }
+      },
+      "audit": {
+        "reverified": 558,
+        "mismatched": 0,
+        "searched": 1606,
+        "self": {
+          "reverified": 10,
+          "mismatched": 0,
+          "brute_cases": 5,
+          "z3_cases": 5,
+          "ll_files_checked": 15,
+          "ll_files_valid": 15,
+          "live_intact_files": 15,
+          "independent_audit": "findings/T05_audit_report.json"
+        },
+        "independent": {
+          "status": "pass",
+          "checks": 558,
+          "failed": 0,
+          "cases_reverified": 5,
+          "report": "findings/T05_audit_report.json"
+        }
+      },
+      "minimal_witness": {
+        "n": 5,
+        "mode": "loop",
+        "graph": "loop-n5-s261449907>>>>",
+        "reducible": true,
+        "succ": [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            1,
+            3
+          ],
+          [],
+          [
+            1,
+            2
+          ]
+        ],
+        "edges_q64": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            3,
+            4
+          ],
+          [
+            1,
+            3,
+            1
+          ],
+          [
+            1,
+            4,
+            64
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            4,
+            1,
+            63
+          ],
+          [
+            4,
+            2,
+            1
+          ]
+        ],
+        "opt_order": [
+          0,
+          3,
+          1,
+          4,
+          2
+        ],
+        "opt_fall": 1.078125,
+        "llc_order": [
+          0,
+          3,
+          4,
+          2,
+          1
+        ],
+        "llc_fall": 0.09375,
+        "loss_pct": 91.304,
+        "cert": "subset_dp+brute+z3_proved",
+        "ir": "findings/t05_cases/case01_rpo.ll",
+        "ir_verified": {
+          "opt": 0,
+          "llvm-as": 0
+        },
+        "machine_cfg_intact": true,
+        "annealed_order": [
+          0,
+          3,
+          2,
+          1,
+          4
+        ],
+        "annealed_fall": 1.078125
+      },
+      "reading": "2538 generated CFGs (n=5..14, loop/diamond/ladder/irreducible/random), all 2538 with a proved optimum, 5 exported cases each shipped as three .ll files (frontend RPO order, port order, certified optimum). Port arms: the MBP port loses on 1735 rows (worst 96.519%), the ExtTSP port on 1154 rows (worst 59.627%). The live arm is the number to quote: 1606 screened llc runs, 1606 rows where the machine CFG survived llc intact, 892 of them losing fall-through, worst 91.304%, and the exported counterexamples reproduce 91.304% at n=5 under llc -O2 - certified by subset DP, full enumeration and Z3 (with a refuted negative control), syntax-checked by opt and llvm-as, and re-measured by an independent audit (pass, 558 checks, 0 failures). The same qbsolve arm that loses nothing: its annealed layout hits the proved optimum on all 5 exported cases, as does greedy+ILS, so this is a property of the layout heuristics and not of the solver. The ports are not calibrated against the binary: over 1200 rows carrying both measurements the MBP port claims more loss than llc actually incurred on 691 rows, less on 270 and exactly the same on 239 (median gap -0.068) - which is why llc, not the port, is the arm to quote.",
+      "caveats": [
+        "llvm_mbp and bolt_ext_tsp are reference ports of published algorithms, not the installed binaries; they are scored as models and every disagreement with llc is recorded in summary.port_vs_live rather than hidden",
+        "BOLT is NOT measured on this host: llvm-bolt and perf2bolt are absent and there is no network, so the ExtTSP arm is validated by sensitivity across beta in {0.0, 0.5, 1.0} only - do not cite it as a BOLT result",
+        "the live arm is only billed when every one of the n IR blocks still appears exactly once in llc's assembly (live_intact); 0 rows were folded by SimplifyCFG and dropped, and llc determinism between screening and export is asserted (live_screen_mismatch == 0)",
+        "live coverage is budget-limited and size-ordered: the screening pass walks n upward, so it measured rows only in n=[5, 8] of the requested n=5..14 - the large sizes are unmeasured by llc, not clean",
+        "fall-through weight only: no I-cache / code-alignment term, and dynamic taken-branch count is the complement of this metric up to block count, so a layout that wins here can still lose on wall clock",
+        "profiles are synthetic but self-consistent (stationary flow solved exactly, snapped to q/64, imbalance <= 1/64, then emitted verbatim as branch_weights) - they are not a production PGO profile, and llc's BlockFrequencyInfo normalises them before use",
+        "adversarial by construction: the search selects for maximum relative loss, so this is an upper bound on heuristic suboptimality over the searched family (n<=14, 5 structural modes, 9 branch probabilities), not a distribution over real programs",
+        "minimality is 'no counterexample found at smaller n in this search', which is not a proof that none exists - n=5 is already the smallest CFG the generator can build, so no smaller claim was even possible"
+      ],
+      "run": {
+        "smoke": "../.z3env/bin/python t05_adversarial_cfg.py --selfcheck",
+        "first": "../.z3env/bin/python t05_adversarial_cfg.py --time-budget 240 --sizes 5,6,7,8,9,10,11,12,13,14 --dp-cap 14 --per-cell 16 --gens 16 --pop 12 --brute-cap 8 --z3-cap 15 --z3-ms 6000 --search-fraction 0.5 --live-secs 90 --live-screen 1200",
+        "audit": "../.z3env/bin/python t05_audit.py --json"
+      }
+    }
+  ],
+  "extension": {
+    "new_theorem": [
+      "add or extend a C entry point (no heap, no I/O, libc only)",
+      "add the naive reverse direction to oracles/test_regalloc.py and get 0 mismatches",
+      "copy theorems/t02_aggressive_spill.py as the script template (Budget, new_doc, save, reverify)",
+      "mirror any new CrWitness field in regalloc.py, test_regalloc.py and lablib.witness_dict in one commit; field ORDER must match the C struct",
+      "add a cross-check clause to lean/RegAlloc.lean checkClaim if the row gained a claim",
+      "register it here and in README.md"
+    ],
+    "invariants": [
+      "an artifact is trustworthy only while audit.mismatched == 0",
+      "status == complete requires every swept size to finish untruncated",
+      "a client-side filter with a truncated scan under-reports; T01 escalates its buffer"
+    ]
+  }
+}
